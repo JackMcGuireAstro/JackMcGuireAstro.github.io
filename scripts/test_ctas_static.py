@@ -2076,7 +2076,11 @@ class CertificateAndArtifactTests(unittest.TestCase):
         self.assertIn('used_parts != set(part_metadata)', publisher)
         self.assertIn('HEARTBEAT_INTERVAL="${CTAS_HEARTBEAT_INTERVAL:-900}"', publisher)
         self.assertEqual(publisher.count('--release-base-ref "$DATA_TIP"'), 1)
-        self.assertEqual(publisher.count('with_release python3 scripts/export_ctas_snapshot.py'), 1)
+        self.assertEqual(publisher.count('with_release python3 -X faulthandler scripts/export_ctas_snapshot.py'), 1)
+        # A native crash of the exporter is retried once (2026-12-01); every other failure is final.
+        self.assertIn('check ctas.export export_with_retry', publisher)
+        self.assertIn('if [ "$rc" -ge 128 ]; then', publisher)
+        self.assertIn('export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"', publisher)
         self.assertIn('restore --source=HEAD --staged --worktree', publisher)
         self.assertIn('discard_generated_files() {', publisher)
         self.assertIn('clean -fdq -- ctas/data', publisher)

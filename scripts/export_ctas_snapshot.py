@@ -3920,6 +3920,110 @@ def interop_table_set(
     }
 
 
+def builder_facts() -> dict[str, Any]:
+    """Where this release was built: the CPU model and the Python version. Recorded with the
+    build so a reused dossier that does not reproduce on another machine can be told from a
+    missed input (2026-12-01: 26 of 187 re-verified dossiers differed after a week of none)."""
+
+    cpu = None
+    try:
+        for line in Path("/proc/cpuinfo").read_text(errors="replace").splitlines():
+            if line.lower().startswith("model name"):
+                cpu = line.split(":", 1)[1].strip()
+                break
+    except OSError:
+        cpu = None
+    return {"cpu": cpu, "python": sys.version.split()[0], "platform": sys.platform}
+
+
+def dossier_differences(before: Any, after: Any, prefix: str = "", limit: int = 24) -> list[dict[str, Any]]:
+    """The paths at which two decoded dossiers differ, with short text of both sides (public
+    data: the dossiers are published). Bounded to ``limit`` paths, nearest the leaves."""
+
+    out: list[dict[str, Any]] = []
+
+    def short(value: Any) -> str:
+        text = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
+        return text if len(text) <= 80 else text[:77] + "..."
+
+    def walk(a: Any, b: Any, path: str) -> None:
+        if len(out) >= limit:
+            return
+        if isinstance(a, dict) and isinstance(b, dict):
+            for key in sorted(set(a) | set(b)):
+                if key not in a or key not in b or a[key] != b[key]:
+                    walk(a.get(key), b.get(key), f"{path}.{key}" if path else str(key))
+            return
+        if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+            for index, (x, y) in enumerate(zip(a, b)):
+                if x != y:
+                    walk(x, y, f"{path}[{index}]")
+            return
+        out.append({"path": path or "<root>", "previous": short(a), "rebuilt": short(b)})
+
+    walk(before, after, prefix)
+    return out
+
+
+def _research_tables_child(argument_path: str, result_path: str) -> None:
+    """Child-process body of research_table_artifacts_isolated (see there)."""
+
+    import pickle
+    with open(argument_path, "rb") as handle:
+        args, kwargs = pickle.load(handle)
+    result = research_table_artifacts(*args, **kwargs)
+    with open(result_path, "wb") as handle:
+        pickle.dump(result, handle, protocol=pickle.HIGHEST_PROTOCOL)
+
+
+def research_table_artifacts_isolated(*args: Any, **kwargs: Any) -> tuple[dict[str, bytes], dict[str, Any], bytes]:
+    """research_table_artifacts in a spawned process, retried once when that process dies by a
+    signal. The Astropy and numpy serializations behind the research tables crashed the
+    exporter with a segmentation fault three times in four days (2026-11-29 and 2026-12-01,
+    always right after the alias index, never reproducibly); a native crash there now costs
+    one retry instead of the release. CTAS_ISOLATE_INTEROP=0 runs it in-process (tests, the
+    read-only export). The function is pure in its arguments, so the child's bytes are the
+    bytes the parent would have produced."""
+
+    if (os.environ.get("CTAS_ISOLATE_INTEROP") or "1").strip().lower() in {"0", "false", "no", "off"}:
+        return research_table_artifacts(*args, **kwargs)
+    import pickle
+    import tempfile
+    script = Path(__file__).resolve()
+    with tempfile.TemporaryDirectory(prefix="ctas-research-") as folder:
+        argument_path = os.path.join(folder, "arguments.pickle")
+        result_path = os.path.join(folder, "result.pickle")
+        with open(argument_path, "wb") as handle:
+            pickle.dump((args, kwargs), handle, protocol=pickle.HIGHEST_PROTOCOL)
+        command = [
+            sys.executable, "-X", "faulthandler", "-c",
+            "import sys; sys.path.insert(0, sys.argv[1]); import export_ctas_snapshot as m; "
+            "m._research_tables_child(sys.argv[2], sys.argv[3])",
+            str(script.parent), argument_path, result_path,
+        ]
+        last_error = ""
+        for attempt in (1, 2):
+            if os.path.exists(result_path):
+                os.unlink(result_path)
+            completed = subprocess.run(command, capture_output=True, text=True, cwd=str(script.parent.parent))
+            if completed.returncode == 0 and os.path.exists(result_path):
+                if completed.stderr.strip():
+                    print(completed.stderr.rstrip(), file=sys.stderr)
+                with open(result_path, "rb") as handle:
+                    return pickle.load(handle)
+            tail = (completed.stderr or completed.stdout or "").rstrip()[-3000:]
+            signalled = completed.returncode < 0 or completed.returncode >= 128
+            last_error = f"exit {completed.returncode}" + (f"\n{tail}" if tail else "")
+            if signalled and attempt == 1:
+                print(f"WARNING: the research-table process died ({last_error.splitlines()[0]}); running it once more",
+                      file=sys.stderr)
+                if tail:
+                    print(tail, file=sys.stderr)
+                continue
+            break
+    raise RuntimeError(f"the research tables could not be built ({last_error})")
+
+
 def research_table_artifacts(
     candidates: list[dict[str, Any]], source_universe: dict[str, Any],
     catalog_content_checksum_sha256: str,
@@ -6263,16 +6367,30 @@ def main() -> int:
         "size": len(plan.sample), "mismatches": len(sample_mismatches),
         "mismatched_event_ids": sample_mismatches[:50],
     }
+    if sample_mismatches:
+        # Where the first few differ, path by path, so a mismatch can be read without a database
+        # (2026-12-01: 26 mismatches were reported by event id alone).
+        sample_record["differences"] = [
+            {"event_id": event_id,
+             "paths": dossier_differences(json.loads(zlib.decompress(previous.compressed_by_id[event_id])), store.decode(event_id))}
+            for event_id in sample_mismatches[:5]
+        ]
     build_record: dict[str, Any] = {
         "mode": plan.mode, "reason": plan.reason, "reused": len(plan.reused), "rebuilt": len(plan.rebuilt),
         "decisions": plan.counts, "sample": sample_record, "full_rebuild_at": plan.full_rebuild_at,
         "previous_score_as_of": plan.previous_as_of, "full_rebuild_hours": full_rebuild_hours,
+        "builder": builder_facts(),
+        "previous_builder": (previous_fingerprints.get("build") or {}).get("builder") if previous_fingerprints else None,
     }
     if sample_mismatches:
         # A reused dossier the database no longer reproduces: nothing of this build is trusted;
         # every dossier is rebuilt now, and full rebuilds continue for full_rebuild_hours.
         print(f"WARNING: {len(sample_mismatches)} of {len(plan.sample)} re-verified dossiers differ from the previous "
               f"release (first: {sample_mismatches[0]}); rebuilding every dossier", file=sys.stderr)
+        for entry in sample_record["differences"]:
+            for difference in entry["paths"][:8]:
+                print(f"  {entry['event_id'][:8]} {difference['path']}: {difference['previous']} -> {difference['rebuilt']}",
+                      file=sys.stderr)
         source_matrix_patterns.clear()
         projection_problems.clear()
         LOCAL_STORE_READ_FAILURES.clear()
@@ -6287,7 +6405,10 @@ def main() -> int:
         # The re-verified dossiers reproduced byte for byte: for the chunk writer they are
         # reused dossiers (their buckets' bytes are the previous release's).
         store.reused |= set(plan.sample)
-        if previous_fingerprints and (previous_fingerprints.get("build") or {}).get("sample_mismatch_at"):
+        # The full-rebuild penalty after a mismatch is carried over release to release, but
+        # not across a code or source-universe change: a new context starts fresh.
+        if (previous_fingerprints and (previous_fingerprints.get("build") or {}).get("sample_mismatch_at")
+                and previous_fingerprints.get("context_digest") == context):
             build_record["sample_mismatch_at"] = (previous_fingerprints.get("build") or {}).get("sample_mismatch_at")
     con.close()
     del minis
@@ -7113,7 +7234,7 @@ def main() -> int:
         event_row[score_valid_until_column] = None
         event_rows.append(event_row)
     progress("alias index built")
-    research_files, research_manifest, research_manifest_raw = research_table_artifacts(
+    research_files, research_manifest, research_manifest_raw = research_table_artifacts_isolated(
         slims, source_universe, payload["catalog_content_checksum_sha256"],
         candidate_rows, release_history, event_rows=event_rows,
     )

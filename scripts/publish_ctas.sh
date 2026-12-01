@@ -409,9 +409,27 @@ phase_done freeze-database
 # ctas/data/bulk-downloads.json names; only that small index enters the release commit.
 BULK_DIR="${CTAS_BULK_DIR:-$SNAPSHOT_DIR/ctas-bulk}"
 mkdir -p "$BULK_DIR" || die "could not prepare the bulk asset folder $BULK_DIR"
-check ctas.export with_release python3 scripts/export_ctas_snapshot.py --database "$PUBLISH_DB" --output-dir ctas/data \
-  --release-base-ref "$DATA_TIP" --bulk-dir "$BULK_DIR" \
-  || block "export failed; nothing committed"
+# One thread per numerical library: the exporter's own workers are its parallelism, and
+# threaded BLAS kernels are a source of run-to-run numeric noise and native crashes.
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}" OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}"
+export_once() {
+  with_release python3 -X faulthandler scripts/export_ctas_snapshot.py --database "$PUBLISH_DB" --output-dir ctas/data \
+    --release-base-ref "$DATA_TIP" --bulk-dir "$BULK_DIR"
+}
+export_with_retry() {
+  # The exporter died with a segmentation fault three times in four days (2026-11-29 and
+  # 2026-12-01; a native crash in the research-table serializations, now isolated in its own
+  # process by the exporter). A death by signal is retried once; any other failure is final.
+  local rc=0
+  export_once || rc=$?
+  if [ "$rc" -ge 128 ]; then
+    echo "RETRY  the exporter died with signal $((rc - 128)) (exit $rc); it runs once more"
+    rc=0
+    export_once || rc=$?
+  fi
+  return "$rc"
+}
+check ctas.export export_with_retry || block "export failed; nothing committed"
 phase_done export
 # The incremental release (scripts/ctas_release_build.py): the exporter reuses unchanged
 # dossiers from the previous release and rebuilds a sample of them from the database to

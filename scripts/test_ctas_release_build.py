@@ -279,6 +279,116 @@ class WiringTests(unittest.TestCase):
         self.assertIn("input_fingerprints_path", json.loads((ROOT / "ctas/schemas/status.schema.json").read_text())["properties"])
 
 
+class MismatchDiagnosticTests(unittest.TestCase):
+    def test_dossier_differences_name_the_leaf_paths_on_both_sides(self):
+        before = {"a": 1, "b": {"c": [1, 2, {"d": "x"}], "e": None}, "f": [1, 2]}
+        after = {"a": 1, "b": {"c": [1, 2, {"d": "y"}], "e": 3}, "f": [1, 2, 3], "g": True}
+        paths = X.dossier_differences(before, after)
+        self.assertEqual([row["path"] for row in paths], ["b.c[2].d", "b.e", "f", "g"])
+        self.assertEqual(paths[0]["previous"], '"x"')
+        self.assertEqual(paths[0]["rebuilt"], '"y"')
+        self.assertEqual(paths[3]["previous"], "null")
+        self.assertEqual(X.dossier_differences(before, before), [])
+        # Bounded: a long list of changed leaves stops at the limit.
+        many = X.dossier_differences({"k": list(range(100))}, {"k": list(range(1, 101))}, limit=5)
+        self.assertEqual(len(many), 5)
+        long_text = X.dossier_differences({"t": "a" * 500}, {"t": "b" * 500})[0]["previous"]
+        self.assertLessEqual(len(long_text), 80)
+
+    def test_builder_facts_name_the_machine(self):
+        facts = X.builder_facts()
+        self.assertEqual(set(facts), {"cpu", "python", "platform"})
+        self.assertTrue(facts["python"].count(".") >= 1)
+
+    def test_reuse_check_prints_the_differences_and_the_builder(self):
+        import io
+        import contextlib
+        import ctas_reuse_check
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "input-fingerprints.json"
+            path.write_text(json.dumps({"build": {
+                "mode": "full", "reason": "a reused dossier did not reproduce from the database", "reused": 0, "rebuilt": 3,
+                "decisions": {"changed": 1}, "full_rebuild_at": "2026-12-01T16:12:17Z", "sample_mismatch_at": "2026-12-01T16:12:17Z",
+                "builder": {"cpu": "AMD EPYC 7763", "python": "3.12.3"}, "previous_builder": {"cpu": "Intel Xeon 8370C", "python": "3.12.3"},
+                "sample": {"size": 187, "mismatches": 1, "mismatched_event_ids": ["0250a7b1"],
+                           "differences": [{"event_id": "0250a7b1", "paths": [
+                               {"path": "lightcurve_science.fits[0].chi2", "previous": "12.345678", "rebuilt": "12.345679"}]}]},
+            }}))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = ctas_reuse_check.main(["ctas_reuse_check.py", str(path)])
+        self.assertEqual(code, 1)
+        text = out.getvalue()
+        self.assertIn("built on: AMD EPYC 7763, Python 3.12.3 (the previous release was built on Intel Xeon 8370C", text)
+        self.assertIn("lightcurve_science.fits[0].chi2: 12.345678 -> 12.345679", text)
+
+
+class IsolatedResearchTablesTests(unittest.TestCase):
+    """research_table_artifacts runs in a spawned process; a child killed by a signal is run
+    once more, a second death is an error, and a Python failure in the child is final."""
+
+    def fake_run(self, outcomes: list[int]):
+        calls = []
+
+        def run(command, **kwargs):
+            calls.append(command)
+            code = outcomes.pop(0)
+            result_path = command[-1]
+            if code == 0:
+                import pickle
+                with open(result_path, "wb") as handle:
+                    pickle.dump(({"ctas/data/research/x.csv": b"a,b\n"}, {"ok": True}, b"{}"), handle)
+                return subprocess.CompletedProcess(command, 0, "", "")
+            return subprocess.CompletedProcess(command, code, "", "Fatal Python error: Segmentation fault" if code < 0 or code >= 128 else "Traceback: boom")
+        return run, calls
+
+    def test_a_signalled_child_is_retried_once(self):
+        run, calls = self.fake_run([-11, 0])
+        real = X.subprocess.run
+        X.subprocess.run = run
+        try:
+            files, manifest, raw = X.research_table_artifacts_isolated([], {"sources": []}, "0" * 64)
+        finally:
+            X.subprocess.run = real
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(manifest, {"ok": True})
+        self.assertIn("-X", calls[0])
+        self.assertIn("faulthandler", calls[0])
+
+    def test_two_deaths_or_a_python_error_are_final(self):
+        for outcomes, expected_calls in (([139, 139], 2), ([1], 1)):
+            run, calls = self.fake_run(list(outcomes))
+            real = X.subprocess.run
+            X.subprocess.run = run
+            try:
+                with self.assertRaises(RuntimeError):
+                    X.research_table_artifacts_isolated([], {"sources": []}, "0" * 64)
+            finally:
+                X.subprocess.run = real
+            self.assertEqual(len(calls), expected_calls)
+
+    def test_the_child_produces_the_in_process_bytes(self):
+        try:
+            import astropy  # noqa: F401
+        except ModuleNotFoundError:
+            self.skipTest("astropy is not installed")
+        candidates = [{"event_id": "e1", "name": "SN 2026x", "status": "candidate", "designations": [
+            {"source_key": "tns", "designation": "2026x", "ambiguous": False}]}]
+        universe = {"sources": [{"source_key": "tns", "name": "TNS", "primary_family": "reports-and-literature",
+                                 "implementation_state": "implemented", "operational_state": "ok",
+                                 "representation_state": "direct", "documentation_url": "https://example.test",
+                                 "rights_or_public_access_basis": "public", "known_limitations": None}]}
+        rows = [X.compact_candidate_row({**candidates[0], **{key: None for key in X.CATALOG_CANDIDATE_COLUMNS if key not in candidates[0]}})]
+        os.environ["CTAS_ISOLATE_INTEROP"] = "0"
+        try:
+            inline = X.research_table_artifacts(candidates, universe, "0" * 64, event_rows=rows)
+        finally:
+            os.environ.pop("CTAS_ISOLATE_INTEROP", None)
+        isolated = X.research_table_artifacts_isolated(candidates, universe, "0" * 64, event_rows=rows)
+        self.assertEqual(isolated[0], inline[0])
+        self.assertEqual(isolated[2], inline[2])
+
+
 class EndToEndTests(unittest.TestCase):
     """Three releases of the fixture: a base, then a full and an incremental release at a later
     clock against the base, byte-identical to each other. The incremental one rebuilds the

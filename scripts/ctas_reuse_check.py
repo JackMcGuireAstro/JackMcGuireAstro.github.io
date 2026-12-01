@@ -29,8 +29,18 @@ def main(argv: list[str]) -> int:
     if build.get("sample_mismatch_at"):
         print(f"a re-verified dossier last failed to reproduce at {build['sample_mismatch_at']}; full rebuilds continue for "
               f"{build.get('full_rebuild_hours', 24)} h after it")
+    builder = build.get("builder") or {}
+    previous_builder = build.get("previous_builder") or {}
+    if builder:
+        moved = previous_builder and (previous_builder.get("cpu"), previous_builder.get("python")) != (builder.get("cpu"), builder.get("python"))
+        print(f"built on: {builder.get('cpu') or 'unknown CPU'}, Python {builder.get('python')}"
+              + (f" (the previous release was built on {previous_builder.get('cpu') or 'unknown CPU'}, Python {previous_builder.get('python')})" if moved else ""))
     if sample.get("mismatches"):
         print("mismatched event ids: " + ", ".join(sample.get("mismatched_event_ids") or []))
+        for entry in sample.get("differences") or []:
+            print(f"differences in {entry.get('event_id')}:")
+            for difference in entry.get("paths") or []:
+                print(f"  {difference.get('path')}: {difference.get('previous')} -> {difference.get('rebuilt')}")
         return 1
     return 0
 
