@@ -1,0 +1,154 @@
+{
+  "check_counts": {
+    "block": 1,
+    "pass": 2,
+    "skip": 0,
+    "warn": 0
+  },
+  "checks": [
+    {
+      "class": "integrity",
+      "id": "ctas.export",
+      "mode": "block",
+      "outcome": "block",
+      "output_tail": [
+        "progress        : building batch 1/3 (1000 dossiers) (rss 1169 MB, peak 1169 MB)",
+        "progress        : building batch 2/3 (116 dossiers) (rss 2226 MB, peak 2329 MB)",
+        "progress        : building batch 3/3 (874 dossiers, the messenger-signal events) (rss 2216 MB, peak 2329 MB)",
+        "progress        : build-dossiers took 113s (rss 2172 MB, peak 2329 MB)",
+        "progress        : assembling the catalog: dossier 1/20380 (rss 2171 MB, peak 2329 MB)",
+        "progress        : assembling the catalog: dossier 5001/20380 (rss 2527 MB, peak 2527 MB)",
+        "progress        : assembling the catalog: dossier 10001/20380 (rss 3305 MB, peak 3304 MB)",
+        "progress        : assembling the catalog: dossier 15001/20380 (rss 3539 MB, peak 3539 MB)",
+        "progress        : assembling the catalog: dossier 20001/20380 (rss 3661 MB, peak 3661 MB)",
+        "progress        : assemble-catalog took 119s (rss 3670 MB, peak 3670 MB)",
+        "progress        : population-anomaly took 2s (rss 3681 MB, peak 3684 MB)",
+        "progress        : serialize-chunks took 51s (rss 3677 MB, peak 3773 MB)",
+        "progress        : changelog-source-accounting-feeds took 4s (rss 3761 MB, peak 3793 MB)",
+        "progress        : alias index built (rss 3769 MB, peak 3793 MB)",
+        "/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/publish_ctas.sh: line 210:  5305 Segmentation fault      (core dumped) GIT_ALTERNATE_OBJECT_DIRECTORIES=\"$DATA_STORE/objects\" \"$@\""
+      ],
+      "parts": [],
+      "scope": "ctas-publish"
+    }
+  ],
+  "commit": "130c06b32d0d7f84cb34aceed8c1b7cd08977a38",
+  "decision": {
+    "action": "block",
+    "blocking": [
+      "ctas.export"
+    ],
+    "blocking_detail": "/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/publish_ctas.sh: line 210:  5305 Segmentation fault      (core dumped) GIT_ALTERNATE_OBJECT_DIRECTORIES=\"$DATA_STORE/objects\" \"$@\"",
+    "code_fallback": null,
+    "decided_at": "2026-11-29T02:04:31Z",
+    "explanation": "ctas.export failed with the same code that produced the published release: the data or the environment changed",
+    "fallback": false,
+    "main_commit": "130c06b32d0d7f84cb34aceed8c1b7cd08977a38",
+    "reason": "release-commit-is-current",
+    "release_commit": "130c06b32d0d7f84cb34aceed8c1b7cd08977a38",
+    "schema": "release-decision@1",
+    "scope": "ctas-publish",
+    "warnings": []
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "integrity",
+    "id": "ctas.export",
+    "mode": "block",
+    "outcome": "block",
+    "output_tail": [
+      "progress        : code-binding took 0s (rss 51 MB, peak 51 MB)",
+      "progress        : read-light-layer took 3s (rss 179 MB, peak 211 MB)",
+      "progress        : fingerprints took 42s (rss 598 MB, peak 627 MB)",
+      "progress        : read-previous-release took 75s (rss 1169 MB, peak 1169 MB)",
+      "progress        : building batch 1/3 (1000 dossiers) (rss 1169 MB, peak 1169 MB)",
+      "progress        : building batch 2/3 (116 dossiers) (rss 2226 MB, peak 2329 MB)",
+      "progress        : building batch 3/3 (874 dossiers, the messenger-signal events) (rss 2216 MB, peak 2329 MB)",
+      "progress        : build-dossiers took 113s (rss 2172 MB, peak 2329 MB)",
+      "progress        : assembling the catalog: dossier 1/20380 (rss 2171 MB, peak 2329 MB)",
+      "progress        : assembling the catalog: dossier 5001/20380 (rss 2527 MB, peak 2527 MB)",
+      "progress        : assembling the catalog: dossier 10001/20380 (rss 3305 MB, peak 3304 MB)",
+      "progress        : assembling the catalog: dossier 15001/20380 (rss 3539 MB, peak 3539 MB)",
+      "progress        : assembling the catalog: dossier 20001/20380 (rss 3661 MB, peak 3661 MB)",
+      "progress        : assemble-catalog took 119s (rss 3670 MB, peak 3670 MB)",
+      "progress        : population-anomaly took 2s (rss 3681 MB, peak 3684 MB)",
+      "progress        : serialize-chunks took 51s (rss 3677 MB, peak 3773 MB)",
+      "progress        : changelog-source-accounting-feeds took 4s (rss 3761 MB, peak 3793 MB)",
+      "progress        : alias index built (rss 3769 MB, peak 3793 MB)",
+      "/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/publish_ctas.sh: line 210:  5305 Segmentation fault      (core dumped) GIT_ALTERNATE_OBJECT_DIRECTORIES=\"$DATA_STORE/objects\" \"$@\""
+    ],
+    "parts": [],
+    "reason": "promoted 2026-10-24T01:59:11Z",
+    "scope": "ctas-publish"
+  },
+  "failing_checks": [
+    "ctas.export"
+  ],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: FAIL  check ctas.export failed: integrity, blocking [promoted 2026-10-24T01:59:11Z]",
+    "runner.log: FAIL  export failed; nothing committed",
+    "runner.log: 02:06:47  phase  setup took 2s (peak memory used 1.0 of 15.3 GiB, min available 14.3 GiB, peak swap 0.0 GiB, min headroom 17.3 GiB, min free disk / 86.5 GiB, work 86.5 GiB; 1 samples)",
+    "runner.log: 02:06:47  phase  restore took 98s (peak memory used 1.4 of 15.3 GiB, min available 13.9 GiB, peak swap 0.0 GiB, min headroom 16.9 GiB, min free disk / 80.8 GiB, work 80.8 GiB; 3 samples)",
+    "runner.log: 02:06:47  phase  collect took 935s (peak memory used 1.5 of 15.3 GiB, min available 13.8 GiB, peak swap 0.0 GiB, min headroom 16.8 GiB, min free disk / 79.0 GiB, work 79.0 GiB; 31 samples)",
+    "runner.log: 02:06:47  phase  publish took 569s (peak memory used 5.1 of 15.3 GiB, min available 10.3 GiB, peak swap 0.0 GiB, min headroom 13.3 GiB, min free disk / 70.8 GiB, work 70.8 GiB; 19 samples)",
+    "runner.log: 02:06:47  phase  retention took 35s (peak memory used 1.0 of 15.3 GiB, min available 14.3 GiB, peak swap 0.0 GiB, min headroom 17.3 GiB, min free disk / 73.2 GiB, work 73.2 GiB; 1 samples)",
+    "runner.log: 02:06:47  phase  save took 100s (peak memory used 1.3 of 15.3 GiB, min available 14.0 GiB, peak swap 0.0 GiB, min headroom 17.0 GiB, min free disk / 72.6 GiB, work 72.6 GiB; 3 samples)",
+    "runner.log: 02:06:47  phase  deploy took 1s (no sample)",
+    "publish.log: 2026-11-29 01:56:46 UTC  phase  freeze-database took 0s",
+    "publish.log: FAIL  check ctas.export failed: integrity, blocking [promoted 2026-10-24T01:59:11Z]",
+    "publish.log: 2026-11-29 02:04:30 UTC  FAIL  export failed; nothing committed"
+  ],
+  "note": null,
+  "outcome": "blocked",
+  "phases": [
+    {
+      "log": "runner.log",
+      "phase": "setup",
+      "seconds": 2
+    },
+    {
+      "log": "runner.log",
+      "phase": "restore",
+      "seconds": 98
+    },
+    {
+      "log": "runner.log",
+      "phase": "collect",
+      "seconds": 935
+    },
+    {
+      "log": "runner.log",
+      "phase": "publish",
+      "seconds": 569
+    },
+    {
+      "log": "runner.log",
+      "phase": "retention",
+      "seconds": 35
+    },
+    {
+      "log": "runner.log",
+      "phase": "save",
+      "seconds": 100
+    },
+    {
+      "log": "runner.log",
+      "phase": "deploy",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "freeze-database",
+      "seconds": 0
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "46211975769",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/46211975769",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "ctas-cloud.yml",
+  "written_at": "2026-11-29T02:06:47Z"
+}
