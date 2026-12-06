@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Produced with astropy.io.votable version 7.2.2
+     http://www.astropy.org/ -->
+<VOTABLE version="1.5" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/VOTable-1.5.xsd">
+ <DESCRIPTION>
+  Formats and metadata follow the IVOA documents named in each file;
+  the content is the same retained public evidence as the JSON
+  release, not an independent measurement.
+ </DESCRIPTION>
+ <RESOURCE type="results">
+  <COOSYS ID="ICRS" system="ICRS"/>
+  <TABLE ID="ctas_release_history" name="ctas_release_history">
+   <DESCRIPTION>
+    Checksum-addressed public catalog changes, newest first. Counts
+    describe public CTAS catalog changes, not independent discoveries
+    or scientific validation.
+   </DESCRIPTION>
+   <FIELD ID="published_at" arraysize="*" datatype="unicodeChar" name="published_at" ucd="time.epoch;meta.main">
+    <DESCRIPTION>
+     Release clock of the catalog change. ISO 8601 UTC text; empty
+     when the public record does not retain it.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="change_kind" arraysize="*" datatype="unicodeChar" name="change_kind" ucd="meta.code">
+    <DESCRIPTION>
+     candidate-intake or record-update.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="previous_candidate_count" datatype="long" name="previous_candidate_count" ucd="meta.number">
+    <DESCRIPTION>
+     Public candidates in the previous release.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="candidate_count" datatype="long" name="candidate_count" ucd="meta.number">
+    <DESCRIPTION>
+     Public candidates in this release.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="added_count" datatype="long" name="added_count" ucd="meta.number">
+    <DESCRIPTION>
+     Records added since the previous release.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="removed_count" datatype="long" name="removed_count" ucd="meta.number">
+    <DESCRIPTION>
+     Records removed since the previous release.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="changed_count" datatype="long" name="changed_count" ucd="meta.number">
+    <DESCRIPTION>
+     Existing records whose public content changed.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="summary" arraysize="*" datatype="unicodeChar" name="summary" ucd="meta.note">
+    <DESCRIPTION>
+     Plain-words summary of the change.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="added_source_summary" arraysize="*" datatype="unicodeChar" name="added_source_summary" ucd="meta.number">
+    <DESCRIPTION>
+     JSON object counting added records by discovery survey.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="sample_added" arraysize="*" datatype="unicodeChar" name="sample_added" ucd="meta.id">
+    <DESCRIPTION>
+     JSON list of up to twelve added designations.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="sample_removed" arraysize="*" datatype="unicodeChar" name="sample_removed" ucd="meta.id">
+    <DESCRIPTION>
+     JSON list of up to twelve removed designations.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="catalog_content_checksum_sha256" arraysize="*" datatype="unicodeChar" name="catalog_content_checksum_sha256" ucd="meta.id;meta.cryptographic">
+    <DESCRIPTION>
+     Semantic catalog checksum of this release.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="previous_catalog_content_checksum_sha256" arraysize="*" datatype="unicodeChar" name="previous_catalog_content_checksum_sha256" ucd="meta.id;meta.cryptographic">
+    <DESCRIPTION>
+     Semantic catalog checksum of the previous release.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="base_commit" arraysize="*" datatype="unicodeChar" name="base_commit" ucd="meta.id">
+    <DESCRIPTION>
+     Git commit of the published release the diff was taken against.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="history_basis" arraysize="*" datatype="unicodeChar" name="history_basis" ucd="meta.code">
+    <DESCRIPTION>
+     How the entry was derived.
+    </DESCRIPTION>
+   </FIELD>
+   <PARAM ID="catalog_content_checksum_sha256" arraysize="*" datatype="char" name="catalog_content_checksum_sha256" value="a4f629096203c2e34e34f3df0eb6a419d410a73047741445128f389cc4433dd4"/>
+   <DATA>
+    <TABLEDATA><TR><TD>2026-12-06T16:18:49Z</TD><TD>record-update</TD><TD>21108</TD><TD>21108</TD><TD>0</TD><TD>0</TD><TD>438</TD><TD>Public metadata or evidence changed for 438 existing candidate records.</TD><TD>{}</TD><TD>[]</TD><TD>[]</TD><TD>a4f629096203c2e34e34f3df0eb6a419d410a73047741445128f389cc4433dd4</TD><TD>767385a706140fcd4c94ec561ef65be38237ef905e742adac961dd5dd304b0e8</TD><TD>ca3d14b94b920643ae44c77d3de1e0bbeacfa7cc</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T15:24:17Z</TD><TD>candidate-intake</TD><TD>21097</TD><TD>21108</TD><TD>11</TD><TD>0</TD><TD>4307</TD><TD>+11 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"ATLAS":7,"GOTO":1,"ZTF":2,"source not recorded":1}</TD><TD>["AT2026alez","AT2026amew","AT2026amex","AT2026amey","AT2026amez","AT2026amfa","AT2026amfb","AT2026amfc","AT2026amfd","AT2026amfe","AT2026amff"]</TD><TD>[]</TD><TD>767385a706140fcd4c94ec561ef65be38237ef905e742adac961dd5dd304b0e8</TD><TD>7ca0a8f4c83131bc2896e9003947eaf96f98a42b1f60916ebd77e1841c9bdc8f</TD><TD>bb2da0f6c8219045f1cb985f67c45c6feb604f3e</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T14:11:03Z</TD><TD>record-update</TD><TD>21097</TD><TD>21097</TD><TD>0</TD><TD>0</TD><TD>3818</TD><TD>Public metadata or evidence changed for 3818 existing candidate records.</TD><TD>{}</TD><TD>[]</TD><TD>[]</TD><TD>7ca0a8f4c83131bc2896e9003947eaf96f98a42b1f60916ebd77e1841c9bdc8f</TD><TD>7862062f294a4175683857981d93a547ab06dcd77dc5b4450068585ad2f53f82</TD><TD>1d9bad0075f8974e4b319aa9b811e3dd995ab03c</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T13:16:42Z</TD><TD>candidate-intake</TD><TD>21034</TD><TD>21097</TD><TD>63</TD><TD>0</TD><TD>939</TD><TD>+63 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"ATLAS":3,"GOTO":1,"WFST":59}</TD><TD>["AT2026alff","AT2026allu","AT2026aloi","AT2026alrc","AT2026ambf","AT2026ambg","AT2026ambh","AT2026ambi","AT2026ambj","AT2026ambk","AT2026ambl","AT2026ambm"]</TD><TD>[]</TD><TD>7862062f294a4175683857981d93a547ab06dcd77dc5b4450068585ad2f53f82</TD><TD>5e53a73353fc4a73249481b649ef36ea177931253611810692f93a9820cd088d</TD><TD>4fd95b4cb4a3a56b25fafc40fd13e0aeaf860515</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T12:21:59Z</TD><TD>candidate-intake</TD><TD>21025</TD><TD>21034</TD><TD>18</TD><TD>9</TD><TD>4313</TD><TD>+18 public candidate records and 9 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"Fermi":1,"GOTO":1,"Lasair":2,"SGLF":8,"Vera C. Rubin Observatory":4,"ZTF":2}</TD><TD>["AT2026alcf","AT2026amap","AT2026amaq","AT2026amar","AT2026amas","AT2026amat","AT2026amau","AT2026amav","AT2026amaw","AT2026amax","AT2026amay","AT2026amaz"]</TD><TD>["LSST diaObject 171303963780448278","LSST diaObject 171303965861347398","LSST diaObject 171303965879697459","LSST diaObject 171303965894901834","LSST diaObject 171303966654595115","LSST diaObject 171303966665080845","LSST diaObject 171303966682382388","LSST diaObject 171303966774657118","LSST diaObject 171303966998528043"]</TD><TD>5e53a73353fc4a73249481b649ef36ea177931253611810692f93a9820cd088d</TD><TD>b6b0bf57794018ad28b2267f12550fe9c4d50d3ea3e61027be8e9007f39e326b</TD><TD>d736c8e51b6e346afab50b64c4f21ac5bde00fc7</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T09:42:12Z</TD><TD>candidate-intake</TD><TD>21018</TD><TD>21025</TD><TD>7</TD><TD>0</TD><TD>4309</TD><TD>+7 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"Vera C. Rubin Observatory":7}</TD><TD>["LSST diaObject 171303971505307650","LSST diaObject 171303971524182040","LSST diaObject 171303971540435010","LSST diaObject 171303971551969333","LSST diaObject 171303971553542188","LSST diaObject 171303971639001105","LSST diaObject 171303971794190372"]</TD><TD>[]</TD><TD>b6b0bf57794018ad28b2267f12550fe9c4d50d3ea3e61027be8e9007f39e326b</TD><TD>207eff3b9c09410f2388ba0087600dedabdd39ba0fff5e96f2d65992c08a9a8d</TD><TD>4ca07f9b18115a53e713b771ad8fef122adeac68</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T08:50:01Z</TD><TD>candidate-intake</TD><TD>20911</TD><TD>21018</TD><TD>107</TD><TD>0</TD><TD>830</TD><TD>+107 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"Vera C. Rubin Observatory":107}</TD><TD>["LSST diaObject 170028500542029836","LSST diaObject 170028510474666056","LSST diaObject 170028512703938584","LSST diaObject 170028513091911751","LSST diaObject 170257199421980717","LSST diaObject 170261582809923618","LSST diaObject 170666303905857580","LSST diaObject 171281956426219583","LSST diaObject 171303963715960857","LSST diaObject 171303963750563875","LSST diaObject 171303963780448278","LSST diaObject 171303964721020940"]</TD><TD>[]</TD><TD>207eff3b9c09410f2388ba0087600dedabdd39ba0fff5e96f2d65992c08a9a8d</TD><TD>d2c3a35cc9f083ea9dcb1ee7d9f936d4dbdefdb9ba87770e2f05bd1e3baca1a5</TD><TD>dff72ea83b1969877283acee57cb7a32781075dd</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T07:59:23Z</TD><TD>candidate-intake</TD><TD>20905</TD><TD>20911</TD><TD>6</TD><TD>0</TD><TD>804</TD><TD>+6 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"GOTO":1,"ZTF":5}</TD><TD>["AT2026albh","AT2026amaa","AT2026amab","AT2026amac","AT2026amad","AT2026amae"]</TD><TD>[]</TD><TD>d2c3a35cc9f083ea9dcb1ee7d9f936d4dbdefdb9ba87770e2f05bd1e3baca1a5</TD><TD>c6d02e4dd570df3e17d9fb0f6d91f49511d394a407ff2caa7e2785d3544dca01</TD><TD>b59a8e800d376b5feda2552146db781f626a47a4</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T07:18:22Z</TD><TD>record-update</TD><TD>20905</TD><TD>20905</TD><TD>0</TD><TD>0</TD><TD>313</TD><TD>Public metadata or evidence changed for 313 existing candidate records.</TD><TD>{}</TD><TD>[]</TD><TD>[]</TD><TD>c6d02e4dd570df3e17d9fb0f6d91f49511d394a407ff2caa7e2785d3544dca01</TD><TD>90a397dae5677fdf0aa30ce34dfe3e18cc87d31f1c0e93d575fa30ed5f28e48a</TD><TD>97e25ba2b4be53fd8f3e47abda1f370fecffa555</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T06:36:22Z</TD><TD>candidate-intake</TD><TD>20894</TD><TD>20905</TD><TD>11</TD><TD>0</TD><TD>855</TD><TD>+11 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"DESIRT":7,"YSE":1,"ZTF":1,"source not recorded":2}</TD><TD>["AT2017kiy","AT2026alzr","AT2026alzs","AT2026alzt","AT2026alzu","AT2026alzv","AT2026alzw","AT2026alzx","AT2026alzy","AT2026alzz","GRB 261205A"]</TD><TD>[]</TD><TD>90a397dae5677fdf0aa30ce34dfe3e18cc87d31f1c0e93d575fa30ed5f28e48a</TD><TD>c1770a3b251ba527de8f8ebd1577f6e5982304329cee536ce5d6839b484e854f</TD><TD>751a3c4edb3a0791bda94b76e75799e10fa8a748</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T05:11:12Z</TD><TD>candidate-intake</TD><TD>20890</TD><TD>20894</TD><TD>4</TD><TD>0</TD><TD>20890</TD><TD>+4 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"ATLAS":1,"DESIRT":1,"GOTO":1,"ZTF":1}</TD><TD>["AT2026alfq","AT2026alzp","AT2026alzq","SN2026alrf"]</TD><TD>[]</TD><TD>c1770a3b251ba527de8f8ebd1577f6e5982304329cee536ce5d6839b484e854f</TD><TD>f0a575cad738c0fe5b0378646b1bc33b3aea5c9fdc3fea76fd23f6086915c1e2</TD><TD>9d82e57d92f7681d4039d7c9ea6dbc6357298e3b</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T04:17:34Z</TD><TD>candidate-intake</TD><TD>20888</TD><TD>20890</TD><TD>2</TD><TD>0</TD><TD>1008</TD><TD>+2 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"Fermi":2}</TD><TD>["Fermi-GBM-818214349","GRB261205A"]</TD><TD>[]</TD><TD>f0a575cad738c0fe5b0378646b1bc33b3aea5c9fdc3fea76fd23f6086915c1e2</TD><TD>b47f2149860c3293448e55ff520c3ca9f9d281c6b98c6340d2e2595dccedc780</TD><TD>4d2ac47b00421eccfac77147f3d021ee040462bb</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T01:13:47Z</TD><TD>candidate-intake</TD><TD>20880</TD><TD>20888</TD><TD>8</TD><TD>0</TD><TD>838</TD><TD>+8 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"ASAS-SN":1,"ATLAS":4,"GOTO":2,"source not recorded":1}</TD><TD>["AT2015ga","AT2026alzj","AT2026alzk","AT2026alzl","AT2026alzm","AT2026alzn","AT2026alzo","SN2026allb"]</TD><TD>[]</TD><TD>b47f2149860c3293448e55ff520c3ca9f9d281c6b98c6340d2e2595dccedc780</TD><TD>fdb34a00238978ab3d9637f920b67277cde8e14970f4da4b5cc54513d65eec1e</TD><TD>031b6948c56d80a9e872b46dd5eb1eb020926a90</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-06T00:21:41Z</TD><TD>record-update</TD><TD>20880</TD><TD>20880</TD><TD>0</TD><TD>0</TD><TD>3715</TD><TD>Public metadata or evidence changed for 3715 existing candidate records.</TD><TD>{}</TD><TD>[]</TD><TD>[]</TD><TD>fdb34a00238978ab3d9637f920b67277cde8e14970f4da4b5cc54513d65eec1e</TD><TD>7976e3ecb6dc1c8ab3080c5646eee3f823bae16b1d64e0fb5f5999ac93f415b8</TD><TD>09628245ba5f719fcd3d1bb2202567314f419b15</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-05T23:11:00Z</TD><TD>record-update</TD><TD>20880</TD><TD>20880</TD><TD>0</TD><TD>0</TD><TD>376</TD><TD>Public metadata or evidence changed for 376 existing candidate records.</TD><TD>{}</TD><TD>[]</TD><TD>[]</TD><TD>7976e3ecb6dc1c8ab3080c5646eee3f823bae16b1d64e0fb5f5999ac93f415b8</TD><TD>f86e7320c33c0caa46cc5c55f9a35b5051ef7109be1a0e8709d26b3e29955d97</TD><TD>2f20333bd2f0365ac1f1cf6e44854c58596e406d</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-05T22:00:48Z</TD><TD>record-update</TD><TD>20880</TD><TD>20880</TD><TD>0</TD><TD>0</TD><TD>3707</TD><TD>Public metadata or evidence changed for 3707 existing candidate records.</TD><TD>{}</TD><TD>[]</TD><TD>[]</TD><TD>f86e7320c33c0caa46cc5c55f9a35b5051ef7109be1a0e8709d26b3e29955d97</TD><TD>c7f2a0902f20169babcad4b225bf269f1cbbdf8a6e25ca7d57c793d9222c6f06</TD><TD>36f4e7d030f3b4ae4329cf173e90998451974f5a</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-05T21:02:52Z</TD><TD>record-update</TD><TD>20880</TD><TD>20880</TD><TD>0</TD><TD>0</TD><TD>358</TD><TD>Public metadata or evidence changed for 358 existing candidate records.</TD><TD>{}</TD><TD>[]</TD><TD>[]</TD><TD>c7f2a0902f20169babcad4b225bf269f1cbbdf8a6e25ca7d57c793d9222c6f06</TD><TD>2dfe9bce9baa8695bd91382988664e0c0607ad8b8458a907c2632ee062d20016</TD><TD>c02cf9b229344d3f3ad0bb2393c41f7a0e73fd38</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-05T20:05:27Z</TD><TD>record-update</TD><TD>20880</TD><TD>20880</TD><TD>0</TD><TD>0</TD><TD>356</TD><TD>Public metadata or evidence changed for 356 existing candidate records.</TD><TD>{}</TD><TD>[]</TD><TD>[]</TD><TD>2dfe9bce9baa8695bd91382988664e0c0607ad8b8458a907c2632ee062d20016</TD><TD>f932119db9c5308ca99dd96a3561c1c9195ab7b95de5b4a5b70dc5f15eb185e4</TD><TD>20eb98abcadf4eb5e58e032cd1a36d4b7214df47</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-05T19:13:20Z</TD><TD>candidate-intake</TD><TD>20878</TD><TD>20880</TD><TD>2</TD><TD>0</TD><TD>834</TD><TD>+2 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"ALeRCE":1,"Fermi":1}</TD><TD>["AT2026alyy","Fermi-GBM-818189848"]</TD><TD>[]</TD><TD>f932119db9c5308ca99dd96a3561c1c9195ab7b95de5b4a5b70dc5f15eb185e4</TD><TD>3872ed2993086d4cbe9961e34aa801cc84c4d330140d284bb4f9d56488d9ec61</TD><TD>60cccbd468e88d665a216feda8caa8f3279ffbe3</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-05T18:20:14Z</TD><TD>candidate-intake</TD><TD>20873</TD><TD>20878</TD><TD>5</TD><TD>0</TD><TD>819</TD><TD>+5 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"GOTO":5}</TD><TD>["AT2026alyt","AT2026alyu","AT2026alyv","AT2026alyw","AT2026alyx"]</TD><TD>[]</TD><TD>3872ed2993086d4cbe9961e34aa801cc84c4d330140d284bb4f9d56488d9ec61</TD><TD>85b6348292702c3716704a3929352755fa828fde8e1f3cc785aa6c1c8cf167a5</TD><TD>d774346832e504f586770cb99f2cf96417d95e79</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-05T17:28:10Z</TD><TD>candidate-intake</TD><TD>20862</TD><TD>20873</TD><TD>11</TD><TD>0</TD><TD>810</TD><TD>+11 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"GOTO":7,"ZTF":3,"source not recorded":1}</TD><TD>["AT2026alvk","AT2026alyj","AT2026alyk","AT2026alyl","AT2026alym","AT2026alyn","AT2026alyo","AT2026alyp","AT2026alyq","AT2026alyr","AT2026alys"]</TD><TD>[]</TD><TD>85b6348292702c3716704a3929352755fa828fde8e1f3cc785aa6c1c8cf167a5</TD><TD>aa1410b565de915a5308b1affa437d7484af105a8d29841ee73a21727e79a5c4</TD><TD>bc6ce71bd41003ae81dba5e62d2bcd92195b23c1</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-05T16:14:02Z</TD><TD>candidate-intake</TD><TD>20851</TD><TD>20862</TD><TD>11</TD><TD>0</TD><TD>4193</TD><TD>+11 public candidate records and 0 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"ATLAS":1,"GOTO":2,"Konus-Wind":1,"ZTF":7}</TD><TD>["AT2026allq","AT2026alrl","AT2026alxc","AT2026alyc","AT2026alyd","AT2026alye","AT2026alyf","AT2026alyg","AT2026alyh","AT2026alyi","KONUS-WIND-20261204T163323972"]</TD><TD>[]</TD><TD>aa1410b565de915a5308b1affa437d7484af105a8d29841ee73a21727e79a5c4</TD><TD>6dfe63fd77f209353e62077d4e7bdb6ba1e7d19c06b18f3ac0bf8b2b7186f1a8</TD><TD>a2b02f88454b15353f4d3758a3eee96ef0a3d47c</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-05T14:19:46Z</TD><TD>candidate-intake</TD><TD>20844</TD><TD>20851</TD><TD>8</TD><TD>1</TD><TD>800</TD><TD>+8 public candidate records and 1 removals; source-reported records are not necessarily newly discovered events.</TD><TD>{"Fermi":1,"GOTO":2,"Pan-STARRS":3,"Vera C. Rubin Observatory":1,"ZTF":1}</TD><TD>["AT2026akvt","AT2026alxw","AT2026alxx","AT2026alxy","AT2026alxz","AT2026alya","AT2026alyb","Fermi-GBM-818171720"]</TD><TD>["LSST diaObject 171268734355243022"]</TD><TD>6dfe63fd77f209353e62077d4e7bdb6ba1e7d19c06b18f3ac0bf8b2b7186f1a8</TD><TD>d409a74a31a3cc28c27051e1c3d032fdfab9fcd5569843037fec75b62abc57d1</TD><TD>caa9b5c320330978435bd94259362edc63a37fee</TD><TD>semantic-diff-from-public-git-base</TD></TR><TR><TD>2026-12-05T13:06:36Z</TD><TD>record-update</TD><TD>20844</TD><TD>20844</TD><TD>0</TD><TD>0</TD><TD>3680</TD><TD>Public metadata or evidence changed for 3680 existing candidate records.</TD><TD>{}</TD><TD>[]</TD><TD>[]</TD><TD>d409a74a31a3cc28c27051e1c3d032fdfab9fcd5569843037fec75b62abc57d1</TD><TD>28b8d84e7415079a64a70f5e2a808d3daf978e1ecbf3293bc35e53dd3e420135</TD><TD>7801c54eefd0fc1fa75868db64061203ddd12f41</TD><TD>semantic-diff-from-public-git-base</TD></TR>
+    </TABLEDATA>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>
