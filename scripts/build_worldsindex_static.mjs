@@ -38,8 +38,11 @@ if (process.env.WORLDSINDEX_SKIP_MONITOR_COPY !== '1') {
   // promotion gate (the monitor cannot promote; the gate runs after it in the publisher).
   const monitorStatus = JSON.parse(await readFile(join(sourceRoot, 'public/data/sync/latest.json'), 'utf8'));
   const promotionLatest = await readFile(join(sourceRoot, 'outputs/promotion/exoplanet-eu/latest.json'), 'utf8').then(JSON.parse).catch(() => null);
+  const nasaPromotionLatest = await readFile(join(sourceRoot, 'outputs/promotion/nasa/latest.json'), 'utf8').then(JSON.parse).catch(() => null);
   if (monitorStatus.datasetPromotion && typeof monitorStatus.datasetPromotion === 'object') {
     monitorStatus.datasetPromotion.latestOutcome = promotionLatest;
+    // Additive (2026-12-10): one latest outcome per gate; `latestOutcome` stays the Exoplanet.eu one.
+    monitorStatus.datasetPromotion.latestOutcomes = { 'exoplanet-eu': promotionLatest, nasa: nasaPromotionLatest };
   }
   await writeFile(join(outputRoot, 'source-monitor.json'), `${JSON.stringify(monitorStatus, null, 2)}\n`);
 }

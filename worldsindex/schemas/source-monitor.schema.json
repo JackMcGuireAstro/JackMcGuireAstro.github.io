@@ -68,6 +68,14 @@
                 ],
                 "description": "Whether the provider's content changed since the last validated run; null when the probe failed and the question cannot be answered."
               },
+              "ingestedMarker": {
+                "type": ["string", "null"],
+                "description": "The provider marker of the snapshot the atlas was built from, for an ingested source whose promotion gate declares one (NASA PS since 2026-12-10)."
+              },
+              "staleSinceIngest": {
+                "type": ["boolean", "null"],
+                "description": "True when the provider's latest marker is newer than the ingested snapshot's: a refresh is due; null when the probe failed; absent for sources without a declared ingest marker."
+              },
               "checkedAt": {
                 "type": "string"
               },

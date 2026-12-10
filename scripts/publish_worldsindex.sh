@@ -238,11 +238,25 @@ if [ "$MONITOR_STATE" = "VALIDATED_CHANGED" ]; then
 fi
 
 # ---- Source-specific promotion gates ------------------------------------------------------
-# Exoplanet.eu is the only source with an automatic gate so far. The gate retrieves, diffs row
-# by row, proposes and bounds a new release contract, rebuilds strictly, replays the database
-# from empty, activates, and verifies — or leaves everything exactly as it was. Its exit code is
-# informational here: a withheld, rejected, or failed promotion is a valid outcome that keeps
-# the previous release active, and the outcome is recorded for the public status file.
+# Two sources have an automatic gate: NASA PS + PSCompPars (the atlas baseline; since
+# 2026-12-10) and Exoplanet.eu. Each gate retrieves, diffs row by row, proposes and bounds a
+# new release contract, rebuilds strictly, replays the database from empty, activates, and
+# verifies — or leaves everything exactly as it was. Exit codes are informational here: a
+# withheld, rejected, or failed promotion is a valid outcome that keeps the previous release
+# active, and the outcome is recorded for the public status file. NASA runs first (it moves the
+# baseline the Exoplanet.eu rows fold into); its own --if-stale rule decides whether a run is
+# due: the monitor saw NASA change this hour, NASA is newer than the ingested snapshot
+# (observation.staleSinceIngest, once a day while a refresh is withheld), or the previous gate
+# run must retry. NASA_PROMOTION_GATE=0 skips it.
+if [ "${NASA_PROMOTION_GATE:-1}" != "0" ] && grep -q '"nasa:promote"' "$SOURCE/package.json" 2>/dev/null; then
+  NASA_EXIT=0
+  (cd "$SOURCE" && npm run --silent nasa:promote -- --if-stale) >>"$LOG" 2>&1 || NASA_EXIT=$?
+  NASA_OUTCOME=$(python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));print(d.get("outcome","UNKNOWN")+(": "+d["detail"] if d.get("detail") else "")+(" ("+d["lastCheck"]+")" if d.get("lastCheck") and d.get("outcome")=="NOT_DUE" else ""))' "$SOURCE/outputs/promotion/nasa/latest.json" 2>/dev/null || echo "UNRECORDED")
+  case "$NASA_OUTCOME" in
+    NOT_DUE*|UNCHANGED*) say "NASA promotion gate: $NASA_OUTCOME" ;;
+    *) say "NASA promotion gate exit $NASA_EXIT — $NASA_OUTCOME" ;;
+  esac
+fi
 # A failed activation must retry even when the provider-monitor fingerprint is
 # unchanged: observed bytes and successfully activated bytes are different states.
 PREVIOUS_PROMOTION=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1])).get("outcome",""))' "$SOURCE/outputs/promotion/exoplanet-eu/latest.json" 2>/dev/null || true)

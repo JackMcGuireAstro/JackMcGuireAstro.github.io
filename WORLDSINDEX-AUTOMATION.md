@@ -100,8 +100,10 @@ Every cycle (fast path, `publish_worldsindex.sh --fast`):
    allowlist, commits, and pushes. Any failure publishes nothing.
 
 Every hour (`WORLDSINDEX_FULL_EVERY`, 3600 s), or when no full run has completed yet, the cycle
-runs the full path instead: the provider monitor over every declared source, the Exoplanet.eu
-promotion gate when that source changed, ExoNexus type checking, tests, lint and production
+runs the full path instead: the provider monitor over every declared source, the NASA PS +
+PSCompPars promotion gate when the archive is ahead of the ingested snapshot (`--if-stale`, see
+"NASA refresh" below), the Exoplanet.eu promotion gate when that source changed, ExoNexus type
+checking, tests, lint and production
 build, atlas regeneration — and then the fast path publishes whatever those produced. So an
 upstream change is detected within the hour and is on the public site within two minutes of
 the gate accepting it,
@@ -533,3 +535,46 @@ Gaia DR4 is released on Wednesday 2 December 2026; the Gaia ESA Archive is down 
   `"NOT_YET_RELEASED"` to `"WAITING_FOR_ARCHIVE"` (archive busy or tables not yet listed),
   `"RETRIEVING"`, then `"AVAILABLE"` (or `"PARTIAL"` with the table that failed its check named in
   the status page line).
+
+## NASA refresh (2026-12-10)
+
+Until this change the NASA Planetary Systems (PS) and PSCompPars tables were a one-time snapshot
+(`nasa-nea-2026-08-23-full-projection-v1`, 6,354 planets) and the monitor's `changed` flag only
+compared one hourly probe with the previous one, so an archive that had moved on since August was
+reported as unchanged and nothing acted on it. Now:
+
+- **Monitor.** Each `nasa-ps` / `nasa-pscomppars` probe also carries `ingestedMarker` (the active
+  snapshot's `max(rowupdate)` / highest `pl_name`) and `staleSinceIngest` (the archive's marker is
+  ahead of it). Both are in `worldsindex/schemas/source-monitor.schema.json` and the published
+  monitor report.
+- **Gate** (builder `scripts/promote-nasa.ts`; `npm run nasa:promote -- --if-stale`, called by
+  `scripts/publish_worldsindex.sh` right after the monitor, before the Exoplanet.eu gate; set
+  `NASA_PROMOTION_GATE=0` to skip it). It runs when the monitor reports the archive stale or changed
+  (at most once a day for "stale", immediately for "changed"), or to retry a failed retrieval or a
+  reversed activation. It re-runs the three declared TAP statements of the active snapshot's
+  `queries.sql` (same columns; a renamed or dropped column fails the query, a changed datatype or
+  unit is a schema change and is REJECTED), freezes the result as
+  `data/snapshots/nasa/<date>-full/`, diffs it planet by planet against the active snapshot, proposes
+  the atlas and the D1 release contract, applies the same policy family as the Exoplanet.eu gate
+  (±2 % of planets, publication rows, atlas objects, identity counts, with absolute floors; every
+  other source pinned, ambiguous identity may grow by at most 20; the first catch-up run from the
+  August snapshot is allowed ±6 %), rebuilds strictly, writes one delta migration
+  (`NNNN_nasa_catalog.sql`: changed and new objects and systems replaced, removed ones deleted,
+  `catalog_nasa_active_snapshot` re-pointed), replays every migration from scratch, activates the
+  pointer `data/snapshots/nasa/ACTIVE.json`, and runs typecheck, tests, lint and build. Any failure
+  reverses everything. Outcomes: `PROMOTED`, `UNCHANGED`, `NOT_DUE`, `WITHHELD_FOR_REVIEW`
+  (`outputs/promotion/nasa/<candidate>/policy.json` names the failed checks), `REJECTED`,
+  `RETRIEVAL_FAILED`, `ACTIVATION_REVERSED`. `outputs/promotion/nasa/latest.json` is merged into the
+  published manifest as `datasetPromotion.latestOutcomes.nasa` (the Exoplanet.eu outcome stays at
+  `latestOutcome`). `npm run nasa:rollback` restores the previous snapshot; `npm run nasa:status`
+  prints the pointer and the last outcome.
+- **Retention.** The gate keeps the active snapshot, the one before it and the August legacy
+  directory (about 68 MB each, uncompressed) and removes older candidate directories and their
+  evidence; NASA delta migrations are never stubbed.
+- **Candidates** (TOI, KOI, K2) stay pinned to the 2026-08-23 projection; the Exoplanet.eu identity
+  rows in D1 are refreshed by the next Exoplanet.eu promotion, as before.
+- **Reading the log.** `NASA promotion gate exit 0 — PROMOTED` means the new tables are live on the
+  next two-minute publication; `NOT_DUE` and `UNCHANGED` are quiet. A `WITHHELD_FOR_REVIEW` line
+  means the archive moved by more than the policy allows: read `policy.json`, and if the move is
+  real, run the gate locally with `WORLDSINDEX_NASA_CATCHUP=1` (the catch-up allowance) and push the
+  resulting state.
