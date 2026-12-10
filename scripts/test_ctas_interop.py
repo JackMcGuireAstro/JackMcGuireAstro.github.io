@@ -256,6 +256,75 @@ class RoundTripTests(unittest.TestCase):
         self.assertEqual(len(astropy_vo), len(rows))
 
 
+class StreamedPhotometryTests(unittest.TestCase):
+    """2026-12-10: the photometry bulk asset (827,000 rows) is written one row group at a time
+    from an on-disk spill of the one pass, and read back row group by row group; the bytes
+    equal the in-memory writer's for the same rows."""
+
+    def candidates(self):
+        return [
+            event(event_id="123e4567-e89b-42d3-a456-426614174000", ra_deg=10.0, dec_deg=-20.0),
+            event(event_id="223e4567-e89b-42d3-a456-426614174001", ra_deg=200.0, dec_deg=45.0),
+            event(event_id="323e4567-e89b-42d3-a456-426614174002", ra_deg=None, dec_deg=None),
+            event(event_id="423e4567-e89b-42d3-a456-426614174003", ra_deg=10.0, dec_deg=-20.0),   # the same pixel as the first
+            event(event_id="023e4567-e89b-42d3-a456-426614174004", ra_deg=10.0, dec_deg=-20.0),   # same pixel, earlier event id
+            event(event_id="523e4567-e89b-42d3-a456-426614174005", follow_up={"observations": []}),
+        ]
+
+    def test_the_stream_writer_reproduces_voparquet_bytes_and_its_check_passes(self):
+        candidates = self.candidates()
+        rows = X.photometry_rows(candidates)
+        specs = I.PHOTOMETRY_COLUMN_SPECS
+        params = {"catalog_content_checksum_sha256": "b" * 64}
+        with patch.object(I, "PARQUET_ROW_GROUP_ROWS", 4), tempfile.TemporaryDirectory() as folder:
+            expected = I.voparquet_bytes(specs=specs, rows=rows, params=params, name="ctas_photometry", description="fixture")
+            path = Path(folder) / "p.parquet"
+            facts = I.write_voparquet_stream(path, specs, iter(rows), params=params, name="ctas_photometry", description="fixture")
+            self.assertEqual(path.read_bytes(), expected)
+            self.assertEqual((facts["rows"], facts["row_groups"], len(facts["digests"]), facts["order_problems"]), (len(rows), 3, 3, []))
+            self.assertEqual(facts["sha256"], hashlib.sha256(expected).hexdigest())
+            self.assertEqual(I.parquet_file_problems("photometry", specs, path, facts), [])
+            # A damaged row group, a wrong row count and a wrong digest are each one problem.
+            self.assertTrue(any("row group" in p for p in I.parquet_file_problems("photometry", specs, path, {**facts, "digests": ["0" * 64] + facts["digests"][1:]})))
+            self.assertTrue(any("rows" in p for p in I.parquet_file_problems("photometry", specs, path, {**facts, "rows": facts["rows"] + 1})))
+            # Rows out of HEALPix order are reported by the writer.
+            disorder = I.write_voparquet_stream(Path(folder) / "d.parquet", specs, iter(rows[::-1]), params=params, name="ctas_photometry", description="fixture")
+            self.assertTrue(disorder["order_problems"])
+            self.assertTrue(any("sorted" in p or "at the end" in p for p in I.parquet_file_problems("photometry", specs, Path(folder) / "d.parquet", disorder)))
+            # An empty table is one empty row group.
+            empty = I.write_voparquet_stream(Path(folder) / "e.parquet", specs, iter([]), params=params, name="ctas_photometry", description="fixture")
+            self.assertEqual((empty["rows"], empty["row_groups"]), (0, 1))
+            self.assertEqual(I.parquet_file_problems("photometry", specs, Path(folder) / "e.parquet", empty), [])
+            self.assertEqual((Path(folder) / "e.parquet").read_bytes(), I.voparquet_bytes(specs=specs, rows=[], params=params, name="ctas_photometry", description="fixture"))
+
+    def test_the_spill_yields_the_sorted_table_and_bulk_artifacts_agree(self):
+        candidates = self.candidates()
+        rows = X.photometry_rows(candidates)
+        with tempfile.TemporaryDirectory() as folder:
+            spill = X.PhotometrySpill(Path(folder))
+            for candidate in candidates:
+                spill.add(candidate)
+            self.assertEqual((spill.events, spill.rows), (6, len(rows)))
+            streamed = list(spill.iter_rows())
+            self.assertEqual(streamed, rows, "the spill's order is sort_rows_by_healpix's order")
+            # The spill from the one pass and the in-memory rows give identical assets.
+            candidate_rows = [[c.get(name) for name in X.CATALOG_CANDIDATE_COLUMNS] for c in candidates]
+            with patch.object(I, "PARQUET_ROW_GROUP_ROWS", 4):
+                from_spill = X.bulk_artifacts([], candidate_rows, "b" * 64, "2026-12-10T00:00:00Z", photometry_source=spill, bulk_dir=Path(folder))
+                from_rows = X.bulk_artifacts([], candidate_rows, "b" * 64, "2026-12-10T00:00:00Z", photometry=rows)
+                from_candidates = X.bulk_artifacts(candidates, candidate_rows, "b" * 64, "2026-12-10T00:00:00Z")
+            spill.close()
+            self.assertFalse(spill.path.exists())
+            for other in (from_rows, from_candidates):
+                self.assertEqual(from_spill[0], other[0])
+                self.assertEqual(from_spill[1], other[1])
+            self.assertEqual(from_spill[3], [])
+            photometry_asset = next(a for a in from_spill[1]["assets"] if a["table"] == "photometry")
+            self.assertEqual(photometry_asset["row_count"], len(rows))
+            self.assertEqual(photometry_asset["sha256"], hashlib.sha256(from_spill[0][X.BULK_PHOTOMETRY_ASSET]).hexdigest())
+            self.assertEqual(sorted(Path(folder).glob("ctas-bulk-*")), [], "the scratch folder is removed")
+
+
 class DataLinkTests(unittest.TestCase):
     def test_rows_cover_every_retained_link_with_core_semantics(self):
         rows = I.datalink_rows_for(event(), "0ab")

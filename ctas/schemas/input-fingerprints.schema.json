@@ -110,6 +110,23 @@
               "items": {
                 "type": "string"
               }
+            },
+            "within_tolerance": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Re-verified dossiers that differed from the reused bytes only in light-curve fit numbers within the fit tolerance (scripts/ctas_release_build.py): counted as reproduced, the reused bytes published."
+            },
+            "within_tolerance_event_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tolerated_paths": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         }

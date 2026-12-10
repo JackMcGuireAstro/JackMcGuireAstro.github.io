@@ -23,7 +23,9 @@ def main(argv: list[str]) -> int:
     build = document.get("build") or {}
     sample = build.get("sample") or {}
     print(f"build {build.get('mode')}: {build.get('reason')}; reused {build.get('reused')}, rebuilt {build.get('rebuilt')}, "
-          f"re-verified {sample.get('size', 0)} with {sample.get('mismatches', 0)} mismatches; "
+          f"re-verified {sample.get('size', 0)} with {sample.get('mismatches', 0)} mismatches"
+          + (f" and {sample['within_tolerance']} reproduced within the light-curve fit tolerance" if sample.get("within_tolerance") else "")
+          + "; "
           f"decisions {json.dumps(build.get('decisions') or {}, sort_keys=True)}; "
           f"last full rebuild {build.get('full_rebuild_at')}")
     if build.get("sample_mismatch_at"):
@@ -35,6 +37,10 @@ def main(argv: list[str]) -> int:
         moved = previous_builder and (previous_builder.get("cpu"), previous_builder.get("python")) != (builder.get("cpu"), builder.get("python"))
         print(f"built on: {builder.get('cpu') or 'unknown CPU'}, Python {builder.get('python')}"
               + (f" (the previous release was built on {previous_builder.get('cpu') or 'unknown CPU'}, Python {previous_builder.get('python')})" if moved else ""))
+    if sample.get("within_tolerance"):
+        print("within tolerance (fit numbers differ past the 7th digit; the reused bytes were published): "
+              + ", ".join(sample.get("within_tolerance_event_ids") or []))
+        print("  paths: " + ", ".join(sample.get("tolerated_paths") or []))
     if sample.get("mismatches"):
         print("mismatched event ids: " + ", ".join(sample.get("mismatched_event_ids") or []))
         for entry in sample.get("differences") or []:

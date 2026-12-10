@@ -140,6 +140,16 @@ TELEMETRY_PUSH_SECONDS=${CTAS_TELEMETRY_PUSH_SECONDS:-300}  # publish phase: pus
 # passes an empty string when it is unset); the default was one per CPU, up to four.
 LIGHTCURVE_WORKERS_SET=${CTAS_LIGHTCURVE_WORKERS:+1}
 export CTAS_LIGHTCURVE_WORKERS="${CTAS_LIGHTCURVE_WORKERS:-2}"
+# Never more workers than CPUs minus one: one CPU stays for the exporter's own main
+# process and the runner agent (2026-12-10).
+CPUS=$(nproc 2>/dev/null || echo 2)
+if [ "$CTAS_LIGHTCURVE_WORKERS" -gt $((CPUS > 1 ? CPUS - 1 : 1)) ] 2>/dev/null; then
+  export CTAS_LIGHTCURVE_WORKERS=$((CPUS > 1 ? CPUS - 1 : 1))
+fi
+# Lower CPU and I/O priority for the publisher; inherited by its workers and children.
+LOW_PRIORITY=()
+command -v nice >/dev/null && LOW_PRIORITY=(nice -n 10)
+command -v ionice >/dev/null && ionice -c 2 -n 7 true 2>/dev/null && LOW_PRIORITY+=(ionice -c 2 -n 7)
 rm -f -- "$RES_TSV" "$PHASES_TSV" "$GUARD_HIT"
 
 free_mb() { df -Pm -- "$1" 2>/dev/null | awk 'NR==2 {print $4+0}'; }
@@ -278,6 +288,15 @@ protect_agent() {  # the runner's own processes are never the kernel's OOM choic
   done
   say "runner agent: $n process(es) excluded from the OOM killer"
 }
+say_cgroup_limit() {  # the memory limit of this job's control group, when it has one below the
+  # machine's: the guard's headroom is the smaller of the two, so a tight limit explains a
+  # "memory ceiling" stop with memory to spare on the machine (2026-12-08).
+  local cg total
+  cg=$(cg_headroom_mb)
+  total=$(awk '/^MemTotal:/ {printf "%d", $2/1024}' /proc/meminfo 2>/dev/null)
+  if [ -n "$cg" ]; then say "control group: ${cg} MB of memory headroom in this job's control group (machine ${total:-?} MB)"
+  else say "control group: no memory limit below the machine's ${total:-?} MB"; fi
+}
 
 # run_guarded <label> <output file> <command ...>: the command in its own process group
 # (OOM score raised, so the kernel picks it before anything else), checked every GUARD_SECONDS.
@@ -396,6 +415,7 @@ set_phase setup
 start_sampler
 add_swap
 protect_agent
+say_cgroup_limit
 if [ "${NO_EXTRA_SWAP:-0}" = 1 ] && [ -z "${LIGHTCURVE_WORKERS_SET:-}" ]; then
   export CTAS_LIGHTCURVE_WORKERS=1
   say "light-curve workers: 1 (no extra swap on this runner)"
@@ -521,7 +541,11 @@ else
   say "building the release${PUBLISH_ARGS:+ (dry run)} (${SITE_FREE} MB free, ${NEED_MB} MB needed; light-curve workers $CTAS_LIGHTCURVE_WORKERS)"
   # CTAS_CHECK_RESULTS collects the classified check results; CTAS_KEEP_FROZEN_DB keeps the
   # frozen database of a run a release check blocked, for the fallback attempt below.
-  run_guarded publisher "$WORK/publish-out.txt" env "${SNAPSHOT_ENV[@]}" \
+  # The publisher and everything it spawns (light-curve workers, the research-tables child)
+  # run at a lower CPU and I/O priority than the runner agent: a 4-vCPU runner at 100 % for
+  # 20 minutes must still answer GitHub (2026-12-08: seven "lost communication" deaths with
+  # memory to spare, on full-rebuild days).
+  run_guarded publisher "$WORK/publish-out.txt" ${LOW_PRIORITY[@]+"${LOW_PRIORITY[@]}"} env "${SNAPSHOT_ENV[@]}" \
     CTAS_SITE="$SITE" CTAS_DB="$DATA/soc.db" CTAS_LOG_DIR="$LOGS/publish" CTAS_CLOUD_RUN_MARKER="$MARKER" \
     CTAS_COLLECTOR_COMMIT="$COLLECTOR_COMMIT" CTAS_RELEASE_TOKEN="$DEPLOY_TOKEN" \
     CTAS_CHECK_RESULTS="$CHECKS_MAIN" CTAS_KEEP_FROZEN_DB="$FROZEN" CHECK_SECRET_ENV="$SECRET_ENV" CHECK_SECRET_FILE="$BACKEND/.env" \
@@ -540,7 +564,7 @@ printf '%s\n' "$PUBLISH_OUT" | grep -q '^published ' && PUBLISHED=1
 # The one fallback attempt (scripts/code_fallback.sh): the code that produced the currently
 # published release, on the same frozen database, under the same ceiling.
 publish_with() {  # <site> <log dir> <results> <marker>
-  run_guarded fallback "$WORK/fallback-out.txt" env \
+  run_guarded fallback "$WORK/fallback-out.txt" ${LOW_PRIORITY[@]+"${LOW_PRIORITY[@]}"} env \
     CTAS_SITE="$1" CTAS_DB="$DATA/soc.db" CTAS_FROZEN_DB="$SNAPSHOT_DB" CTAS_LOG_DIR="$2" CTAS_CHECK_RESULTS="$3" \
     CTAS_CLOUD_RUN_MARKER="$4" CTAS_COLLECTOR_COMMIT="$COLLECTOR_COMMIT" CTAS_RELEASE_TOKEN="$DEPLOY_TOKEN" \
     CHECK_SECRET_ENV="$SECRET_ENV" CHECK_SECRET_FILE="$BACKEND/.env" DATA_BRANCH_DISPATCHER=0 DATA_BRANCH_COMPACT=0 \

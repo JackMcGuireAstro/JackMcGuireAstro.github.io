@@ -52,6 +52,82 @@ DEFAULT_SAMPLE_MINIMUM = 150
 # previous clock and this one.
 RECENCY_HOURS = 72.0
 OBSERVATION_GAP_HOURS = 120.0
+# The reuse sample compares a rebuilt dossier with the reused one. Light-curve fits
+# (scripts/ctas_lightcurve_science.py: scipy least squares, deterministic starts) reproduce
+# to about seven significant digits across GitHub's runner CPU types, not to the last bit
+# (2026-12-09: plateau_slope -0.02820327 against -0.02820232, t0 -11.19527 against
+# -11.19528, on another machine type). A difference confined to the numbers under a
+# light-curve run's result, within these tolerances, and to that run's derived checksum
+# counts as reproduced: the published bytes stay the reused ones. Anything else is a
+# mismatch and makes the release a full rebuild.
+FIT_RELATIVE_TOLERANCE = 1e-4
+FIT_ABSOLUTE_TOLERANCE = 1e-6
+
+
+_FIT_RUN_PATH = re.compile(r"^lightcurve_science\.runs\[\d+\]\.(result\.|resultChecksumSha256$)")
+
+
+def _within_fit_tolerance(a: Any, b: Any) -> bool:
+    if isinstance(a, bool) or isinstance(b, bool) or not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        return False
+    if a != a or b != b:  # NaN
+        return False
+    return abs(a - b) <= FIT_ABSOLUTE_TOLERANCE + FIT_RELATIVE_TOLERANCE * max(abs(a), abs(b))
+
+
+def tolerated_differences(previous: Any, rebuilt: Any) -> tuple[bool, list[str]]:
+    """(reproduced within tolerance, the tolerated paths) for two decoded dossiers.
+
+    Reproduced means every difference is a number under ``lightcurve_science.runs[i].result``
+    within FIT_RELATIVE_TOLERANCE / FIT_ABSOLUTE_TOLERANCE, or that run's
+    ``resultChecksumSha256`` (derived from the result). A structural difference, a differing
+    string or flag, or a number elsewhere, is not tolerated."""
+
+    tolerated: list[str] = []
+    verdict = [True]
+
+    def walk(a: Any, b: Any, path: str) -> None:
+        if not verdict[0]:
+            return
+        if isinstance(a, dict) and isinstance(b, dict):
+            if set(a) != set(b):
+                verdict[0] = False
+                return
+            for key in sorted(a):
+                if a[key] != b[key]:
+                    walk(a[key], b[key], f"{path}.{key}" if path else str(key))
+            return
+        if isinstance(a, list) and isinstance(b, list):
+            if len(a) != len(b):
+                verdict[0] = False
+                return
+            for index, (x, y) in enumerate(zip(a, b)):
+                if x != y:
+                    walk(x, y, f"{path}[{index}]")
+            return
+        if not _FIT_RUN_PATH.match(path):
+            verdict[0] = False
+            return
+        if path.endswith(".resultChecksumSha256"):
+            if isinstance(a, str) and isinstance(b, str):
+                tolerated.append(path)
+                return
+            verdict[0] = False
+            return
+        if _within_fit_tolerance(a, b):
+            tolerated.append(path)
+            return
+        verdict[0] = False
+
+    walk(previous, rebuilt, "")
+    if not verdict[0] or not tolerated:
+        return False, tolerated
+    # A run's checksum may differ only beside a tolerated number of that same run.
+    numeric_runs = {path.split("]", 1)[0] for path in tolerated if not path.endswith(".resultChecksumSha256")}
+    checksum_runs = {path.split("]", 1)[0] for path in tolerated if path.endswith(".resultChecksumSha256")}
+    if not checksum_runs <= numeric_runs:
+        return False, tolerated
+    return True, tolerated
 
 
 def canonical_json(value: Any) -> bytes:
@@ -285,6 +361,14 @@ class DossierStore:
         self._sha256[event_id] = sha256
         if reused:
             self.reused.add(event_id)
+
+    def replace_compressed(self, event_id: str, compressed: bytes, sha256: str) -> None:
+        """Swap a built dossier for the previous release's bytes (a sample dossier that
+        reproduced within the fit tolerance keeps the published bytes)."""
+        if event_id not in self._compressed:
+            raise KeyError(event_id)
+        self._compressed[event_id] = compressed
+        self._sha256[event_id] = sha256
 
     def canonical(self, event_id: str) -> bytes:
         return zlib.decompress(self._compressed[event_id])

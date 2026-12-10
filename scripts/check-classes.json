@@ -31,7 +31,8 @@
     "deploy"
    ],
    "what": "scripts/test_research_browser.py in a real browser (layout, console, accessibility)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "browser.tonight": {
    "class": "advisory",
@@ -39,7 +40,8 @@
     "deploy"
    ],
    "what": "scripts/test_tonight_browser.py in a real browser (layout, console, accessibility)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "browser.tools": {
    "class": "advisory",
@@ -47,7 +49,8 @@
     "deploy"
    ],
    "what": "scripts/test_tools_browser.py in a real browser (layout, console, accessibility)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "browser.worldsindex_lightcurves": {
    "class": "advisory",
@@ -55,7 +58,8 @@
     "deploy"
    ],
    "what": "scripts/test_worldsindex_lightcurves_browser.py in a real browser (layout, console, accessibility)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "browser.worldsindex_live_sources": {
    "class": "advisory",
@@ -63,7 +67,8 @@
     "deploy"
    ],
    "what": "scripts/test_worldsindex_live_sources_browser.py in a real browser (layout, console, accessibility)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "browser.worldsindex_sky": {
    "class": "advisory",
@@ -71,7 +76,8 @@
     "deploy"
    ],
    "what": "scripts/test_worldsindex_sky_browser.py in a real browser (layout, console, accessibility)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.checksums": {
    "class": "always_block",
@@ -633,7 +639,8 @@
     "deploy"
    ],
    "what": "AstroEvidence projection and the frozen evidence schema",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.test_ctas_browser": {
    "class": "advisory",
@@ -642,7 +649,8 @@
     "deploy"
    ],
    "what": "the CTAS pages in a real browser: layout at phone width, heading outline, axe-core WCAG, console errors, first-screen byte budget",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.test_ctas_catalog_model": {
    "class": "advisory",
@@ -659,7 +667,8 @@
     "deploy"
    ],
    "what": "the release changelog reproduces its entry ids (Track 1)",
-   "notes": "Advisory: a round trip or formatting check of a derived export; the primary JSON release it is derived from is verified by integrity checks."
+   "notes": "Advisory: a round trip or formatting check of a derived export; the primary JSON release it is derived from is verified by integrity checks.",
+   "parser": "unittest"
   },
   "ctas.test_ctas_chunk_loader": {
    "class": "integrity",
@@ -685,7 +694,8 @@
     "deploy"
    ],
    "what": "dossier chunk partitioning and reconstruction",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.test_ctas_release_build": {
    "class": "integrity",
@@ -693,7 +703,8 @@
     "ctas-publish",
     "deploy"
    ],
-   "what": "incremental release builder (scripts/ctas_release_build.py): input fingerprints, dossier reuse and repacking, the sample gate, forced full rebuilds (unit tests, no release inputs)"
+   "what": "incremental release builder (scripts/ctas_release_build.py): input fingerprints, dossier reuse and repacking, the sample gate, forced full rebuilds (unit tests, no release inputs)",
+   "parser": "unittest"
   },
   "ctas.test_ctas_feed": {
    "class": "advisory",
@@ -702,7 +713,8 @@
     "deploy"
    ],
    "what": "Atom and JSON Feed set of the release (Track 1 part C)",
-   "notes": "Advisory: a round trip or formatting check of a derived export; the primary JSON release it is derived from is verified by integrity checks."
+   "notes": "Advisory: a round trip or formatting check of a derived export; the primary JSON release it is derived from is verified by integrity checks.",
+   "parser": "unittest"
   },
   "ctas.test_ctas_identity": {
    "class": "integrity",
@@ -710,7 +722,8 @@
     "ctas-publish"
    ],
    "what": "cross-survey identity resolution never merges two designated objects (duplicated records)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.test_ctas_ingest_provenance": {
    "class": "integrity",
@@ -718,7 +731,8 @@
     "ctas-publish"
    ],
    "what": "every exported ingest score and factor matches the frozen database (provenance closure)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.test_ctas_interop": {
    "class": "advisory",
@@ -727,7 +741,8 @@
     "deploy"
    ],
    "what": "ECSV, VOTable, VOParquet, DataLink and PROV-JSON round trips (Track 1)",
-   "notes": "Advisory: a round trip or formatting check of a derived export; the primary JSON release it is derived from is verified by integrity checks."
+   "notes": "Advisory: a round trip or formatting check of a derived export; the primary JSON release it is derived from is verified by integrity checks.",
+   "parser": "unittest"
   },
   "ctas.test_ctas_links": {
    "class": "integrity",
@@ -736,7 +751,8 @@
     "deploy"
    ],
    "what": "link structure of the exported release",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.test_ctas_outcomes": {
    "class": "integrity",
@@ -744,7 +760,8 @@
     "deploy"
    ],
    "what": "forced measurements and limits are never counted as detections",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.test_ctas_positional": {
    "class": "integrity",
@@ -752,7 +769,8 @@
     "deploy"
    ],
    "what": "positional neighbours never merge records or change identity",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.test_ctas_publisher_recovery": {
    "class": "advisory",
@@ -761,7 +779,8 @@
     "deploy"
    ],
    "what": "publisher recovery and snapshot tooling against stand-in repositories (tooling; cannot change published bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.test_ctas_source_health": {
    "class": "advisory",
@@ -769,7 +788,8 @@
     "deploy"
    ],
    "what": "per-source health report (operations report)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ctas.test_ctas_static": {
    "class": "integrity",
@@ -805,7 +825,8 @@
    "scopes": [
     "deploy"
    ],
-   "what": "scripts/test_ctas_required_keys.py: every published dossier carries every key ctas/schemas/candidate-chunk.schema.json requires (2026-11-08: 285 Rubin/LSST records lacked designations)"
+   "what": "scripts/test_ctas_required_keys.py: every published dossier carries every key ctas/schemas/candidate-chunk.schema.json requires (2026-11-08: 285 Rubin/LSST records lacked designations)",
+   "parser": "unittest"
   },
   "ops.cloud_run_marker": {
    "class": "advisory",
@@ -813,7 +834,8 @@
     "deploy"
    ],
    "what": "scripts/test_cloud_run_marker.py (operations tooling; cannot change deployed bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ops.ctas_cloud_state": {
    "class": "advisory",
@@ -821,14 +843,16 @@
     "deploy"
    ],
    "what": "scripts/test_ctas_cloud_state.py (operations tooling; cannot change deployed bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ops.ctas_envelope_archive": {
    "class": "advisory",
    "scopes": [
     "deploy"
    ],
-   "what": "scripts/test_ctas_envelope_archive.py (operations tooling; cannot change deployed bytes)"
+   "what": "scripts/test_ctas_envelope_archive.py (operations tooling; cannot change deployed bytes)",
+   "parser": "unittest"
   },
   "ops.ctas_db_retention": {
    "class": "advisory",
@@ -836,7 +860,8 @@
     "deploy"
    ],
    "what": "scripts/test_ctas_db_retention.py (operations tooling; cannot change deployed bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ops.data_branch": {
    "class": "advisory",
@@ -844,7 +869,8 @@
     "deploy"
    ],
    "what": "scripts/test_data_branch.py (operations tooling; cannot change deployed bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ops.publisher_housekeeping": {
    "class": "advisory",
@@ -852,7 +878,8 @@
     "deploy"
    ],
    "what": "scripts/test_publisher_housekeeping.py (operations tooling; cannot change deployed bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ops.release_checks": {
    "class": "advisory",
@@ -860,21 +887,24 @@
     "deploy"
    ],
    "what": "scripts/test_release_checks.py (operations tooling; cannot change deployed bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ops.release_commit": {
    "class": "advisory",
    "scopes": [
     "deploy"
    ],
-   "what": "scripts/test_release_commit.py: tooling tests that cannot change the published bytes"
+   "what": "scripts/test_release_commit.py: tooling tests that cannot change the published bytes",
+   "parser": "unittest"
   },
   "ops.verify_live": {
    "class": "advisory",
    "scopes": [
     "deploy"
    ],
-   "what": "scripts/test_verify_live.py: the deploy's live check (scripts/verify_live.sh) against a local stand-in for Pages and the data origin (2026-11-08: mismatches named with HTTP status; a rate-limited data origin alone is a warning)"
+   "what": "scripts/test_verify_live.py: the deploy's live check (scripts/verify_live.sh) against a local stand-in for Pages and the data origin (2026-11-08: mismatches named with HTTP status; a rate-limited data origin alone is a warning)",
+   "parser": "unittest"
   },
   "ops.release_issues": {
    "class": "advisory",
@@ -882,7 +912,8 @@
     "deploy"
    ],
    "what": "scripts/test_release_issues.py (operations tooling; cannot change deployed bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ops.run_report": {
    "class": "advisory",
@@ -890,7 +921,8 @@
     "deploy"
    ],
    "what": "scripts/test_run_report.py (operations tooling; cannot change deployed bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ops.shell-syntax": {
    "class": "advisory",
@@ -906,7 +938,8 @@
     "deploy"
    ],
    "what": "scripts/test_watchdog_freshness.py (operations tooling; cannot change deployed bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "ops.worldsindex_cloud_state": {
    "class": "advisory",
@@ -914,7 +947,8 @@
     "deploy"
    ],
    "what": "scripts/test_worldsindex_cloud_state.py (operations tooling; cannot change deployed bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "research.census": {
    "class": "advisory",
@@ -938,7 +972,8 @@
    "scopes": [
     "deploy"
    ],
-   "what": "every internal link and #fragment on every page resolves in the tree; every real page has the same primary navigation ending in the run-list badge and loads the run-list scripts; no page links QualQuest"
+   "what": "every internal link and #fragment on every page resolves in the tree; every real page has the same primary navigation ending in the run-list badge and loads the run-list scripts; no page links QualQuest",
+   "parser": "unittest"
   },
   "site.chrome": {
    "class": "advisory",
@@ -1199,7 +1234,8 @@
     "deploy"
    ],
    "what": "exports read back with Astropy and pyarrow cell for cell (Track 1)",
-   "notes": "Advisory: a round trip or formatting check of a derived export; the primary JSON release it is derived from is verified by integrity checks."
+   "notes": "Advisory: a round trip or formatting check of a derived export; the primary JSON release it is derived from is verified by integrity checks.",
+   "parser": "unittest"
   },
   "worldsindex.test_worldsindex_interop_js": {
    "class": "advisory",
@@ -1216,7 +1252,8 @@
     "deploy"
    ],
    "what": "publisher recovery tooling (cannot change published bytes)",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "worldsindex.test_worldsindex_schemas": {
    "class": "integrity",
@@ -1224,7 +1261,8 @@
     "worldsindex-publish",
     "deploy"
    ],
-   "what": "real-shape regression tests of the release schemas"
+   "what": "real-shape regression tests of the release schemas",
+   "parser": "unittest"
   },
   "worldsindex.test_worldsindex_static": {
    "class": "integrity",
@@ -1233,7 +1271,8 @@
     "deploy"
    ],
    "what": "manifest-declared artifacts, checksums and byte counts, shard set, registry counts",
-   "baseline": true
+   "baseline": true,
+   "parser": "unittest"
   },
   "worldsindex.tooling-syntax": {
    "class": "advisory",
@@ -1272,7 +1311,8 @@
    "scopes": [
     "deploy"
    ],
-   "what": "scripts/test_worldsindex_compare_browser.py in a real browser (Compare tab layout, console, accessibility)"
+   "what": "scripts/test_worldsindex_compare_browser.py in a real browser (Compare tab layout, console, accessibility)",
+   "parser": "unittest"
   },
   "ctas.gate.analysis-screen-provenance": {
    "class": "integrity",
@@ -1287,7 +1327,8 @@
     "ctas-publish",
     "deploy"
    ],
-   "what": "Track 3a collector screens: selection of the latest complete runs, trimmed results, the badge rule, the GW ranking states and the certificate gate, and every published analysis_screens block of the release"
+   "what": "Track 3a collector screens: selection of the latest complete runs, trimmed results, the badge rule, the GW ranking states and the certificate gate, and every published analysis_screens block of the release",
+   "parser": "unittest"
   },
   "ctas.front.screens": {
    "class": "advisory",
@@ -1309,7 +1350,8 @@
     "ctas-publish",
     "deploy"
    ],
-   "what": "Track 2b source comparison: the pair rules, revisions, selections, receipts and the certificate gate, and every published comparison block of the release (schema and gate)"
+   "what": "Track 2b source comparison: the pair rules, revisions, selections, receipts and the certificate gate, and every published comparison block of the release (schema and gate)",
+   "parser": "unittest"
   },
   "ctas.front.comparison": {
    "class": "advisory",
@@ -1338,7 +1380,8 @@
     "ctas-publish",
     "deploy"
    ],
-   "what": "Track 3c part 1: light-curve fits, features, absolute magnitude, jump, periodogram, SALT3 selection, screens, broker parsing, reading rules and consensus, the two certificate gates, and every published lightcurve_science and broker_classes block of the release"
+   "what": "Track 3c part 1: light-curve fits, features, absolute magnitude, jump, periodogram, SALT3 selection, screens, broker parsing, reading rules and consensus, the two certificate gates, and every published lightcurve_science and broker_classes block of the release",
+   "parser": "unittest"
   },
   "ctas.front.lightcurve-science": {
    "class": "advisory",
@@ -1367,7 +1410,8 @@
     "ctas-publish",
     "deploy"
    ],
-   "what": "Track 3c part 2: host posterior, prior activity, extinction and point-source flags, the colour-magnitude point, the isolation forest and neighbours, the two certificate gates, and every published host_association block and the population file of the release"
+   "what": "Track 3c part 2: host posterior, prior activity, extinction and point-source flags, the colour-magnitude point, the isolation forest and neighbours, the two certificate gates, and every published host_association block and the population file of the release",
+   "parser": "unittest"
   },
   "ctas.front.host-association": {
    "class": "advisory",
@@ -1389,7 +1433,8 @@
     "ctas-publish",
     "deploy"
    ],
-   "what": "Track 3d: LVK alert fields, localization MOCs and revisions, galaxy ranking, counterpart registry, neutrino/FRB/X-ray regions and their candidates, the certificate gate, and every published multimessenger block of the release"
+   "what": "Track 3d: LVK alert fields, localization MOCs and revisions, galaxy ranking, counterpart registry, neutrino/FRB/X-ray regions and their candidates, the certificate gate, and every published multimessenger block of the release",
+   "parser": "unittest"
   },
   "ctas.front.multimessenger": {
    "class": "advisory",
@@ -1404,7 +1449,8 @@
     "ctas-publish",
     "deploy"
    ],
-   "what": "Track 4 observer tools: every Swift ToO, TNS AT/classification and AstroNote draft of a sample of the release's real dossiers validates against its draft schema; gap ids follow the stated rule"
+   "what": "Track 4 observer tools: every Swift ToO, TNS AT/classification and AstroNote draft of a sample of the release's real dossiers validates against its draft schema; gap ids follow the stated rule",
+   "parser": "unittest"
   },
   "ctas.front.observer": {
    "class": "advisory",
@@ -1440,7 +1486,8 @@
    "scopes": [
     "deploy"
    ],
-   "what": "Track 5 deploy-time files built from this tree's releases: VOParquet tables round-trip and every SQL example runs (DuckDB), the cone index holds every positioned record once in its astropy-healpix cell, gallery feeds are valid and select exactly what the browser's JavaScript engine selects, the notebooks run"
+   "what": "Track 5 deploy-time files built from this tree's releases: VOParquet tables round-trip and every SQL example runs (DuckDB), the cone index holds every positioned record once in its astropy-healpix cell, gallery feeds are valid and select exactly what the browser's JavaScript engine selects, the notebooks run",
+   "parser": "unittest"
   },
   "visitor.python-client": {
    "class": "advisory",
@@ -1454,21 +1501,24 @@
    "scopes": [
     "deploy"
    ],
-   "what": "scripts/test_visitor_browser.py in a real browser: Follow (watchlist, regions, filters, new since last look, sharing, export), SQL engine, cone search and VOTable, notebook page and links; layout, console, accessibility"
+   "what": "scripts/test_visitor_browser.py in a real browser: Follow (watchlist, regions, filters, new since last look, sharing, export), SQL engine, cone search and VOTable, notebook page and links; layout, console, accessibility",
+   "parser": "unittest"
   },
   "browser.release_pages": {
    "class": "advisory",
    "scopes": [
     "deploy"
    ],
-   "what": "scripts/test_release_pages_browser.py in a real browser: loading budgets per main page on a throttled mobile profile (LCP and first-load JavaScript against the framework targets and a per-page ratchet in benchmarks/performance/budgets.json) and the page-audit fixes (search answer, plain first screen, gzip download links, deep-link title and landing, reading order)"
+   "what": "scripts/test_release_pages_browser.py in a real browser: loading budgets per main page on a throttled mobile profile (LCP and first-load JavaScript against the framework targets and a per-page ratchet in benchmarks/performance/budgets.json) and the page-audit fixes (search answer, plain first screen, gzip download links, deep-link title and landing, reading order)",
+   "parser": "unittest"
   },
   "release.evidence": {
    "class": "advisory",
    "scopes": [
     "deploy"
    ],
-   "what": "scripts/test_release_evidence.py: benchmark files well formed, identity results within thresholds, science-fixture records still published with their stable facts, reproducibility manifests match their files, review packet links resolve, known limitations cover both products"
+   "what": "scripts/test_release_evidence.py: benchmark files well formed, identity results within thresholds, science-fixture records still published with their stable facts, reproducibility manifests match their files, review packet links resolve, known limitations cover both products",
+   "parser": "unittest"
   },
   "worldsindex.test_worldsindex_solar_system": {
    "class": "integrity",

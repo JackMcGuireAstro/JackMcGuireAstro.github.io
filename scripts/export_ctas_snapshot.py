@@ -4247,8 +4247,16 @@ def bulk_artifacts(
     candidates: list[dict[str, Any]], candidate_rows: list[list[Any]],
     catalog_content_checksum_sha256: str, generated_at: str,
     photometry: list[list[Any]] | None = None,
+    photometry_source: "PhotometrySpill | None" = None, bulk_dir: Path | None = None,
 ) -> tuple[dict[str, bytes], dict[str, Any], bytes, list[str]]:
-    """The VOParquet release assets and the Pages-tree index that names them."""
+    """The VOParquet release assets and the Pages-tree index that names them.
+
+    The photometry table comes from ``photometry_source`` (the on-disk spill of the one pass,
+    streamed to the file one row group at a time) or, for fixture exports and tests, from
+    ``photometry`` rows or the candidates themselves; the paths give the same bytes for the
+    same rows (test_ctas_interop pins it)."""
+
+    import tempfile
 
     io_module = interop()
     params = {"catalog_content_checksum_sha256": catalog_content_checksum_sha256}
@@ -4257,38 +4265,56 @@ def bulk_artifacts(
         [io_module.healpix_index(row[column_index["ra_deg"]], row[column_index["dec_deg"]]), *row]
         for row in candidate_rows
     ], io_module.CANDIDATE_BULK_COLUMN_SPECS, ("event_id",))
-    bulk_photometry_rows = photometry_rows(candidates) if photometry is None else photometry
-    tables = (
-        (BULK_CANDIDATES_ASSET, "candidates", io_module.CANDIDATE_BULK_COLUMN_SPECS, bulk_candidate_rows, "ctas_candidates",
-         "One row per public CTAS candidate (the catalog-index candidate table with the release score clock), sorted by HEALPix order 8 nested index."),
-        (BULK_PHOTOMETRY_ASSET, "photometry", io_module.PHOTOMETRY_COLUMN_SPECS, bulk_photometry_rows, "ctas_photometry",
-         "Every retained public photometric observation and limit with its provider and CTAS receipt identifiers, sorted by the event's HEALPix order 8 nested index."),
-    )
     files: dict[str, bytes] = {}
     assets: list[dict[str, Any]] = []
     problems: list[str] = []
-    for asset_name, table_id, specs, rows, table_name, description in tables:
-        # Built straight from the rows: an Astropy table of 145,000 text rows would
-        # hold 4 bytes per character of the longest value in every column.
-        raw = io_module.voparquet_bytes(specs=specs, rows=rows, params=params, name=table_name, description=description)
-        files[asset_name] = raw
-        problems.extend(io_module.parquet_problems(table_id, specs, rows, raw))
-        assets.append({
+
+    def asset_row(asset_name: str, table_id: str, specs: tuple, table_name: str, *, size: int, sha256: str, rows: int) -> dict[str, Any]:
+        return {
             "name": asset_name,
             "table": table_id,
             "table_name": table_name,
-            "bytes": len(raw),
-            "sha256": hashlib.sha256(raw).hexdigest(),
+            "bytes": size,
+            "sha256": sha256,
             "media_type": "application/vnd.apache.parquet",
             "format": io_module.VOPARQUET_FORMAT_NOTE,
             "voparquet_version": io_module.VOPARQUET_VERSION,
-            "row_count": len(rows),
+            "row_count": rows,
             "row_group_rows": io_module.PARQUET_ROW_GROUP_ROWS,
             "sort": [io_module.HEALPIX_COLUMN, "event_id"] + (["mjd", "assertion_id"] if table_id == "photometry" else []),
             "healpix": {"order": io_module.HEALPIX_ORDER, "scheme": "nested", "column": io_module.HEALPIX_COLUMN},
             "columns": [spec.name for spec in specs],
             "catalog_content_checksum_sha256": catalog_content_checksum_sha256,
-        })
+        }
+
+    # The candidate table: one row per candidate, built straight from the rows (an Astropy
+    # table would hold 4 bytes per character of the longest value in every column).
+    specs = io_module.CANDIDATE_BULK_COLUMN_SPECS
+    raw = io_module.voparquet_bytes(
+        specs=specs, rows=bulk_candidate_rows, params=params, name="ctas_candidates",
+        description="One row per public CTAS candidate (the catalog-index candidate table with the release score clock), sorted by HEALPix order 8 nested index.",
+    )
+    files[BULK_CANDIDATES_ASSET] = raw
+    problems.extend(io_module.parquet_problems("candidates", specs, bulk_candidate_rows, raw))
+    assets.append(asset_row(BULK_CANDIDATES_ASSET, "candidates", specs, "ctas_candidates",
+                            size=len(raw), sha256=hashlib.sha256(raw).hexdigest(), rows=len(bulk_candidate_rows)))
+    # The photometry table: streamed to a file in row groups and read back row group by row
+    # group, so the exporter's memory does not grow with the observations (2026-12-10).
+    specs = io_module.PHOTOMETRY_COLUMN_SPECS
+    if photometry_source is None:
+        row_source: Iterable[list[Any]] = photometry_rows(candidates) if photometry is None else photometry
+    else:
+        row_source = photometry_source.iter_rows()
+    with tempfile.TemporaryDirectory(prefix="ctas-bulk-", dir=bulk_dir) as scratch:
+        path = Path(scratch) / BULK_PHOTOMETRY_ASSET
+        facts = io_module.write_voparquet_stream(
+            path, specs, row_source, params=params, name="ctas_photometry",
+            description="Every retained public photometric observation and limit with its provider and CTAS receipt identifiers, sorted by the event's HEALPix order 8 nested index.",
+        )
+        problems.extend(io_module.parquet_file_problems("photometry", specs, path, facts))
+        files[BULK_PHOTOMETRY_ASSET] = path.read_bytes()
+    assets.append(asset_row(BULK_PHOTOMETRY_ASSET, "photometry", specs, "ctas_photometry",
+                            size=facts["bytes"], sha256=facts["sha256"], rows=facts["rows"]))
     document = io_module.bulk_downloads_document(
         catalog_content_checksum_sha256=catalog_content_checksum_sha256, generated_at=generated_at,
         repository=BULK_RELEASE_REPOSITORY, release_tag=BULK_RELEASE_TAG, assets=assets,
@@ -5674,6 +5700,62 @@ def photometry_rows_for(candidate: dict[str, Any]) -> list[list[Any]]:
     return rows
 
 
+class PhotometrySpill:
+    """The photometry bulk table kept on disk while the catalog is assembled, one compressed
+    record per candidate, and handed to the VOParquet stream writer in the published order.
+
+    The exporter used to hold every photometry row as Python objects for the whole one pass
+    and then again for the sort, the pyarrow table and the cell-for-cell read-back: at 827,000
+    rows (2026-12-10, from 145,000 a month before) that was most of a 12 GB peak on the 16 GB
+    runner. Here a candidate's rows are sorted by the within-event terms of the sort key and
+    written to a temporary file; the index in memory is one small tuple per candidate.
+    ``iter_rows`` then yields the candidates in the order of the key's leading terms (HEALPix
+    index, then event id), which with the within-event sort is exactly sort_rows_by_healpix's
+    order (the leading terms are constant within a candidate), and the stream writer sees one
+    row group of rows at a time.
+    """
+
+    TIE_BREAK = ("event_id", "mjd", "assertion_id")
+
+    def __init__(self, directory: Path | None = None) -> None:
+        import tempfile
+
+        self._handle = tempfile.NamedTemporaryFile(prefix="ctas-photometry-", suffix=".spill", dir=directory, delete=False)
+        self.path = Path(self._handle.name)
+        io_module = interop()
+        self._key = io_module.healpix_sort_key(io_module.PHOTOMETRY_COLUMN_SPECS, self.TIE_BREAK)
+        self._index: list[tuple[bool, int, bool, str, int, int]] = []
+        self.rows = 0
+        self.events = 0
+
+    def add(self, candidate: dict[str, Any]) -> None:
+        rows = photometry_rows_for(candidate)
+        self.events += 1
+        if not rows:
+            return
+        rows.sort(key=self._key)
+        pixel, event_id = rows[0][0], rows[0][1]
+        blob = zlib.compress(json.dumps(rows, separators=(",", ":"), allow_nan=True).encode("utf-8"), 1)
+        offset = self._handle.tell()
+        self._handle.write(blob)
+        self._index.append((pixel is None, -1 if pixel is None else int(pixel), event_id is None,
+                            "" if event_id is None else str(event_id), offset, len(blob)))
+        self.rows += len(rows)
+
+    def iter_rows(self) -> Iterable[list[Any]]:
+        self._handle.flush()
+        with open(self.path, "rb") as handle:
+            for _, _, _, _, offset, length in sorted(self._index):
+                handle.seek(offset)
+                yield from json.loads(zlib.decompress(handle.read(length)))
+
+    def close(self) -> None:
+        try:
+            self._handle.close()
+        finally:
+            self.path.unlink(missing_ok=True)
+
+
 SLIM_FIELDS = (
     "event_id", "name", "status", "classification", "latest_retraction_at", "updated_at", "discovery_time",
     "ra_deg", "dec_deg", "discovery_survey", "discovery_magnitude", "primary_messenger", "event_type", "redshift",
@@ -5798,6 +5880,12 @@ def main() -> int:
         help="rebuild every dossier from the database (the same as CTAS_INCREMENTAL=0)",
     )
     args = ap.parse_args()
+    # Where the bulk VOParquet assets are written and the photometry spill lives while the
+    # catalog is assembled: the bulk folder (the runner's work disk), never the Pages tree.
+    import tempfile
+
+    bulk_scratch_dir = Path(args.bulk_dir) if args.bulk_dir else Path(tempfile.gettempdir()) / "ctas-bulk"
+    bulk_scratch_dir.mkdir(parents=True, exist_ok=True)
 
     if args.rebind_link_health:
         if args.database or args.limit or args.dry_run:
@@ -6359,14 +6447,32 @@ def main() -> int:
 
     to_build = set(plan.rebuilt) | set(plan.sample)
     store, minis = build_dossiers(to_build)
-    sample_mismatches = [
-        event_id for event_id in sorted(plan.sample)
-        if store.canonical(event_id) != zlib.decompress(previous.compressed_by_id[event_id])
-    ]
+    sample_mismatches = []
+    sample_tolerated: dict[str, list[str]] = {}
+    for event_id in sorted(plan.sample):
+        previous_canonical = zlib.decompress(previous.compressed_by_id[event_id])
+        if store.canonical(event_id) == previous_canonical:
+            continue
+        # Not byte for byte: light-curve fit numbers reproduce to about seven digits across
+        # runner CPU types (release_build.tolerated_differences); within that, the dossier
+        # counts as reproduced and the published bytes stay the previous release's.
+        reproduced, paths = release_build.tolerated_differences(json.loads(previous_canonical), store.decode(event_id))
+        if reproduced:
+            sample_tolerated[event_id] = paths
+            store.replace_compressed(event_id, previous.compressed_by_id[event_id], hashlib.sha256(previous_canonical).hexdigest())
+        else:
+            sample_mismatches.append(event_id)
     sample_record = {
         "size": len(plan.sample), "mismatches": len(sample_mismatches),
         "mismatched_event_ids": sample_mismatches[:50],
+        "within_tolerance": len(sample_tolerated),
+        "within_tolerance_event_ids": sorted(sample_tolerated)[:50],
+        "tolerated_paths": sorted({path for paths in sample_tolerated.values() for path in paths})[:24],
     }
+    if sample_tolerated:
+        print(f"release build   : {len(sample_tolerated)} of {len(plan.sample)} re-verified dossiers reproduced within the "
+              f"light-curve fit tolerance (first: {sorted(sample_tolerated)[0][:8]} "
+              f"{', '.join(sample_tolerated[sorted(sample_tolerated)[0]][:3])})", file=sys.stderr)
     if sample_mismatches:
         # Where the first few differ, path by path, so a mismatch can be read without a database
         # (2026-12-01: 26 mismatches were reported by event id alone).
@@ -6421,7 +6527,7 @@ def main() -> int:
     slims: list[dict[str, Any]] = []
     candidate_rows: list[list[Any]] = []
     rows_by_event: dict[str, list[Any]] = {}
-    photometry_table: list[list[Any]] = []
+    photometry_spill = PhotometrySpill(bulk_scratch_dir)
     population_minis: list[dict[str, Any]] = []
     datalink_rows_by_bucket: dict[str, list[dict[str, Any]]] = {}
     datalink_events_by_bucket: dict[str, int] = {}
@@ -6569,7 +6675,7 @@ def main() -> int:
                 )
                 tns_links.append(public_link)
         # --- the research and interoperability tables
-        photometry_table.extend(photometry_rows_for(candidate))
+        photometry_spill.add(candidate)
         lightcurve_block = candidate.get("lightcurve_science") or {}
         feature_run = next((r for r in lightcurve_block.get("runs") or [] if r.get("analysisType") == "lightcurve-features"), None)
         population_minis.append({
@@ -7248,14 +7354,13 @@ def main() -> int:
     clock.done("serialize-indexes")
     # Track 1 interoperability products: the VOParquet release assets with their
     # Pages-tree index, and one DataLink links document per dossier bucket.
-    photometry_table = interop().sort_rows_by_healpix(
-        photometry_table, interop().PHOTOMETRY_COLUMN_SPECS, ("event_id", "mjd", "assertion_id"),
-    )
-    bulk_files, bulk_downloads, bulk_downloads_raw, bulk_problems = bulk_artifacts(
-        [], candidate_rows, payload["catalog_content_checksum_sha256"], payload["generated_at"],
-        photometry=photometry_table,
-    )
-    del photometry_table
+    try:
+        bulk_files, bulk_downloads, bulk_downloads_raw, bulk_problems = bulk_artifacts(
+            [], candidate_rows, payload["catalog_content_checksum_sha256"], payload["generated_at"],
+            photometry_source=photometry_spill, bulk_dir=bulk_scratch_dir,
+        )
+    finally:
+        photometry_spill.close()
     progress("bulk VOParquet assets written and read back")
     datalink_files, datalink_manifest, datalink_manifest_raw = interop().datalink_artifacts_from_rows(
         datalink_rows_by_bucket, datalink_events_by_bucket, payload["catalog_content_checksum_sha256"],
@@ -7922,7 +8027,8 @@ def main() -> int:
     # fingerprints are; new top-level keys only (rule N1).
     status["input_fingerprints_path"] = release_build.INPUT_FINGERPRINTS_PATH
     status["build"] = {key: build_record[key] for key in ("mode", "reason", "reused", "rebuilt", "full_rebuild_at") if key in build_record}
-    status["build"]["sample"] = {"size": sample_record["size"], "mismatches": sample_record["mismatches"]}
+    status["build"]["sample"] = {"size": sample_record["size"], "mismatches": sample_record["mismatches"],
+                                 "within_tolerance": sample_record.get("within_tolerance", 0)}
     status["artifacts"]["input_fingerprints"] = {"path": release_build.INPUT_FINGERPRINTS_PATH, "sha256": hashlib.sha256(fingerprints_raw).hexdigest()}
     status_raw = (json.dumps(status, indent=2, sort_keys=True) + "\n").encode()
     certificate_raw = (json.dumps(certificate, indent=2, sort_keys=True) + "\n").encode()
@@ -7981,8 +8087,7 @@ def main() -> int:
     # the rolling GitHub Release that bulk-downloads.json names.
     import tempfile
 
-    bulk_dir = Path(args.bulk_dir) if args.bulk_dir else Path(tempfile.gettempdir()) / "ctas-bulk"
-    bulk_dir.mkdir(parents=True, exist_ok=True)
+    bulk_dir = bulk_scratch_dir
     for stale in bulk_dir.glob("*.parquet"):
         if stale.name not in bulk_files:
             stale.unlink(missing_ok=True)

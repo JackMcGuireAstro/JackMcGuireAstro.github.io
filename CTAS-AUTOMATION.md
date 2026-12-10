@@ -98,6 +98,12 @@ Rules learnt the hard way (October–November 2026):
   fixture-only testing; every new check runs against a full real release first.
 - **Never put swap on the runner's system disk** (2026-11-20: 15 lost runners in four
   days); `/mnt` only, or fewer light-curve workers.
+- **The publisher runs below the runner agent's priority** (`nice -n 10`, `ionice -c 2
+  -n 7`, inherited by the light-curve workers and the research-tables child) and never
+  with more workers than CPUs minus one, so a 20-minute full rebuild at 100 % CPU still
+  answers GitHub (2026-12-08: seven lost runners with memory to spare). The setup log
+  says what memory limit the job's control group has, if any; a "memory ceiling" stop
+  with memory to spare on the machine means that limit, not the machine, was reached.
 
 ## Architecture
 
@@ -251,6 +257,12 @@ cycle changes a few hundred of them: 20 to 27 minutes and 11 to 15.5 GB of the r
   events, the messenger-signal events last with the complete multimessenger index;
 - keeps every dossier of the release as compressed canonical JSON and streams the catalog
   products, statistics and gates from it once; memory no longer grows with the catalog;
+- writes the photometry bulk asset (`ctas-photometry.parquet`, every retained public
+  observation: 827,000 rows on 2026-12-10 and about 20,000 more a day) from an on-disk
+  spill of that pass, one row group of 50,000 rows at a time, and reads it back row group
+  by row group against the digests recorded while writing; the exporter's memory does
+  not grow with the observations either (it held every row three times over before:
+  about 12 GB at that size);
 - writes a bucket's chunk by copying the previous release's bytes when none of its
   dossiers changed, and encodes the others from the store, reading each back.
 
@@ -260,7 +272,14 @@ Safety:
   at least 150; `CTAS_SAMPLE_FRACTION`, `CTAS_SAMPLE_MINIMUM`) and compares the bytes; a
   mismatch turns that cycle into a full rebuild, is recorded in the fingerprints file
   (`build.sample_mismatch_at`) and reported by the advisory check `ctas.incremental-reuse`
-  (an issue), and full rebuilds continue for `CTAS_FULL_REBUILD_HOURS`;
+  (a digest line), and full rebuilds continue for `CTAS_FULL_REBUILD_HOURS`;
+- one kind of difference is not a mismatch (2026-12-10): the light-curve fits reproduce to
+  about seven significant digits across GitHub's runner CPU types, not to the last bit, so
+  a sample dossier that differs only in numbers under `lightcurve_science.runs[i].result`
+  (relative 1e-4 or absolute 1e-6, `scripts/ctas_release_build.py`) and in that run's
+  `resultChecksumSha256` counts as reproduced, keeps the reused bytes, and is counted in
+  `build.sample.within_tolerance` (the reuse check prints the paths). Any other difference
+  is still a mismatch;
 - `CTAS_RELEASE_CLOCK` (an ISO instant) pins the release clock so that two releases of
   the same database can be compared byte for byte; tests and rehearsals only, the runner
   never sets it;

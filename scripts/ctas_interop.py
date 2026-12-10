@@ -530,6 +530,16 @@ def sort_rows_by_healpix(
 ) -> list[list[Any]]:
     """Order rows by HEALPix index (rows without one last), then by the tie-break columns."""
 
+    return sorted(rows, key=healpix_sort_key(specs, tie_break))
+
+
+def healpix_sort_key(specs: tuple[ColumnSpec, ...], tie_break: tuple[str, ...]) -> Callable[[list[Any]], tuple]:
+    """The key sort_rows_by_healpix orders by: (pixel is None, pixel, then for each tie-break
+    column: value is None, the value). Exposed so a table streamed in pieces (the photometry
+    bulk asset, 2026-12-10) can reproduce the same total order: ordering the pieces by the
+    key's leading terms and the rows within a piece by its trailing terms is the same order
+    when the leading terms are constant within a piece."""
+
     position = {spec.name: index for index, spec in enumerate(specs)}
     healpix_position = position[HEALPIX_COLUMN]
 
@@ -542,7 +552,7 @@ def sort_rows_by_healpix(
             parts.append("" if value is None else (value if isinstance(value, (int, float)) else str(value)))
         return tuple(parts)
 
-    return sorted(rows, key=key)
+    return key
 
 
 def voparquet_bytes(
@@ -604,6 +614,216 @@ def voparquet_bytes(
     sink = pa.BufferOutputStream()
     pq.write_table(arrow_table, sink, row_group_size=PARQUET_ROW_GROUP_ROWS, compression="zstd")
     return sink.getvalue().to_pybytes()
+
+
+# ------------------------------------------------------------ streaming VOParquet
+def _arrow_type(spec: ColumnSpec) -> Any:
+    import pyarrow as pa
+
+    if spec.dtype in {"str", "json"}:
+        return pa.string()
+    return {"float": pa.float64(), "int": pa.int64(), "bool": pa.bool_()}[spec.dtype]
+
+
+def _arrow_arrays(specs: tuple[ColumnSpec, ...], rows: list[list[Any]]) -> dict[str, Any]:
+    """One pyarrow array per column from rows, exactly as voparquet_bytes builds them."""
+
+    import pyarrow as pa
+
+    arrays: dict[str, Any] = {}
+    for position, spec in enumerate(specs):
+        if spec.dtype in {"str", "json"}:
+            arrays[spec.name] = pa.array([_coerce(spec, row[position])[0] for row in rows], type=pa.string())
+        else:
+            values = []
+            for row in rows:
+                cell, masked = _coerce(spec, row[position])
+                values.append(None if masked else cell)
+            arrays[spec.name] = pa.array(values, type=_arrow_type(spec))
+    return arrays
+
+
+def _row_group_digest(arrays: dict[str, Any], names: list[str]) -> str:
+    """sha256 of a row group's cells as pyarrow hands them back (canonical JSON per column;
+    the writer and the reader compute it the same way, so a group reads back cell for cell
+    exactly when the digests agree)."""
+
+    digest = hashlib.sha256()
+    for name in names:
+        digest.update(name.encode("utf-8") + b"\0")
+        digest.update(json.dumps(arrays[name].to_pylist(), separators=(",", ":"), allow_nan=True).encode("utf-8"))
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
+class VOParquetStreamWriter:
+    """A VOParquet file written one row group at a time: rows arrive in order through
+    ``write_rows`` and are flushed every PARQUET_ROW_GROUP_ROWS, so the peak memory is one
+    row group, not the table. ``close`` returns the facts ``parquet_file_problems`` checks the
+    file against: row and row-group counts, a digest per row group, and the HEALPix order
+    seen while writing. 2026-12-10: the photometry bulk asset reached 827,000 rows and the
+    exporter held every row as Python objects, then again in Astropy and pyarrow, to write
+    and check it; it peaked at 12 GB on the 16 GB runner.
+    """
+
+    def __init__(self, path: Path, specs: tuple[ColumnSpec, ...], *, params: dict[str, str] | None = None,
+                 name: str = "table", description: str = "", row_group_rows: int | None = None) -> None:
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        self.path = Path(path)
+        self.specs = specs
+        self.names = [spec.name for spec in specs]
+        self.row_group_rows = row_group_rows or PARQUET_ROW_GROUP_ROWS
+        header_table = build_table(specs, [], name=name, description=description)
+        header = voparquet_header_xml(header_table, params=params)
+        schema = pa.schema([pa.field(spec.name, _arrow_type(spec)) for spec in specs]).with_metadata({
+            VOPARQUET_VERSION_KEY: VOPARQUET_VERSION.encode(), VOPARQUET_CONTENT_KEY: header,
+        })
+        self._schema = schema
+        self._writer = pq.ParquetWriter(str(self.path), schema, compression="zstd")
+        self._pending: list[list[Any]] = []
+        self.rows = 0
+        self.row_groups = 0
+        self.digests: list[str] = []
+        self._healpix_position = self.names.index(HEALPIX_COLUMN) if HEALPIX_COLUMN in self.names else None
+        self._last_pixel: int | None = None
+        self._seen_none = False
+        self.order_problems: list[str] = []
+
+    def write_rows(self, rows: Iterable[list[Any]]) -> None:
+        for row in rows:
+            if self._healpix_position is not None and len(self.order_problems) < 4:
+                pixel = row[self._healpix_position]
+                if pixel is None:
+                    self._seen_none = True
+                elif self._seen_none:
+                    self.order_problems.append(f"rows without a HEALPix index are not all at the end (row {self.rows})")
+                elif self._last_pixel is not None and int(pixel) < self._last_pixel:
+                    self.order_problems.append(f"rows are not sorted by {HEALPIX_COLUMN} (row {self.rows})")
+                if pixel is not None:
+                    self._last_pixel = int(pixel)
+            self._pending.append(row)
+            self.rows += 1
+            if len(self._pending) >= self.row_group_rows:
+                self._flush()
+
+    def _flush(self, *, even_if_empty: bool = False) -> None:
+        import pyarrow as pa
+
+        if not self._pending and not even_if_empty:
+            return
+        arrays = _arrow_arrays(self.specs, self._pending)
+        self._writer.write_table(pa.table(arrays, schema=self._schema))
+        self.digests.append(_row_group_digest(arrays, self.names))
+        self.row_groups += 1
+        self._pending = []
+
+    def close(self) -> dict[str, Any]:
+        # An empty table is one empty row group, as pyarrow's write_table writes it.
+        self._flush(even_if_empty=self.row_groups == 0)
+        self._writer.close()
+        return {"rows": self.rows, "row_groups": self.row_groups, "digests": list(self.digests),
+                "order_problems": list(self.order_problems), "bytes": self.path.stat().st_size,
+                "sha256": sha256_file(self.path)}
+
+
+def write_voparquet_stream(
+    path: Path, specs: tuple[ColumnSpec, ...], rows: Iterable[list[Any]], *,
+    params: dict[str, str] | None = None, name: str = "table", description: str = "",
+) -> dict[str, Any]:
+    """voparquet_bytes for a row iterator, straight to ``path``; returns the writer's facts."""
+
+    writer = VOParquetStreamWriter(path, specs, params=params, name=name, description=description)
+    try:
+        writer.write_rows(rows)
+    except BaseException:
+        writer._writer.close()
+        raise
+    return writer.close()
+
+
+def parquet_file_problems(label: str, specs: tuple[ColumnSpec, ...], path: Path, facts: dict[str, Any]) -> list[str]:
+    """parquet_problems for a streamed file: the same metadata, shape and order checks, and
+    every row group read back and compared with the digest the writer recorded (one row group
+    in memory at a time, never the table)."""
+
+    import pyarrow.parquet as pq
+
+    problems: list[str] = list(facts.get("order_problems") or [])
+    problems = [f"{label}: {text}" for text in problems]
+    try:
+        parquet_file = pq.ParquetFile(str(path))
+    except Exception as exc:  # noqa: BLE001
+        return [f"{label}: Parquet does not open ({exc})"]
+    metadata = parquet_file.schema_arrow.metadata or {}
+    if metadata.get(VOPARQUET_VERSION_KEY) != VOPARQUET_VERSION.encode():
+        problems.append(f"{label}: {VOPARQUET_VERSION_KEY.decode()} is {metadata.get(VOPARQUET_VERSION_KEY)!r}")
+    header = metadata.get(VOPARQUET_CONTENT_KEY)
+    if not header:
+        problems.append(f"{label}: {VOPARQUET_CONTENT_KEY.decode()} metadata is missing")
+    else:
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                header_document = astropy_votable.parse(io.BytesIO(header))
+            header_table = header_document.get_first_table()
+            header_fields = [(field.name, field.ucd, field.unit) for field in header_table.fields]
+            expected = [(spec.name, spec.ucd, spec.vounit) for spec in specs]
+            read_fields = [(name, ucd, (unit.to_string("vounit") if unit is not None else None)) for name, ucd, unit in header_fields]
+            if read_fields != expected:
+                problems.append(f"{label}: VOParquet header FIELDs differ from the column specs")
+            if len(header_table.array) != 0:
+                problems.append(f"{label}: VOParquet header carries data rows")
+        except Exception as exc:  # noqa: BLE001
+            problems.append(f"{label}: VOParquet header is not a VOTable ({exc})")
+    names = [spec.name for spec in specs]
+    if parquet_file.schema_arrow.names != names:
+        problems.append(f"{label}: Parquet columns differ from the specs")
+        return problems
+    rows = int(facts.get("rows") or 0)
+    if parquet_file.metadata.num_rows != rows:
+        problems.append(f"{label}: Parquet holds {parquet_file.metadata.num_rows} rows, {rows} written")
+        return problems
+    groups = parquet_file.metadata.num_row_groups
+    if groups != max(1, math.ceil(rows / PARQUET_ROW_GROUP_ROWS)) or groups != len(facts.get("digests") or []):
+        problems.append(f"{label}: {groups} row groups for {rows} rows")
+        return problems
+    last_pixel: int | None = None
+    seen_none = False
+    for index in range(groups):
+        table = parquet_file.read_row_group(index)
+        arrays = {name: table.column(name) for name in names}
+        if _row_group_digest(arrays, names) != facts["digests"][index]:
+            problems.append(f"{label}: Parquet row group {index} does not read back as written")
+            if len(problems) >= 20:
+                return problems
+        if HEALPIX_COLUMN in names:
+            for value in arrays[HEALPIX_COLUMN].to_pylist():
+                if value is None:
+                    seen_none = True
+                elif seen_none:
+                    problems.append(f"{label}: rows without a HEALPix index are not all at the end")
+                    break
+                elif last_pixel is not None and value < last_pixel:
+                    problems.append(f"{label}: rows are not sorted by {HEALPIX_COLUMN}")
+                    break
+                else:
+                    last_pixel = value
+        del table, arrays
+    # Astropy's own reader must agree with pyarrow (schema and one numeric column; see
+    # parquet_problems for why not the whole table).
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            astropy_schema = Table.read(str(path), format="parquet", schema_only=True)
+            astropy_column = Table.read(str(path), format="parquet", include_names=[names[0]])
+    except Exception as exc:  # noqa: BLE001
+        problems.append(f"{label}: Astropy cannot read the Parquet file ({exc})")
+    else:
+        if len(astropy_column) != rows or list(astropy_schema.colnames) != names:
+            problems.append(f"{label}: Astropy reads a different table shape from the Parquet file")
+    return problems
 
 
 # ------------------------------------------------------------- round-trip checking
@@ -1406,7 +1626,7 @@ __all__ = [
     "SOURCE_ACCOUNTING_COLUMN_SPECS", "SOURCE_ACCOUNTING_OUTCOMES", "SOURCE_COLUMN_SPECS",
     "VOPARQUET_FORMAT_NOTE", "VOTABLE_FORMAT_NOTE", "build_table", "bulk_downloads_document",
     "datalink_artifacts", "datalink_document", "datalink_problems", "datalink_rows_for",
-    "ecsv_bytes", "git_identity", "healpix_index", "parquet_problems", "provenance_document",
+    "ecsv_bytes", "git_identity", "healpix_index", "healpix_sort_key", "parquet_file_problems", "parquet_problems", "provenance_document",
     "provenance_problems", "round_trip_problems", "sha256_file", "sort_rows_by_healpix",
-    "tom_target_column_specs", "voparquet_bytes", "votable_bytes",
+    "tom_target_column_specs", "voparquet_bytes", "votable_bytes", "VOParquetStreamWriter", "write_voparquet_stream",
 ]

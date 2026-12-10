@@ -323,6 +323,94 @@ class MismatchDiagnosticTests(unittest.TestCase):
         self.assertIn("lightcurve_science.fits[0].chi2: 12.345678 -> 12.345679", text)
 
 
+class FitToleranceTests(unittest.TestCase):
+    """2026-12-09: a reuse sample mismatched on light-curve fit numbers past the 7th digit
+    (another runner CPU type), which cost a day of full rebuilds. Those differences are
+    tolerated; everything else still is a mismatch."""
+
+    def dossier(self, slope=-0.02820327, t0=-11.19527, checksum="a" * 64, **extra):
+        base = {
+            "event_id": "0250a7b1-0000-4000-8000-000000000000", "name": "SN2026x", "status": "public",
+            "lightcurve_science": {"inputs": {"photometryChecksumSha256": "c" * 64}, "runs": [
+                {"analysisType": "lightcurve-features", "status": "ok", "resultChecksumSha256": "b" * 64,
+                 "result": {"parameters": {"rise": {"value": 3.5, "sigma": 0.2}}}},
+                {"analysisType": "bazin", "status": "ok", "resultChecksumSha256": checksum,
+                 "result": {"success": True, "parameters": {"plateau_slope": {"value": slope, "sigma": 0.001},
+                                                            "t0": {"value": t0, "sigma": 0.01}}, "chi2": 12.5}},
+            ]},
+            "score_model": {"score": 41.2},
+        }
+        base.update(extra)
+        return base
+
+    def test_fit_numbers_past_the_seventh_digit_and_their_checksum_are_tolerated(self):
+        reproduced, paths = R.tolerated_differences(self.dossier(), self.dossier(slope=-0.02820232, t0=-11.19528, checksum="d" * 64))
+        self.assertTrue(reproduced)
+        self.assertEqual(paths, ["lightcurve_science.runs[1].result.parameters.plateau_slope.value",
+                                 "lightcurve_science.runs[1].result.parameters.t0.value",
+                                 "lightcurve_science.runs[1].resultChecksumSha256"])
+
+    def test_identical_dossiers_are_not_a_tolerated_difference(self):
+        self.assertEqual(R.tolerated_differences(self.dossier(), self.dossier()), (False, []))
+
+    def test_a_fit_number_beyond_the_tolerance_is_a_mismatch(self):
+        reproduced, _ = R.tolerated_differences(self.dossier(), self.dossier(slope=-0.0283, checksum="d" * 64))  # 2.8e-3 relative
+        self.assertFalse(reproduced)
+        reproduced, _ = R.tolerated_differences(self.dossier(t0=1000.0), self.dossier(t0=1000.2, checksum="d" * 64))  # 2e-4 relative
+        self.assertFalse(reproduced)
+        reproduced, _ = R.tolerated_differences(self.dossier(t0=1000.0), self.dossier(t0=1000.05, checksum="d" * 64))  # 5e-5 relative
+        self.assertTrue(reproduced)
+
+    def test_anything_outside_a_fit_result_is_a_mismatch(self):
+        for change in ({"score_model": {"score": 41.2000001}}, {"name": "SN2026y"}, {"status": "retracted"}):
+            reproduced, _ = R.tolerated_differences(self.dossier(), self.dossier(**change))
+            self.assertFalse(reproduced, change)
+        # A run's checksum changing without a tolerated number in that run is not explained.
+        reproduced, _ = R.tolerated_differences(self.dossier(), self.dossier(checksum="d" * 64))
+        self.assertFalse(reproduced)
+        # A flag or a string inside the result, a missing key, a longer run list: mismatches.
+        changed = self.dossier(slope=-0.02820232, checksum="d" * 64)
+        changed["lightcurve_science"]["runs"][1]["result"]["success"] = False
+        self.assertFalse(R.tolerated_differences(self.dossier(), changed)[0])
+        changed = self.dossier(slope=-0.02820232, checksum="d" * 64)
+        del changed["lightcurve_science"]["runs"][1]["result"]["chi2"]
+        self.assertFalse(R.tolerated_differences(self.dossier(), changed)[0])
+        changed = self.dossier(slope=-0.02820232, checksum="d" * 64)
+        changed["lightcurve_science"]["runs"].append({"analysisType": "salt3"})
+        self.assertFalse(R.tolerated_differences(self.dossier(), changed)[0])
+
+    def test_the_store_swaps_a_tolerated_dossier_for_the_previous_bytes(self):
+        store = R.DossierStore()
+        store.put_canonical("e1", b'{"a":1}')
+        previous = zlib.compress(b'{"a":0}', 1)
+        store.replace_compressed("e1", previous, hashlib.sha256(b'{"a":0}').hexdigest())
+        self.assertEqual(store.canonical("e1"), b'{"a":0}')
+        self.assertEqual(store.sha256("e1"), hashlib.sha256(b'{"a":0}').hexdigest())
+        self.assertEqual(store.order, ["e1"])
+        with self.assertRaises(KeyError):
+            store.replace_compressed("e2", previous, "x")
+
+    def test_the_reuse_check_reports_the_tolerated_count(self):
+        import io
+        import contextlib
+        import ctas_reuse_check
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "input-fingerprints.json"
+            path.write_text(json.dumps({"build": {
+                "mode": "incremental", "reason": "previous release reused", "reused": 18594, "rebuilt": 1799,
+                "decisions": {"changed": 47}, "full_rebuild_at": "2026-12-09T00:53:27Z",
+                "sample": {"size": 187, "mismatches": 0, "mismatched_event_ids": [], "within_tolerance": 26,
+                           "within_tolerance_event_ids": ["0250a7b1"],
+                           "tolerated_paths": ["lightcurve_science.runs[1].result.parameters.t0.value"]},
+            }}))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = ctas_reuse_check.main(["ctas_reuse_check.py", str(path)])
+        self.assertEqual(code, 0)
+        self.assertIn("26 reproduced within the light-curve fit tolerance", out.getvalue())
+        self.assertIn("lightcurve_science.runs[1].result.parameters.t0.value", out.getvalue())
+
+
 class IsolatedResearchTablesTests(unittest.TestCase):
     """research_table_artifacts runs in a spawned process; a child killed by a signal is run
     once more, a second death is an error, and a Python failure in the child is final."""
