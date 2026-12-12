@@ -1,0 +1,91 @@
+{
+  "check_counts": {
+    "block": 0,
+    "pass": 4,
+    "skip": 0,
+    "warn": 0
+  },
+  "checks": [],
+  "commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+  "decision": {
+    "action": "block",
+    "blocking": [],
+    "explanation": "the runner guard stopped the release (memory ceiling: 202 MB of memory and swap left (floor 1536 MB) (publisher)); the database was still saved and the published release is unchanged. See the phase lines and logs/resources.log.",
+    "main_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "reason": "memory-ceiling"
+  },
+  "event": "workflow_dispatch",
+  "failing_check": null,
+  "failing_checks": [],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: 00:22:06  WARN  previous run died: lost runner: https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/47927245049 (The hosted runner lost communication with the server. Anything in your workflow that terminates the runner process, starves it for CPU/Memory, or blocks its net)",
+    "runner.log: 00:49:58  FAIL  memory ceiling: 202 MB of memory and swap left (floor 1536 MB); stopping the publisher cleanly",
+    "runner.log: 00:53:12  phase  setup took 12s (peak memory used 1.0 of 15.3 GiB, min available 14.3 GiB, peak swap 0.0 GiB, min headroom 14.3 GiB, min free disk / 86.6 GiB, work 86.6 GiB; 1 samples)",
+    "runner.log: 00:53:12  phase  restore took 53s (peak memory used 1.4 of 15.3 GiB, min available 14.0 GiB, peak swap 0.0 GiB, min headroom 14.0 GiB, min free disk / 79.2 GiB, work 79.2 GiB; 2 samples)",
+    "runner.log: 00:53:12  phase  collect took 929s (peak memory used 1.6 of 15.3 GiB, min available 13.7 GiB, peak swap 0.0 GiB, min headroom 13.7 GiB, min free disk / 78.8 GiB, work 78.8 GiB; 31 samples)",
+    "runner.log: 00:53:12  phase  publish took 683s (peak memory used 9.5 of 15.3 GiB, min available 5.8 GiB, peak swap 0.0 GiB, min headroom 5.8 GiB, min free disk / 75.0 GiB, work 75.0 GiB; 22 samples)",
+    "runner.log: 00:53:12  phase  retention took 50s (peak memory used 1.0 of 15.3 GiB, min available 14.3 GiB, peak swap 0.0 GiB, min headroom 14.3 GiB, min free disk / 75.0 GiB, work 75.0 GiB; 2 samples)",
+    "runner.log: 00:53:12  phase  save took 141s (peak memory used 1.2 of 15.3 GiB, min available 14.1 GiB, peak swap 0.0 GiB, min headroom 14.1 GiB, min free disk / 74.3 GiB, work 74.3 GiB; 4 samples)",
+    "runner.log: 00:53:12  phase  deploy took 2s (peak memory used 0.9 of 15.3 GiB, min available 14.4 GiB, peak swap 0.0 GiB, min headroom 14.4 GiB, min free disk / 75.0 GiB, work 75.0 GiB; 1 samples)",
+    "publish.log: 2026-12-08 00:39:50 UTC  phase  freeze-database took 0s",
+    "publish.log: 2026-12-08 00:48:53 UTC  phase  export took 543s"
+  ],
+  "note": null,
+  "outcome": "failed",
+  "phases": [
+    {
+      "log": "runner.log",
+      "phase": "setup",
+      "seconds": 12
+    },
+    {
+      "log": "runner.log",
+      "phase": "restore",
+      "seconds": 53
+    },
+    {
+      "log": "runner.log",
+      "phase": "collect",
+      "seconds": 929
+    },
+    {
+      "log": "runner.log",
+      "phase": "publish",
+      "seconds": 683
+    },
+    {
+      "log": "runner.log",
+      "phase": "retention",
+      "seconds": 50
+    },
+    {
+      "log": "runner.log",
+      "phase": "save",
+      "seconds": 141
+    },
+    {
+      "log": "runner.log",
+      "phase": "deploy",
+      "seconds": 2
+    },
+    {
+      "log": "publish.log",
+      "phase": "freeze-database",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "export",
+      "seconds": 543
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "47952882003",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/47952882003",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "ctas-cloud.yml",
+  "written_at": "2026-12-08T00:53:12Z"
+}

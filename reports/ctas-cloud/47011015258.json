@@ -1,0 +1,195 @@
+{
+  "check_counts": {
+    "block": 1,
+    "pass": 2,
+    "skip": 0,
+    "warn": 0
+  },
+  "checks": [
+    {
+      "class": "integrity",
+      "id": "ctas.export",
+      "mode": "block",
+      "outcome": "block",
+      "output_tail": [
+        "    ^^^^^^^^^",
+        "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/utils/data_info.py\", line 586, in __set__",
+        "    super().__set__(instance, value)",
+        "    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^",
+        "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/utils/data_info.py\", line 373, in __set__",
+        "    info._attrs[attr] = deepcopy(getattr(value, attr))",
+        "                                 ~~~~~~~^^^^^^^^^^^^^",
+        "MemoryError",
+        "Fatal Python error: Segmentation fault",
+        "",
+        "Current thread 0x00007f1f9629ab80 (most recent call first):",
+        "  Garbage-collecting",
+        "  <no Python frame>",
+        "",
+        "Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, astropy.table._column_mixins, astropy.table._np_utils, yaml._yaml, astropy.io.ascii.cparser, astropy.utils.xml._iterparser, astropy.io.fits._utils, astropy.io.fits.hdu.compressed._compression, erfa.ufunc, astropy.time._parse_times, astropy.io.votable.tablewriter (total: 12))"
+      ],
+      "parts": [],
+      "scope": "ctas-publish"
+    }
+  ],
+  "commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+  "decision": {
+    "action": "block",
+    "blocking": [
+      "ctas.export"
+    ],
+    "blocking_detail": "Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, astropy.table._column_mixins, astropy.table._np_utils, yaml._yaml, astropy.io.ascii.cparser, astropy.utils.xml._iterparser, astropy.io.fits._utils, astropy.io.fits.hdu.compressed._compression, erfa.ufunc, astropy.time._par",
+    "code_fallback": null,
+    "decided_at": "2026-12-03T01:58:12Z",
+    "explanation": "ctas.export failed with the same code that produced the published release: the data or the environment changed",
+    "fallback": false,
+    "main_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "reason": "release-commit-is-current",
+    "release_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "schema": "release-decision@1",
+    "scope": "ctas-publish",
+    "warnings": []
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "integrity",
+    "id": "ctas.export",
+    "mode": "block",
+    "outcome": "block",
+    "output_tail": [
+      "Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, astropy.table._column_mixins, astropy.table._np_utils, yaml._yaml, astropy.io.ascii.cparser, astropy.utils.xml._iterparser, astropy.io.fits._utils, astropy.io.fits.hdu.compressed._compression, erfa.ufunc, astropy.time._parse_times, astropy.io.votable.tablewriter (total: 12)",
+      "release build   : full (a reuse sample mismatched at 2026-12-02T22:45:25Z; full rebuilds for 24 h); 0 dossiers reused, 20740 rebuilt, 0 reused dossiers re-verified",
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 8015, in <module>",
+      "    raise SystemExit(main())",
+      "                     ~~~~^^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 7237, in main",
+      "    research_files, research_manifest, research_manifest_raw = research_table_artifacts_isolated(",
+      "                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^",
+      "        slims, source_universe, payload[\"catalog_content_checksum_sha256\"],",
+      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "        candidate_rows, release_history, event_rows=event_rows,",
+      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "    )",
+      "    ^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 4024, in research_table_artifacts_isolated",
+      "    raise RuntimeError(f\"the research tables could not be built ({last_error})\")",
+      "RuntimeError: the research tables could not be built (exit -11",
+      ")",
+      "                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 3974, in _research_tables_child",
+      "    result = research_table_artifacts(*args, **kwargs)",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 4088, in research_table_artifacts",
+      "    round_trip_problems.extend(io_module.round_trip_problems(",
+      "                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^",
+      "        table_id, table[\"specs\"], table[\"rows\"], ecsv=ecsv_raw, votable=votable_raw,",
+      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "    ))",
+      "    ^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 730, in round_trip_problems",
+      "    problems.extend(_table_problems(label + \" ECSV\", specs, rows, read))",
+      "                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 682, in _table_problems",
+      "    values = _column_values(column)",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 614, in _column_values",
+      "    data = np.asarray(np.ma.getdata(column)).tolist()",
+      "                      ~~~~~~~~~~~~~^^^^^^^^",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/ma/core.py\", line 764, in getdata",
+      "    data = a._data",
+      "           ^^^^^^^",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/ma/core.py\", line 3777, in _get_data",
+      "    return ndarray.view(self, self._baseclass)",
+      "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/table/column.py\", line 713, in __array_finalize__",
+      "    self.info = obj.info",
+      "    ^^^^^^^^^",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/utils/data_info.py\", line 586, in __set__",
+      "    super().__set__(instance, value)",
+      "    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/utils/data_info.py\", line 373, in __set__",
+      "    info._attrs[attr] = deepcopy(getattr(value, attr))",
+      "                                 ~~~~~~~^^^^^^^^^^^^^",
+      "MemoryError",
+      "Fatal Python error: Segmentation fault",
+      "",
+      "Current thread 0x00007f1f9629ab80 (most recent call first):",
+      "  Garbage-collecting",
+      "  <no Python frame>",
+      "",
+      "Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, astropy.table._column_mixins, astropy.table._np_utils, yaml._yaml, astropy.io.ascii.cparser, astropy.utils.xml._iterparser, astropy.io.fits._utils, astropy.io.fits.hdu.compressed._compression, erfa.ufunc, astropy.time._parse_times, astropy.io.votable.tablewriter (total: 12))"
+    ],
+    "parts": [],
+    "reason": "promoted 2026-10-24T01:59:11Z",
+    "scope": "ctas-publish"
+  },
+  "failing_checks": [
+    "ctas.export"
+  ],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: FAIL  check ctas.export failed: integrity, blocking [promoted 2026-10-24T01:59:11Z]",
+    "runner.log: FAIL  export failed; nothing committed",
+    "runner.log: 02:00:13  phase  setup took 3s (peak memory used 1.0 of 15.3 GiB, min available 14.3 GiB, peak swap 0.0 GiB, min headroom 17.3 GiB, min free disk / 86.5 GiB, work 86.5 GiB; 1 samples)",
+    "runner.log: 02:00:13  phase  restore took 51s (peak memory used 1.1 of 15.3 GiB, min available 14.2 GiB, peak swap 0.0 GiB, min headroom 17.2 GiB, min free disk / 83.7 GiB, work 83.7 GiB; 1 samples)",
+    "runner.log: 02:00:13  phase  collect took 933s (peak memory used 1.5 of 15.3 GiB, min available 13.8 GiB, peak swap 0.0 GiB, min headroom 16.8 GiB, min free disk / 78.7 GiB, work 78.7 GiB; 31 samples)",
+    "runner.log: 02:00:13  phase  publish took 1095s (peak memory used 5.5 of 15.3 GiB, min available 9.8 GiB, peak swap 0.0 GiB, min headroom 12.8 GiB, min free disk / 75.2 GiB, work 75.2 GiB; 37 samples)",
+    "runner.log: 02:00:13  phase  retention took 35s (peak memory used 1.0 of 15.3 GiB, min available 14.3 GiB, peak swap 0.0 GiB, min headroom 17.3 GiB, min free disk / 75.2 GiB, work 75.2 GiB; 1 samples)",
+    "runner.log: 02:00:13  phase  save took 84s (peak memory used 1.3 of 15.3 GiB, min available 14.0 GiB, peak swap 0.0 GiB, min headroom 17.0 GiB, min free disk / 74.5 GiB, work 74.5 GiB; 3 samples)",
+    "runner.log: 02:00:13  phase  deploy took 2s (no sample)",
+    "publish.log: 2026-12-03 01:40:15 UTC  phase  freeze-database took 0s",
+    "publish.log: FAIL  check ctas.export failed: integrity, blocking [promoted 2026-10-24T01:59:11Z]",
+    "publish.log: 2026-12-03 01:58:11 UTC  FAIL  export failed; nothing committed"
+  ],
+  "note": null,
+  "outcome": "blocked",
+  "phases": [
+    {
+      "log": "runner.log",
+      "phase": "setup",
+      "seconds": 3
+    },
+    {
+      "log": "runner.log",
+      "phase": "restore",
+      "seconds": 51
+    },
+    {
+      "log": "runner.log",
+      "phase": "collect",
+      "seconds": 933
+    },
+    {
+      "log": "runner.log",
+      "phase": "publish",
+      "seconds": 1095
+    },
+    {
+      "log": "runner.log",
+      "phase": "retention",
+      "seconds": 35
+    },
+    {
+      "log": "runner.log",
+      "phase": "save",
+      "seconds": 84
+    },
+    {
+      "log": "runner.log",
+      "phase": "deploy",
+      "seconds": 2
+    },
+    {
+      "log": "publish.log",
+      "phase": "freeze-database",
+      "seconds": 0
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "47011015258",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/47011015258",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "ctas-cloud.yml",
+  "written_at": "2026-12-03T02:00:13Z"
+}

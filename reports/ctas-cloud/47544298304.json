@@ -1,0 +1,85 @@
+{
+  "check_counts": {
+    "block": 1,
+    "pass": 0,
+    "skip": 0,
+    "warn": 0
+  },
+  "checks": [
+    {
+      "class": "integrity",
+      "id": "ctas.restore",
+      "mode": "block",
+      "outcome": "block",
+      "output_tail": [
+        "ctas_cloud_state restore: gh release download failed: read tcp 10.0.134.247:53206->185.199.108.133:443: read: connection reset by peer",
+        "restored static-inputs.tar.gz"
+      ],
+      "parts": [],
+      "scope": "ctas-publish"
+    }
+  ],
+  "commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+  "decision": {
+    "action": "block",
+    "blocking": [
+      "ctas.restore"
+    ],
+    "blocking_detail": "restored static-inputs.tar.gz",
+    "code_fallback": null,
+    "decided_at": "2026-12-05T16:51:34Z",
+    "explanation": "ctas.restore never fall back (secrets, export safety, restore safety, or builder code site code cannot change)",
+    "fallback": false,
+    "main_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "reason": "not-fallback-eligible",
+    "release_commit": null,
+    "schema": "release-decision@1",
+    "scope": "ctas-publish",
+    "warnings": []
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "integrity",
+    "id": "ctas.restore",
+    "mode": "block",
+    "outcome": "block",
+    "output_tail": [
+      "ctas_cloud_state restore: gh release download failed: read tcp 10.0.134.247:53206->185.199.108.133:443: read: connection reset by peer",
+      "restored static-inputs.tar.gz"
+    ],
+    "parts": [],
+    "reason": "baseline check (ran on real releases before the check history); no history readable",
+    "scope": "ctas-publish"
+  },
+  "failing_checks": [
+    "ctas.restore"
+  ],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: 16:51:34  FAIL  could not restore the state",
+    "runner.log: 16:51:34  phase  setup took 3s (peak memory used 1.0 of 15.3 GiB, min available 14.4 GiB, peak swap 0.0 GiB, min headroom 14.4 GiB, min free disk / 86.6 GiB, work 86.6 GiB; 1 samples)",
+    "runner.log: 16:51:34  phase  restore took 22s (no sample)"
+  ],
+  "note": null,
+  "outcome": "blocked",
+  "phases": [
+    {
+      "log": "runner.log",
+      "phase": "setup",
+      "seconds": 3
+    },
+    {
+      "log": "runner.log",
+      "phase": "restore",
+      "seconds": 22
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "47544298304",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/47544298304",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "ctas-cloud.yml",
+  "written_at": "2026-12-05T16:51:41Z"
+}

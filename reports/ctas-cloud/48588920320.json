@@ -1,0 +1,248 @@
+{
+  "check_counts": {
+    "block": 0,
+    "pass": 82,
+    "skip": 0,
+    "warn": 0
+  },
+  "checks": [],
+  "commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+  "decision": {
+    "action": "proceed",
+    "blocking": [],
+    "blocking_detail": null,
+    "code_fallback": null,
+    "decided_at": "2026-12-10T17:09:08Z",
+    "explanation": "every check passed",
+    "fallback": false,
+    "main_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "reason": "no-blocking-failure",
+    "release_commit": null,
+    "schema": "release-decision@1",
+    "scope": "ctas-publish",
+    "warnings": []
+  },
+  "event": "workflow_dispatch",
+  "failing_check": null,
+  "failing_checks": [],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: 17:15:38  FAIL  could not save the database; the previous state is kept",
+    "runner.log: 17:15:38  phase  setup took 2s (peak memory used 1.2 of 15.6 GiB, min available 14.4 GiB, peak swap 0.0 GiB, min headroom 17.4 GiB, min free disk / 83.4 GiB, work 83.4 GiB; 1 samples)",
+    "runner.log: 17:15:38  phase  restore took 65s (peak memory used 1.3 of 15.6 GiB, min available 14.3 GiB, peak swap 0.0 GiB, min headroom 17.3 GiB, min free disk / 75.5 GiB, work 75.5 GiB; 2 samples)",
+    "runner.log: 17:15:38  phase  collect took 942s (peak memory used 1.6 of 15.6 GiB, min available 14.0 GiB, peak swap 0.0 GiB, min headroom 17.0 GiB, min free disk / 75.2 GiB, work 75.2 GiB; 31 samples)",
+    "runner.log: 17:15:38  phase  publish took 2577s (peak memory used 11.6 of 15.6 GiB, min available 4.0 GiB, peak swap 0.8 GiB, min headroom 6.5 GiB, min free disk / 71.2 GiB, work 71.2 GiB; 85 samples)",
+    "runner.log: 17:15:38  phase  retention took 87s (peak memory used 0.9 of 15.6 GiB, min available 14.7 GiB, peak swap 0.2 GiB, min headroom 17.5 GiB, min free disk / 71.2 GiB, work 71.2 GiB; 3 samples)",
+    "runner.log: 17:15:38  phase  save took 303s (peak memory used 1.2 of 15.6 GiB, min available 14.4 GiB, peak swap 0.2 GiB, min headroom 17.2 GiB, min free disk / 70.5 GiB, work 70.5 GiB; 10 samples)",
+    "publish.log: 2026-12-10 16:26:48 UTC  phase  freeze-database took 0s",
+    "publish.log: 2026-12-10 16:52:43 UTC  phase  export took 1555s",
+    "publish.log: 2026-12-10 16:56:18 UTC  phase  link-check took 215s",
+    "publish.log: 2026-12-10 16:56:36 UTC  phase  bind-link-health took 18s",
+    "publish.log: 2026-12-10 16:57:00 UTC  phase  validate-detail-pages-and-retirement took 24s",
+    "publish.log: 2026-12-10 16:59:52 UTC  phase  test_ctas_static.py took 172s",
+    "publish.log: 2026-12-10 16:59:52 UTC  phase  test_ctas_links.py took 0s",
+    "publish.log: 2026-12-10 16:59:53 UTC  phase  test_ctas_identity.py took 1s",
+    "publish.log: 2026-12-10 16:59:56 UTC  phase  test_ctas_astro_evidence.py took 3s",
+    "publish.log: 2026-12-10 16:59:56 UTC  phase  test_ctas_browser.py took 0s",
+    "publish.log: 2026-12-10 16:59:57 UTC  phase  test_ctas_chunks.py took 1s",
+    "publish.log: 2026-12-10 17:00:30 UTC  phase  test_ctas_release_build.py took 33s",
+    "publish.log: 2026-12-10 17:00:36 UTC  phase  test_ctas_publisher_recovery.py took 6s",
+    "publish.log: 2026-12-10 17:01:27 UTC  phase  test_ctas_interop.py took 51s",
+    "publish.log: 2026-12-10 17:01:27 UTC  phase  test_ctas_changelog.py took 0s",
+    "publish.log: 2026-12-10 17:01:28 UTC  phase  test_ctas_feed.py took 1s",
+    "publish.log: 2026-12-10 17:02:00 UTC  phase  test_ctas_screens.py took 32s",
+    "publish.log: 2026-12-10 17:02:39 UTC  phase  test_ctas_comparison.py took 39s",
+    "publish.log: 2026-12-10 17:03:26 UTC  phase  test_ctas_lightcurve_science.py took 47s",
+    "publish.log: 2026-12-10 17:04:06 UTC  phase  test_ctas_host_association.py took 40s",
+    "publish.log: 2026-12-10 17:04:36 UTC  phase  test_ctas_multimessenger.py took 30s",
+    "publish.log: 2026-12-10 17:04:49 UTC  phase  test_ctas_observer.py took 13s",
+    "publish.log: 2026-12-10 17:06:39 UTC  phase  validate_ctas_schemas.py took 110s",
+    "publish.log: 2026-12-10 17:07:10 UTC  phase  test_ctas_ingest_provenance.py took 31s",
+    "publish.log: 2026-12-10 17:07:11 UTC  phase  javascript-tests took 1s",
+    "publish.log: 2026-12-10 17:07:14 UTC  phase  release-integrity-checks took 3s",
+    "publish.log: 2026-12-10 17:07:23 UTC  phase  upload-bulk-assets took 9s",
+    "publish.log: 2026-12-10 17:09:08 UTC  phase  publish-data-branch took 105s"
+  ],
+  "note": null,
+  "outcome": "failed",
+  "phases": [
+    {
+      "log": "runner.log",
+      "phase": "setup",
+      "seconds": 2
+    },
+    {
+      "log": "runner.log",
+      "phase": "restore",
+      "seconds": 65
+    },
+    {
+      "log": "runner.log",
+      "phase": "collect",
+      "seconds": 942
+    },
+    {
+      "log": "runner.log",
+      "phase": "publish",
+      "seconds": 2577
+    },
+    {
+      "log": "runner.log",
+      "phase": "retention",
+      "seconds": 87
+    },
+    {
+      "log": "runner.log",
+      "phase": "save",
+      "seconds": 303
+    },
+    {
+      "log": "publish.log",
+      "phase": "freeze-database",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "export",
+      "seconds": 1555
+    },
+    {
+      "log": "publish.log",
+      "phase": "link-check",
+      "seconds": 215
+    },
+    {
+      "log": "publish.log",
+      "phase": "bind-link-health",
+      "seconds": 18
+    },
+    {
+      "log": "publish.log",
+      "phase": "validate-detail-pages-and-retirement",
+      "seconds": 24
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_static.py",
+      "seconds": 172
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_links.py",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_identity.py",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_astro_evidence.py",
+      "seconds": 3
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_browser.py",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_chunks.py",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_release_build.py",
+      "seconds": 33
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_publisher_recovery.py",
+      "seconds": 6
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_interop.py",
+      "seconds": 51
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_changelog.py",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_feed.py",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_screens.py",
+      "seconds": 32
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_comparison.py",
+      "seconds": 39
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_lightcurve_science.py",
+      "seconds": 47
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_host_association.py",
+      "seconds": 40
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_multimessenger.py",
+      "seconds": 30
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_observer.py",
+      "seconds": 13
+    },
+    {
+      "log": "publish.log",
+      "phase": "validate_ctas_schemas.py",
+      "seconds": 110
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_ingest_provenance.py",
+      "seconds": 31
+    },
+    {
+      "log": "publish.log",
+      "phase": "javascript-tests",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "release-integrity-checks",
+      "seconds": 3
+    },
+    {
+      "log": "publish.log",
+      "phase": "upload-bulk-assets",
+      "seconds": 9
+    },
+    {
+      "log": "publish.log",
+      "phase": "publish-data-branch",
+      "seconds": 105
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "48588920320",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/48588920320",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "ctas-cloud.yml",
+  "written_at": "2026-12-10T17:15:38Z"
+}

@@ -1,0 +1,195 @@
+{
+  "check_counts": {
+    "block": 1,
+    "pass": 2,
+    "skip": 0,
+    "warn": 0
+  },
+  "checks": [
+    {
+      "class": "integrity",
+      "id": "ctas.export",
+      "mode": "block",
+      "outcome": "block",
+      "output_tail": [
+        "",
+        "Current thread 0x00007f145f444b80 (most recent call first):",
+        "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/utils/data_info.py\", line 373 in __set__",
+        "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/utils/data_info.py\", line 586 in __set__",
+        "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/table/column.py\", line 713 in __array_finalize__",
+        "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/ma/core.py\", line 3777 in _get_data",
+        "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/ma/core.py\", line 764 in getdata",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 614 in _column_values",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 682 in _table_problems",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 730 in round_trip_problems",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 4088 in research_table_artifacts",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 3974 in _research_tables_child",
+        "  File \"<string>\", line 1 in <module>",
+        "",
+        "Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, astropy.table._column_mixins, astropy.table._np_utils, yaml._yaml, astropy.io.ascii.cparser, astropy.utils.xml._iterparser, astropy.io.fits._utils, astropy.io.fits.hdu.compressed._compression, erfa.ufunc, astropy.time._parse_times, astropy.io.votable.tablewriter (total: 12))"
+      ],
+      "parts": [],
+      "scope": "ctas-publish"
+    }
+  ],
+  "commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+  "decision": {
+    "action": "block",
+    "blocking": [
+      "ctas.export"
+    ],
+    "blocking_detail": "Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, astropy.table._column_mixins, astropy.table._np_utils, yaml._yaml, astropy.io.ascii.cparser, astropy.utils.xml._iterparser, astropy.io.fits._utils, astropy.io.fits.hdu.compressed._compression, erfa.ufunc, astropy.time._par",
+    "code_fallback": null,
+    "decided_at": "2026-12-03T23:08:20Z",
+    "explanation": "ctas.export failed with the same code that produced the published release: the data or the environment changed",
+    "fallback": false,
+    "main_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "reason": "release-commit-is-current",
+    "release_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "schema": "release-decision@1",
+    "scope": "ctas-publish",
+    "warnings": []
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "integrity",
+    "id": "ctas.export",
+    "mode": "block",
+    "outcome": "block",
+    "output_tail": [
+      "progress        : assembling the catalog: dossier 1/20763 (rss 2250 MB, peak 2372 MB)",
+      "progress        : assembling the catalog: dossier 5001/20763 (rss 2651 MB, peak 2651 MB)",
+      "progress        : assembling the catalog: dossier 10001/20763 (rss 3417 MB, peak 3416 MB)",
+      "progress        : assembling the catalog: dossier 15001/20763 (rss 3731 MB, peak 3730 MB)",
+      "progress        : assembling the catalog: dossier 20001/20763 (rss 3854 MB, peak 3854 MB)",
+      "progress        : assemble-catalog took 132s (rss 3871 MB, peak 3871 MB)",
+      "progress        : population-anomaly took 3s (rss 3882 MB, peak 3885 MB)",
+      "progress        : serialize-chunks took 58s (rss 3877 MB, peak 3972 MB)",
+      "progress        : changelog-source-accounting-feeds took 6s (rss 3968 MB, peak 3997 MB)",
+      "progress        : alias index built (rss 3972 MB, peak 3997 MB)",
+      "WARNING: the research-table process died (exit -11); running it once more",
+      "Fatal Python error: Segmentation fault",
+      "",
+      "Current thread 0x00007fea10896b80 (most recent call first):",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/utils/data_info.py\", line 373 in __set__",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/utils/data_info.py\", line 586 in __set__",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/table/column.py\", line 713 in __array_finalize__",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/ma/core.py\", line 3777 in _get_data",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/ma/core.py\", line 764 in getdata",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 614 in _column_values",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 682 in _table_problems",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 730 in round_trip_problems",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 4088 in research_table_artifacts",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 3974 in _research_tables_child",
+      "  File \"<string>\", line 1 in <module>",
+      "",
+      "Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, astropy.table._column_mixins, astropy.table._np_utils, yaml._yaml, astropy.io.ascii.cparser, astropy.utils.xml._iterparser, astropy.io.fits._utils, astropy.io.fits.hdu.compressed._compression, erfa.ufunc, astropy.time._parse_times, astropy.io.votable.tablewriter (total: 12)",
+      "release build   : incremental (previous release reused); 18869 dossiers reused, 1894 rebuilt, 188 reused dossiers re-verified",
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 8015, in <module>",
+      "    raise SystemExit(main())",
+      "                     ~~~~^^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 7237, in main",
+      "    research_files, research_manifest, research_manifest_raw = research_table_artifacts_isolated(",
+      "                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^",
+      "        slims, source_universe, payload[\"catalog_content_checksum_sha256\"],",
+      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "        candidate_rows, release_history, event_rows=event_rows,",
+      "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "    )",
+      "    ^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 4024, in research_table_artifacts_isolated",
+      "    raise RuntimeError(f\"the research tables could not be built ({last_error})\")",
+      "RuntimeError: the research tables could not be built (exit -11",
+      "Fatal Python error: Segmentation fault",
+      "",
+      "Current thread 0x00007f145f444b80 (most recent call first):",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/utils/data_info.py\", line 373 in __set__",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/utils/data_info.py\", line 586 in __set__",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/astropy/table/column.py\", line 713 in __array_finalize__",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/ma/core.py\", line 3777 in _get_data",
+      "  File \"/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/ma/core.py\", line 764 in getdata",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 614 in _column_values",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 682 in _table_problems",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/ctas_interop.py\", line 730 in round_trip_problems",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 4088 in research_table_artifacts",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/export_ctas_snapshot.py\", line 3974 in _research_tables_child",
+      "  File \"<string>\", line 1 in <module>",
+      "",
+      "Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, astropy.table._column_mixins, astropy.table._np_utils, yaml._yaml, astropy.io.ascii.cparser, astropy.utils.xml._iterparser, astropy.io.fits._utils, astropy.io.fits.hdu.compressed._compression, erfa.ufunc, astropy.time._parse_times, astropy.io.votable.tablewriter (total: 12))"
+    ],
+    "parts": [],
+    "reason": "promoted 2026-10-24T01:59:11Z",
+    "scope": "ctas-publish"
+  },
+  "failing_checks": [
+    "ctas.export"
+  ],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: FAIL  check ctas.export failed: integrity, blocking [promoted 2026-10-24T01:59:11Z]",
+    "runner.log: FAIL  export failed; nothing committed",
+    "runner.log: 23:10:44  phase  setup took 1s (peak memory used 1.1 of 15.6 GiB, min available 14.5 GiB, peak swap 0.0 GiB, min headroom 17.5 GiB, min free disk / 83.4 GiB, work 83.4 GiB; 1 samples)",
+    "runner.log: 23:10:44  phase  restore took 57s (peak memory used 1.1 of 15.6 GiB, min available 14.5 GiB, peak swap 0.0 GiB, min headroom 17.5 GiB, min free disk / 80.7 GiB, work 80.7 GiB; 1 samples)",
+    "runner.log: 23:10:44  phase  collect took 943s (peak memory used 1.6 of 15.6 GiB, min available 14.0 GiB, peak swap 0.0 GiB, min headroom 17.0 GiB, min free disk / 75.6 GiB, work 75.6 GiB; 32 samples)",
+    "runner.log: 23:10:44  phase  publish took 631s (peak memory used 5.7 of 15.6 GiB, min available 9.9 GiB, peak swap 0.0 GiB, min headroom 12.9 GiB, min free disk / 72.0 GiB, work 72.0 GiB; 21 samples)",
+    "runner.log: 23:10:44  phase  retention took 47s (peak memory used 1.1 of 15.6 GiB, min available 14.6 GiB, peak swap 0.0 GiB, min headroom 17.6 GiB, min free disk / 72.0 GiB, work 72.0 GiB; 1 samples)",
+    "runner.log: 23:10:44  phase  save took 96s (peak memory used 1.3 of 15.6 GiB, min available 14.3 GiB, peak swap 0.0 GiB, min headroom 17.3 GiB, min free disk / 71.3 GiB, work 71.3 GiB; 3 samples)",
+    "runner.log: 23:10:44  phase  deploy took 1s (no sample)",
+    "publish.log: 2026-12-03 22:59:12 UTC  phase  freeze-database took 0s",
+    "publish.log: FAIL  check ctas.export failed: integrity, blocking [promoted 2026-10-24T01:59:11Z]",
+    "publish.log: 2026-12-03 23:08:20 UTC  FAIL  export failed; nothing committed"
+  ],
+  "note": null,
+  "outcome": "blocked",
+  "phases": [
+    {
+      "log": "runner.log",
+      "phase": "setup",
+      "seconds": 1
+    },
+    {
+      "log": "runner.log",
+      "phase": "restore",
+      "seconds": 57
+    },
+    {
+      "log": "runner.log",
+      "phase": "collect",
+      "seconds": 943
+    },
+    {
+      "log": "runner.log",
+      "phase": "publish",
+      "seconds": 631
+    },
+    {
+      "log": "runner.log",
+      "phase": "retention",
+      "seconds": 47
+    },
+    {
+      "log": "runner.log",
+      "phase": "save",
+      "seconds": 96
+    },
+    {
+      "log": "runner.log",
+      "phase": "deploy",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "freeze-database",
+      "seconds": 0
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "47219758839",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/47219758839",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "ctas-cloud.yml",
+  "written_at": "2026-12-03T23:10:44Z"
+}
