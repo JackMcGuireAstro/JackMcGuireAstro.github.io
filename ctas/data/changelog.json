@@ -1,0 +1,1862 @@
+{
+  "claim_boundary": "Entries describe changes between two public CTAS releases, read from the retained provider rows. A new event is a new public record, not a new discovery; a new classification is a provider's assertion, not CTAS's; a source-state change describes CTAS's own ability to query a provider, not the provider's service.",
+  "entries": [
+    {
+      "base_commit": "fa7e089fa180e69749a3db004a9320dfbe4544c0",
+      "candidate_count": 21478,
+      "catalog_content_checksum_sha256": "ca81cc5616bdc75f0c3f106092d34603f72f3c25521f6aa7e9dd9877d091a822",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "e44822c147d76b39e084a38af771ec8bf3114f42caa631f4b823c5070406df63",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 21478,
+      "previous_catalog_content_checksum_sha256": "9b4b8da4b249ea587740742a3d7217c6b0e3f6665bdacb92e4e274b46960a497",
+      "published_at": "2026-12-12T12:46:34Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 3,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "HEASARC",
+          "previous_state": "provider-failure",
+          "source_key": "heasarc",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "2 sources went degraded: IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure).",
+        "1 source recovered: HEASARC (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "29b2a3a4ee8c8a86144806669daf96608b03cc58",
+      "candidate_count": 21478,
+      "catalog_content_checksum_sha256": "9b4b8da4b249ea587740742a3d7217c6b0e3f6665bdacb92e4e274b46960a497",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "99e608cc9ae2534edc0d58d9f9b4fcedd95f258e6827f87aa30d981d84d37235",
+      "new_event_count": 1,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "9033db31-677b-4839-86c5-5ddb6f1247ec",
+          "event_type": "optical-transient",
+          "name": "AT2026amzz",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 21477,
+      "previous_catalog_content_checksum_sha256": "7c79f5aa772d5edfd03d2280c86b4baad9e37f1f369a78606292db71a296f561",
+      "published_at": "2026-12-12T11:50:43Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "ESO Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "eso-archive",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "HEASARC",
+          "previous_state": "scheduled",
+          "source_key": "heasarc",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "scheduled",
+          "source_key": "mast",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "1 new public record (1 from survey not recorded): AT2026amzz.",
+        "3 sources went degraded: HEASARC (scheduled to provider-failure); Mikulski Archive for Space Telescopes (scheduled to provider-failure); WISeREP Public Spectra (scheduled to provider-failure).",
+        "1 source recovered: ESO Science Archive (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "e6fe7902916078059a7ea59b88bfa4b4febdd4d1",
+      "candidate_count": 21477,
+      "catalog_content_checksum_sha256": "7c79f5aa772d5edfd03d2280c86b4baad9e37f1f369a78606292db71a296f561",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [
+        {
+          "kind": "executedQueryReceipts",
+          "text": "CTAS passed 380,000 executed source-query receipts (379,964 to 380,144).",
+          "value": 380000
+        }
+      ],
+      "entry_id": "7ec27229e5b769136f97ecff33d301ab1d8e927e0536c756801739cda0bbe80a",
+      "new_event_count": 3,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "fd6f5b37-8f34-48dc-ab7e-88d5703d7b72",
+          "event_type": "optical-transient",
+          "name": "AT2026alvp",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "f4133fe2-0e1a-4043-a8cb-17de03ead5a5",
+          "event_type": "optical-transient",
+          "name": "AT2026amzx",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "354262e1-a567-4f58-a175-04885c1c4797",
+          "event_type": "optical-transient",
+          "name": "AT2026amzy",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 21474,
+      "previous_catalog_content_checksum_sha256": "cd968c89041be4bc7046dc08fb3ac6c331fb0042597335f08efcca823b947d78",
+      "published_at": "2026-12-12T10:58:04Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 1,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "ESO Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "eso-archive",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "3 new public records (1 from ATLAS, 1 from ZTF, 1 from survey not recorded): AT2026alvp, AT2026amzx, AT2026amzy.",
+        "1 source went degraded: ESO Science Archive (scheduled to provider-failure).",
+        "CTAS passed 380,000 executed source-query receipts (379,964 to 380,144)."
+      ]
+    },
+    {
+      "base_commit": "bf742641876512d30017ee2074efc236f4430e10",
+      "candidate_count": 21474,
+      "catalog_content_checksum_sha256": "cd968c89041be4bc7046dc08fb3ac6c331fb0042597335f08efcca823b947d78",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN II",
+          "event_id": "e0cfaf02-f193-45fe-ad13-821bca2acbce",
+          "kind": "new",
+          "name": "SN2026ajsb",
+          "previous_classification": null
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "02e9d8924cbbf088b8757da34d514941a41142f7142198c24579f29032bb431d",
+      "new_event_count": 1,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "MASTER",
+          "event_id": "a2658c3c-5c72-426f-9ce3-414323ad5f0f",
+          "event_type": "optical-transient",
+          "name": "AT2026amzw",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 21473,
+      "previous_catalog_content_checksum_sha256": "3531e04b89d57689f201e0703581ee9a3463d53f828a0a0d8e0bc90f5e95ec0e",
+      "published_at": "2026-12-12T10:01:33Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 1,
+      "renames": [
+        {
+          "event_id": "e0cfaf02-f193-45fe-ad13-821bca2acbce",
+          "name": "SN2026ajsb",
+          "previous_name": "AT2026ajsb"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 1,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "provider-failure",
+          "source_key": "mast",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "1 new public record (1 from MASTER): AT2026amzw.",
+        "1 new classification: SN2026ajsb is now reported as SN II.",
+        "1 rename (same event id): AT2026ajsb is now SN2026ajsb.",
+        "1 source recovered: Mikulski Archive for Space Telescopes (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "873e8ebd6697e91e57ea7f9c0887f35651e38eed",
+      "candidate_count": 21473,
+      "catalog_content_checksum_sha256": "3531e04b89d57689f201e0703581ee9a3463d53f828a0a0d8e0bc90f5e95ec0e",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "8d324ae031c1f0a740b57bc0df6aad7979c8f22f381ed7938e5acc08411654d3",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 21473,
+      "previous_catalog_content_checksum_sha256": "3b2ea928c64d65153222bf3a894e673b41f2b166be7f30132b0b91a016d65e14",
+      "published_at": "2026-12-12T08:46:05Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 6,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "ESO Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "eso-archive",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "Fink",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-fink",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "Lasair",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-lasair",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "6 sources recovered: ESO Science Archive (provider-failure to scheduled); Fink (provider-failure to active-returning-data); Lasair (provider-failure to scheduled); IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled); and 1 more."
+      ]
+    },
+    {
+      "base_commit": "a4e5ad942f56460643b13522d9fc3f237fad4790",
+      "candidate_count": 21473,
+      "catalog_content_checksum_sha256": "3b2ea928c64d65153222bf3a894e673b41f2b166be7f30132b0b91a016d65e14",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "6f515c6cfbc3288cbed6ad9a14a88051f1a037c3eba8e88f5deaa52c17cbecba",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 21473,
+      "previous_catalog_content_checksum_sha256": "6dd277fb0e40c4d488977a3782d7de996fecd38cdb65d94bc65939a73a72b40b",
+      "published_at": "2026-12-12T07:36:06Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "AAVSO AVSpec Published Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "aavso",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "ESO Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "eso-archive",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "scheduled",
+          "source_key": "mast",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "Fink",
+          "previous_state": "active-returning-data",
+          "source_key": "rubin-fink",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "3 sources went degraded: ESO Science Archive (scheduled to provider-failure); Mikulski Archive for Space Telescopes (scheduled to provider-failure); Fink (active-returning-data to provider-failure).",
+        "1 source recovered: AAVSO AVSpec Published Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "dacbea905e818c0f66b89df78292720a28a2b0de",
+      "candidate_count": 21473,
+      "catalog_content_checksum_sha256": "6dd277fb0e40c4d488977a3782d7de996fecd38cdb65d94bc65939a73a72b40b",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "005acd930d95a9e6db99b53a2e3fc6b43f4afcc60e5ac0d39af5ad8f075fade7",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 21473,
+      "previous_catalog_content_checksum_sha256": "fbbcf9bb0adfb9dd7959579c12241007f7ae24f6fd89b988fb2f9076447cdaac",
+      "published_at": "2026-12-12T06:20:14Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 3,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "AAVSO AVSpec Published Spectra",
+          "previous_state": "scheduled",
+          "source_key": "aavso",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "provider-failure",
+          "source_key": "mast",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "provider-failure",
+          "source_key": "ztf-irsa",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "1 source went degraded: AAVSO AVSpec Published Spectra (scheduled to provider-failure).",
+        "2 sources recovered: Mikulski Archive for Space Telescopes (provider-failure to scheduled); ZTF Public Data-Release Light Curves at IRSA (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "cf0a9d8c27d0c253498e75665c43f9164fd8efc4",
+      "candidate_count": 21473,
+      "catalog_content_checksum_sha256": "fbbcf9bb0adfb9dd7959579c12241007f7ae24f6fd89b988fb2f9076447cdaac",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "4d46339e4ade64b776aa539efcc64292f38fb10d4d2217028c9021df7feef624",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 21473,
+      "previous_catalog_content_checksum_sha256": "a2de21279090f56c2b6b707488f99dad18b2d7819d55ae983bf39f58702dbd37",
+      "published_at": "2026-12-12T05:17:04Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 5,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "irsa",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "NASA/IPAC Extragalactic Database",
+          "previous_state": "provider-failure",
+          "source_key": "ned",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "3 sources went degraded: IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure); WISeREP Public Spectra (scheduled to provider-failure).",
+        "2 sources recovered: NASA/IPAC Infrared Science Archive (provider-failure to scheduled); NASA/IPAC Extragalactic Database (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "5e30d3b2e99ca4ecf8208b7ea4882212b5553aaa",
+      "candidate_count": 21473,
+      "catalog_content_checksum_sha256": "a2de21279090f56c2b6b707488f99dad18b2d7819d55ae983bf39f58702dbd37",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN Ia-91T-like",
+          "event_id": "c9a4fad5-55f9-40a5-8113-624ccc57dc05",
+          "kind": "new",
+          "name": "SN2026ampd",
+          "previous_classification": null
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "c230e6d624237d733951d372afabc4cc786845bd637bff2b7dee6f60d91ebc38",
+      "new_event_count": 1,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "Konus-Wind",
+          "event_id": "d05340f4-b24e-4a13-9eeb-4f9cb1317aff",
+          "event_type": "high-energy-count-rate-trigger",
+          "name": "KONUS-WIND-20261211T190828278",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 21472,
+      "previous_catalog_content_checksum_sha256": "fcb2622dda884d573153e822caf287413e0b91969b0af32178d2099380154ce9",
+      "published_at": "2026-12-12T04:20:04Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 1,
+      "renames": [
+        {
+          "event_id": "c9a4fad5-55f9-40a5-8113-624ccc57dc05",
+          "name": "SN2026ampd",
+          "previous_name": "AT2026ampd"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 5,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "irsa",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "scheduled",
+          "source_key": "mast",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "NASA/IPAC Extragalactic Database",
+          "previous_state": "scheduled",
+          "source_key": "ned",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "Lasair",
+          "previous_state": "scheduled",
+          "source_key": "rubin-lasair",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "scheduled",
+          "source_key": "ztf-irsa",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "1 new public record (1 from Konus-Wind): KONUS-WIND-20261211T190828278.",
+        "1 new classification: SN2026ampd is now reported as SN Ia-91T-like.",
+        "1 rename (same event id): AT2026ampd is now SN2026ampd.",
+        "5 sources went degraded: NASA/IPAC Infrared Science Archive (scheduled to provider-failure); Mikulski Archive for Space Telescopes (scheduled to provider-failure); NASA/IPAC Extragalactic Database (scheduled to provider-failure); Lasair (scheduled to provider-failure); ZTF Public Data-Release Light Curves at IRSA (scheduled to provider-failure)."
+      ]
+    },
+    {
+      "base_commit": "a0a9cb68b625b8a8738368d6057529aca4b982ff",
+      "candidate_count": 21472,
+      "catalog_content_checksum_sha256": "c9db12baf4968f42ea3aaf86b54993ad1a42c3ffe562d53ceb84902cf1f54352",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "73bd96a1cf6814c402f301e8d17a13378419c43423109d758220be17fc684b78",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 21472,
+      "previous_catalog_content_checksum_sha256": "c359ea0553d0a09f8401308cb4f88c2b547648df4de0fc76f7817c5e49b09ea8",
+      "published_at": "2026-12-12T02:27:33Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "ESO Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "eso-archive",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "4 sources recovered: ESO Science Archive (provider-failure to scheduled); IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled); WISeREP Public Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "93bff37ac81a11fe5c8c0ded86f4ccf34f6706f1",
+      "candidate_count": 21472,
+      "catalog_content_checksum_sha256": "c359ea0553d0a09f8401308cb4f88c2b547648df4de0fc76f7817c5e49b09ea8",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "c74825993ecb4a667f61fc54f69224608755b04ed1d11756c5896c24149cdaca",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 21472,
+      "previous_catalog_content_checksum_sha256": "315fc74426ba0f8f87e54c4a653c32934907405a4c9cc89d9620f9c2d6409f6d",
+      "published_at": "2026-12-12T01:11:46Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "ESO Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "eso-archive",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "4 sources went degraded: ESO Science Archive (scheduled to provider-failure); IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure); WISeREP Public Spectra (scheduled to provider-failure)."
+      ]
+    },
+    {
+      "base_commit": "dadda91fcc074152cbe94f9e39bc937bd7b7d716",
+      "candidate_count": 21472,
+      "catalog_content_checksum_sha256": "315fc74426ba0f8f87e54c4a653c32934907405a4c9cc89d9620f9c2d6409f6d",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN II",
+          "event_id": "91c2d4ad-06a5-48d2-8ce5-bd9c008bbf47",
+          "kind": "new",
+          "name": "SN2026wpy",
+          "previous_classification": null
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "e6d5e5689c5c073f2941bf7577f60be414e9505125a234cab80b8c6f2d0b0e44",
+      "new_event_count": 14,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "db44b1a3-75f3-4f9b-ac08-2bf03cec8a7e",
+          "event_type": "optical-transient",
+          "name": "AT2026amfz",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "ca12a6a5-a7cd-4247-b844-1a0758e13956",
+          "event_type": "optical-transient",
+          "name": "AT2026amzh",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "a3bb2caa-00fa-4b70-a1b6-b870624962e9",
+          "event_type": "optical-transient",
+          "name": "AT2026amzi",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "07cb563c-eabe-453b-a2db-a6a5c74d7290",
+          "event_type": "optical-transient",
+          "name": "AT2026amzj",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "9e5b0bfc-139f-4b40-a45b-8bc84bdd2ccc",
+          "event_type": "optical-transient",
+          "name": "AT2026amzk",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "4dc5721f-f892-40b2-8785-d1fec7afe84f",
+          "event_type": "optical-transient",
+          "name": "AT2026amzl",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "a7b88ac9-1770-4c5b-96a7-79e329d9ff76",
+          "event_type": "optical-transient",
+          "name": "AT2026amzm",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "52ba2d49-ed3d-4aea-a517-7d405893752e",
+          "event_type": "optical-transient",
+          "name": "AT2026amzn",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "fa96a5bc-59d6-4c61-8d84-6619e86ae6d1",
+          "event_type": "optical-transient",
+          "name": "AT2026amzo",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "8da4d7b6-97e7-4240-897d-f6c5ba9055f0",
+          "event_type": "optical-transient",
+          "name": "AT2026amzp",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "7acf20df-7663-4143-a40e-b676a915b825",
+          "event_type": "optical-transient",
+          "name": "AT2026amzq",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "fa1fd2f2-ebae-4b4f-96a4-4cd84eaacb28",
+          "event_type": "optical-transient",
+          "name": "AT2026amzr",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "149e30ce-5b13-4e50-a826-81dadb913e13",
+          "event_type": "optical-transient",
+          "name": "AT2026amzs",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "1d12365a-fcb5-4964-8f6d-dd8dc3cc3114",
+          "event_type": "optical-transient",
+          "name": "AT2026amzt",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 21458,
+      "previous_catalog_content_checksum_sha256": "06b570943a0f3555d556a17a7b42bc680cf5ad7a5091b157a607d5a73d9399e0",
+      "published_at": "2026-12-12T00:14:19Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 1,
+      "renames": [
+        {
+          "event_id": "91c2d4ad-06a5-48d2-8ce5-bd9c008bbf47",
+          "name": "SN2026wpy",
+          "previous_name": "AT2026wpy"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "Lasair",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-lasair",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "14 new public records (7 from ATLAS, 5 from ZTF, 1 from GOTO, 1 from survey not recorded): AT2026amfz, AT2026amzh, AT2026amzi, AT2026amzj, AT2026amzk and 9 more.",
+        "1 new classification: SN2026wpy is now reported as SN II.",
+        "1 rename (same event id): AT2026wpy is now SN2026wpy.",
+        "4 sources recovered: Lasair (provider-failure to scheduled); IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled); WISeREP Public Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "c9252da15d5f130b027b1e6c3682a49a4f27daf3",
+      "candidate_count": 21458,
+      "catalog_content_checksum_sha256": "06b570943a0f3555d556a17a7b42bc680cf5ad7a5091b157a607d5a73d9399e0",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "77c2359002cc896067bd51140528a5f7e97a5e2dd25b986c98bec10f3ae47350",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 21458,
+      "previous_catalog_content_checksum_sha256": "ade01c5739b012bea5a3fa076775be7f10d2e4a033b688de97336fdbf207714b",
+      "published_at": "2026-12-11T22:53:47Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 3,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "Lasair",
+          "previous_state": "scheduled",
+          "source_key": "rubin-lasair",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "3 sources went degraded: Lasair (scheduled to provider-failure); IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure)."
+      ]
+    },
+    {
+      "base_commit": "3548eab6d19d57e2074122095825b333b494ed9d",
+      "candidate_count": 21458,
+      "catalog_content_checksum_sha256": "ade01c5739b012bea5a3fa076775be7f10d2e4a033b688de97336fdbf207714b",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "f7709cc0eb79a60bfb78afbca5049dfabab9a953faaeeff721a616bf3eb5f812",
+      "new_event_count": 1,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "MASTER",
+          "event_id": "009d153d-c24d-4151-91c1-77829ecfe0e1",
+          "event_type": "optical-transient",
+          "name": "AT2026amrv",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 21457,
+      "previous_catalog_content_checksum_sha256": "dca1d03fe45fdf6a7e58265e0f4d97066d607998ef26006583cedba170843cfc",
+      "published_at": "2026-12-11T22:09:18Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 1,
+      "renames": [
+        {
+          "event_id": "eff97de1-cf1b-470a-92ef-872cf8ca26e1",
+          "name": "AT2026zjg",
+          "previous_name": "SN2026zjg"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 1,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "1 new public record (1 from MASTER): AT2026amrv.",
+        "1 rename (same event id): SN2026zjg is now AT2026zjg.",
+        "1 source went degraded: WISeREP Public Spectra (scheduled to provider-failure)."
+      ]
+    },
+    {
+      "base_commit": "7b29e88195b9b7fcf4a39e781491fc9163179b1c",
+      "candidate_count": 21457,
+      "catalog_content_checksum_sha256": "dca1d03fe45fdf6a7e58265e0f4d97066d607998ef26006583cedba170843cfc",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN II",
+          "event_id": "ce145964-365d-4804-ac98-f48cdfefa1bb",
+          "kind": "new",
+          "name": "SN2026amyp",
+          "previous_classification": null
+        }
+      ],
+      "coverage_milestones": [
+        {
+          "kind": "source-contracts-declared",
+          "text": "1 new source contract declared: JETS.",
+          "value": 1
+        }
+      ],
+      "entry_id": "301944c392f1091d163ea0f10aa1668df987b8aaba0356267bde34bf640b2ae2",
+      "new_event_count": 1,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "JETS",
+          "event_id": "839fa379-f35d-4a80-9186-bbfaa1780177",
+          "event_type": "optical-transient",
+          "name": "AT2026amzg",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 21456,
+      "previous_catalog_content_checksum_sha256": "b666e0d2e947d295404bcd233ec93b1a9a26db59b7bef4dd5a5c64b2b85a4130",
+      "published_at": "2026-12-11T21:12:41Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 1,
+      "renames": [
+        {
+          "event_id": "ce145964-365d-4804-ac98-f48cdfefa1bb",
+          "name": "SN2026amyp",
+          "previous_name": "AT2026amyp"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 2,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "provider-failure",
+          "source_key": "mast",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "Lasair",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-lasair",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "1 new public record (1 from JETS): AT2026amzg.",
+        "1 new classification: SN2026amyp is now reported as SN II.",
+        "1 rename (same event id): AT2026amyp is now SN2026amyp.",
+        "2 sources recovered: Mikulski Archive for Space Telescopes (provider-failure to scheduled); Lasair (provider-failure to scheduled).",
+        "1 new source contract declared: JETS."
+      ]
+    },
+    {
+      "base_commit": "b54c3f278f48ea5743dfd1437cdc1602ead40bac",
+      "candidate_count": 21456,
+      "catalog_content_checksum_sha256": "b666e0d2e947d295404bcd233ec93b1a9a26db59b7bef4dd5a5c64b2b85a4130",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "d58c72fc1dc10b02155472ed7ff11391953360ee22cd9c27760f7d189a027521",
+      "new_event_count": 5,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "21e2ebc9-32f0-4106-833a-9a829e5e5a44",
+          "event_type": "optical-transient",
+          "name": "AT2026amzc",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "dc03c9a1-7be8-4ee5-a04f-904853780109",
+          "event_type": "optical-transient",
+          "name": "AT2026amzd",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "86558e48-e294-47de-8c2b-ea65f9c92140",
+          "event_type": "optical-transient",
+          "name": "AT2026amze",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "302eaf92-ce9e-4dd6-913d-d95eccb376ed",
+          "event_type": "optical-transient",
+          "name": "AT2026amzf",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "Konus-Wind",
+          "event_id": "b4b74350-40a3-4249-9892-5b614cd2e18d",
+          "event_type": "high-energy-count-rate-trigger",
+          "name": "KONUS-WIND-20261210T063606090",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 21451,
+      "previous_catalog_content_checksum_sha256": "57212d11b6f46166095a3fc0d6cb0b5bcb8a590882f2e884686b051c32704444",
+      "published_at": "2026-12-11T20:17:34Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 3,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "ATLAS",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "atlas",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "scheduled",
+          "source_key": "mast",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "Lasair",
+          "previous_state": "scheduled",
+          "source_key": "rubin-lasair",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "5 new public records (4 from GOTO, 1 from Konus-Wind): AT2026amzc, AT2026amzd, AT2026amze, AT2026amzf, KONUS-WIND-20261210T063606090.",
+        "2 sources went degraded: Mikulski Archive for Space Telescopes (scheduled to provider-failure); Lasair (scheduled to provider-failure).",
+        "1 source recovered: ATLAS (temporarily-unavailable to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "4a618ef8abeb15fae505557593037dc518677a96",
+      "candidate_count": 21451,
+      "catalog_content_checksum_sha256": "57212d11b6f46166095a3fc0d6cb0b5bcb8a590882f2e884686b051c32704444",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "600c6fdaea1a235aa0f7d98ec116a557cec530e46724873c461db7de74528312",
+      "new_event_count": 4,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "8829f331-1b68-4aa4-83de-9b036f9b8c08",
+          "event_type": "optical-transient",
+          "name": "AT2026amza",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "1075aae5-51c2-4c87-b2a8-44aaa26394ed",
+          "event_type": "optical-transient",
+          "name": "AT2026amzb",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Gamma-ray burst candidate",
+          "discovery_survey": "Fermi",
+          "event_id": "4b8ee529-d90c-40b8-9691-08eb1cc63893",
+          "event_type": "gamma-ray-burst-candidate",
+          "name": "Fermi-GBM-818708917",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "a7678f6c-dfc7-40ab-afbf-79d198de796d",
+          "event_type": "gamma-ray-transient",
+          "name": "GRB 261211B",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 21447,
+      "previous_catalog_content_checksum_sha256": "1a5de415519899300b481159f49872f1525e2658757c984cab28b4ed23fb2384",
+      "published_at": "2026-12-11T19:20:53Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 2,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "irsa",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "provider-failure",
+          "source_key": "ztf-irsa",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "4 new public records (2 from GOTO, 1 from Fermi, 1 from survey not recorded): AT2026amza, AT2026amzb, Fermi-GBM-818708917, GRB 261211B.",
+        "2 sources recovered: NASA/IPAC Infrared Science Archive (provider-failure to scheduled); ZTF Public Data-Release Light Curves at IRSA (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "3b06045dfff450ee71ad2fd21bf5cefd4555ad25",
+      "candidate_count": 21447,
+      "catalog_content_checksum_sha256": "1a5de415519899300b481159f49872f1525e2658757c984cab28b4ed23fb2384",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "4c72b28af5dbe54e17b58708d84bb2d4bf9a7cf9938029ab4a8759d5745a6389",
+      "new_event_count": 2,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "cd7ddb95-1b32-4083-9d94-d7fa90866b63",
+          "event_type": "optical-transient",
+          "name": "AT2026amyy",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "1dcf99cc-070b-4af2-a798-01edf4897af1",
+          "event_type": "optical-transient",
+          "name": "AT2026amyz",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 21445,
+      "previous_catalog_content_checksum_sha256": "1e45c2e69bfcbd449e01a6ccce7733c6bcb241e12c8995372b785bd9cd33e633",
+      "published_at": "2026-12-11T18:25:17Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 7,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "ESO Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "eso-archive",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "Fink ZTF Science-Module Scores",
+          "previous_state": "provider-failure",
+          "source_key": "fink-science-scores",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "irsa",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "provider-failure",
+          "source_key": "mast",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "Lasair",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-lasair",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS AstroNotes",
+          "previous_state": "active-returning-data",
+          "source_key": "tns-astronotes",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "scheduled",
+          "source_key": "ztf-irsa",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "2 new public records (2 from ZTF): AT2026amyy, AT2026amyz.",
+        "3 sources went degraded: NASA/IPAC Infrared Science Archive (scheduled to provider-failure); TNS AstroNotes (active-returning-data to temporarily-unavailable); ZTF Public Data-Release Light Curves at IRSA (scheduled to provider-failure).",
+        "4 sources recovered: ESO Science Archive (provider-failure to scheduled); Fink ZTF Science-Module Scores (provider-failure to scheduled); Mikulski Archive for Space Telescopes (provider-failure to scheduled); Lasair (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "829700464f945c0d97ea42bc8e3f86a802d07874",
+      "candidate_count": 21445,
+      "catalog_content_checksum_sha256": "1e45c2e69bfcbd449e01a6ccce7733c6bcb241e12c8995372b785bd9cd33e633",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "f6970dc478fc2f7be24cadec6cd54e0d5eca703ecca31ef8e2b0e88a32a8aa0b",
+      "new_event_count": 1,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "0b5621ed-0d89-4a9d-a353-83d2649f5e3c",
+          "event_type": "optical-transient",
+          "name": "AT2026amyx",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 21444,
+      "previous_catalog_content_checksum_sha256": "51d593f6230e637a169712de7544ab454b6d5fa516585eab51dfcdcbfb6b023b",
+      "published_at": "2026-12-11T17:30:28Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "scheduled",
+          "source_key": "mast",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "Fink",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-fink",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "provider-failure",
+          "source_key": "ztf-irsa",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "1 new public record (1 from survey not recorded): AT2026amyx.",
+        "1 source went degraded: Mikulski Archive for Space Telescopes (scheduled to provider-failure).",
+        "3 sources recovered: Fink (provider-failure to active-returning-data); WISeREP Public Spectra (provider-failure to scheduled); ZTF Public Data-Release Light Curves at IRSA (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "40cee7ba2de0f50a658fef10cacf7d6b6a997b12",
+      "candidate_count": 21444,
+      "catalog_content_checksum_sha256": "51d593f6230e637a169712de7544ab454b6d5fa516585eab51dfcdcbfb6b023b",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "be743891ac84f2bbf92462abc0d0f9f80aeda437d0aabbb75ba300f62f479fa6",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 21444,
+      "previous_catalog_content_checksum_sha256": "5feca397f758fa531a96cb29952a126c3ac29f3371fdb9b6a807abd7d0d7a24f",
+      "published_at": "2026-12-11T16:33:10Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 3,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "ESO Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "eso-archive",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS AstroNotes",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns-astronotes",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "degraded",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "scheduled",
+          "source_key": "ztf-irsa",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "2 sources went degraded: ESO Science Archive (scheduled to provider-failure); ZTF Public Data-Release Light Curves at IRSA (scheduled to provider-failure).",
+        "1 source recovered: TNS AstroNotes (temporarily-unavailable to active-returning-data)."
+      ]
+    },
+    {
+      "base_commit": "3354b650ae04a6d8f33d5de67bb4460acd19ae9c",
+      "candidate_count": 21444,
+      "catalog_content_checksum_sha256": "5feca397f758fa531a96cb29952a126c3ac29f3371fdb9b6a807abd7d0d7a24f",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "78e66beef7ff15c88424d1a2fe12df80a8462067242aceb65ad2702c3d699590",
+      "new_event_count": 18,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "c6b2e93a-742e-49a0-bdba-3ac3f8c8d854",
+          "event_type": "optical-transient",
+          "name": "AT2026amyh",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "35244c39-4e4a-4d14-9013-2eb32e74e37f",
+          "event_type": "optical-transient",
+          "name": "AT2026amyi",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "f42a3dcc-05c8-4d3e-9f3d-68f2c649d061",
+          "event_type": "optical-transient",
+          "name": "AT2026amyj",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "43a243f8-68a7-4de9-95f7-ef99d80649e4",
+          "event_type": "optical-transient",
+          "name": "AT2026amyk",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "efa65120-31d8-4bc5-9413-f0329ff4f9b1",
+          "event_type": "optical-transient",
+          "name": "AT2026amyl",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "8dae4f52-d0bb-4f2a-b704-1e228eee8c62",
+          "event_type": "optical-transient",
+          "name": "AT2026amym",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "b67f39bd-5833-408d-8777-b27a0a883da1",
+          "event_type": "optical-transient",
+          "name": "AT2026amyn",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "d34db6c4-df74-4806-a2fc-5f9352159678",
+          "event_type": "optical-transient",
+          "name": "AT2026amyo",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "ce145964-365d-4804-ac98-f48cdfefa1bb",
+          "event_type": "optical-transient",
+          "name": "AT2026amyp",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "5aed7a31-2e02-4b89-8e68-b73d8ef8ce65",
+          "event_type": "optical-transient",
+          "name": "AT2026amyq",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "f4e1c966-279e-47e1-86ad-589660972008",
+          "event_type": "optical-transient",
+          "name": "AT2026amyr",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "36e895ca-f46d-4440-9ab3-f0833407417f",
+          "event_type": "optical-transient",
+          "name": "AT2026amys",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "e2fc00bb-386a-4922-923c-57e938a4c0da",
+          "event_type": "optical-transient",
+          "name": "AT2026amyt",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "e21f131a-4724-4fe0-8bfe-b2dfd53a1380",
+          "event_type": "optical-transient",
+          "name": "AT2026amyu",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "82fc7c7d-20e4-4d50-88cc-3bacc10069ad",
+          "event_type": "optical-transient",
+          "name": "AT2026amyv",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "052f5616-ed6a-48ff-b885-fe6fb64cc783",
+          "event_type": "optical-transient",
+          "name": "AT2026amyw",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "CALET",
+          "event_id": "08642afe-23f8-4c7e-b02e-bbd0e79ff206",
+          "event_type": "high-energy-trigger",
+          "name": "CALET-1481036678",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "36ff2123-abc1-48aa-825a-71947b02db29",
+          "event_type": "gamma-ray-transient",
+          "name": "GRB 261210A",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 21426,
+      "previous_catalog_content_checksum_sha256": "62ccaf8bc2637f686179f855d160596c65d894a9d95f8468fbaec11101690b1d",
+      "published_at": "2026-12-11T15:16:30Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "provider-failure",
+          "source_key": "mast",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "Fink",
+          "previous_state": "active-returning-data",
+          "source_key": "rubin-fink",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "18 new public records (15 from GOTO, 2 from survey not recorded, 1 from CALET): AT2026amyh, AT2026amyi, AT2026amyj, AT2026amyk, AT2026amyl and 13 more.",
+        "1 source went degraded: Fink (active-returning-data to provider-failure).",
+        "3 sources recovered: Mikulski Archive for Space Telescopes (provider-failure to scheduled); IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "4df77ae0867563ec07149abb17a05afedc87483b",
+      "candidate_count": 21426,
+      "catalog_content_checksum_sha256": "62ccaf8bc2637f686179f855d160596c65d894a9d95f8468fbaec11101690b1d",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "8a9a44686a335c108d2fbe24cb96ad8b0cc14f04e398b63735c31ab09de9a9bb",
+      "new_event_count": 1,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "CALET",
+          "event_id": "14ddad07-7a91-4390-838e-81aacefe7c9d",
+          "event_type": "high-energy-trigger",
+          "name": "CALET-1481031024",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 21425,
+      "previous_catalog_content_checksum_sha256": "6d9d039a3e18b316c1ad3d4f006a8f18eaa3f1c63bf0557ceac3be3b34553fb6",
+      "published_at": "2026-12-11T14:04:02Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 6,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "ATLAS",
+          "previous_state": "scheduled",
+          "source_key": "atlas",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "scheduled",
+          "source_key": "mast",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "Fink",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-fink",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "1 new public record (1 from CALET): CALET-1481031024.",
+        "5 sources went degraded: ATLAS (scheduled to temporarily-unavailable); Mikulski Archive for Space Telescopes (scheduled to provider-failure); IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure); WISeREP Public Spectra (scheduled to provider-failure).",
+        "1 source recovered: Fink (provider-failure to active-returning-data)."
+      ]
+    },
+    {
+      "base_commit": "ca86c024213e4a68e8580d0348657f751bc3ebde",
+      "candidate_count": 21425,
+      "catalog_content_checksum_sha256": "6d9d039a3e18b316c1ad3d4f006a8f18eaa3f1c63bf0557ceac3be3b34553fb6",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "b6470c0e11872f5f8f5229772add6b44fd4b41adb8a0e34179004d75c3f124ef",
+      "new_event_count": 6,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "0cc4bf22-492d-4f44-8c37-cc1e238bec4c",
+          "event_type": "optical-transient",
+          "name": "AT2026amyb",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "WFST",
+          "event_id": "929b92d1-9152-4ef0-be1c-7a16d73a86d2",
+          "event_type": "optical-transient",
+          "name": "AT2026amyc",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "4f5f5ea6-7c89-4455-88aa-491f31e6ca8b",
+          "event_type": "optical-transient",
+          "name": "AT2026amye",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ROTS",
+          "event_id": "a5773652-a080-4782-81be-7cc1e1c72459",
+          "event_type": "optical-transient",
+          "name": "AT2026amyf",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "237dd11b-9821-4d01-9292-c1b25b31a956",
+          "event_type": "optical-transient",
+          "name": "AT2026amyg",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "CALET",
+          "event_id": "e0ffb399-3046-408e-9552-31e8db328b25",
+          "event_type": "high-energy-trigger",
+          "name": "CALET-1481025415",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 21419,
+      "previous_catalog_content_checksum_sha256": "9b163993bf4c3468edb59b39be43980b0782634f433bca5d3d8aa114d002219a",
+      "published_at": "2026-12-11T13:07:10Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 7,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "Fink ZTF Science-Module Scores",
+          "previous_state": "scheduled",
+          "source_key": "fink-science-scores",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "provider-failure",
+          "source_key": "mast",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "Fink",
+          "previous_state": "active-returning-data",
+          "source_key": "rubin-fink",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "Lasair",
+          "previous_state": "scheduled",
+          "source_key": "rubin-lasair",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "6 new public records (3 from survey not recorded, 1 from CALET, 1 from ROTS, 1 from WFST): AT2026amyb, AT2026amyc, AT2026amye, AT2026amyf, AT2026amyg and 1 more.",
+        "3 sources went degraded: Fink ZTF Science-Module Scores (scheduled to provider-failure); Fink (active-returning-data to provider-failure); Lasair (scheduled to provider-failure).",
+        "4 sources recovered: Mikulski Archive for Space Telescopes (provider-failure to scheduled); IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled); WISeREP Public Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "1b4ebe596147d15d9c992d9abcd5c43cab511a7d",
+      "candidate_count": 21419,
+      "catalog_content_checksum_sha256": "9b163993bf4c3468edb59b39be43980b0782634f433bca5d3d8aa114d002219a",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN-like",
+          "event_id": "8af5d943-34c5-4234-80e5-58b69236642b",
+          "kind": "revised",
+          "name": "LSST diaObject 313928193955332182",
+          "previous_classification": "periodic-like"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "47b364a47c7ecf02849556b6b973c70e8ef55c59575ba3666e20bd2687eb55df",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 21419,
+      "previous_catalog_content_checksum_sha256": "021b2ca72e139247b862df32af054a44bdc395dd7eedd85831e9a4a019011727",
+      "published_at": "2026-12-11T11:52:38Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 3,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "scheduled",
+          "source_key": "mast",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "1 revised classification: LSST diaObject 313928193955332182 from periodic-like to SN-like.",
+        "3 sources went degraded: Mikulski Archive for Space Telescopes (scheduled to provider-failure); IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure)."
+      ]
+    }
+  ],
+  "entry_count": 24,
+  "generated_at": "2026-12-12T12:46:34Z",
+  "schema": "ctas.public-release-changelog@1.0.0",
+  "statement": "What changed between consecutive public CTAS releases, in plain words, derived from the previous release's published files (the exporter's --release-base-ref). Newest first, at most 24 entries; each list is capped at 200 rows and carries its full count."
+}
