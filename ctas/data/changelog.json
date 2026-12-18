@@ -1,0 +1,4848 @@
+{
+  "claim_boundary": "Entries describe changes between two public CTAS releases, read from the retained provider rows. A new event is a new public record, not a new discovery; a new classification is a provider's assertion, not CTAS's; a source-state change describes CTAS's own ability to query a provider, not the provider's service.",
+  "entries": [
+    {
+      "base_commit": "b6cd37336620d5ae4c47a15c0cf6d91b6aed1886",
+      "candidate_count": 22739,
+      "catalog_content_checksum_sha256": "0917b741006f2fb44fe0ab9fdd77ad5cac0f7d74a23f4d68e067d013daccea97",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [
+        {
+          "kind": "executedQueryReceipts",
+          "text": "CTAS passed 400,000 executed source-query receipts (399,933 to 400,191).",
+          "value": 400000
+        }
+      ],
+      "entry_id": "7933b7fcd9378c7353d1fea444bbc3f5096606e3358b0c08aeca52ce4c6511a8",
+      "new_event_count": 1,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "Konus-Wind",
+          "event_id": "4b7b54a7-a6d4-40d2-8861-12fcf1d62b24",
+          "event_type": "high-energy-count-rate-trigger",
+          "name": "KONUS-WIND-20261218T150935745",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 22738,
+      "previous_catalog_content_checksum_sha256": "d1ecbf6054927929bdfd998bccde5c5423f7389611a8329bddb1c7cbc99a0685",
+      "published_at": "2026-12-18T20:28:37Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 10,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "Fink ZTF Science-Module Scores",
+          "previous_state": "scheduled",
+          "source_key": "fink-science-scores",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "irsa",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "NASA/IPAC Extragalactic Database",
+          "previous_state": "provider-failure",
+          "source_key": "ned",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "Fink",
+          "previous_state": "active-returning-data",
+          "source_key": "rubin-fink",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "Fink Rubin Positional Candidates",
+          "previous_state": "scheduled",
+          "source_key": "rubin-fink-crossmatch",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "Lasair",
+          "previous_state": "scheduled",
+          "source_key": "rubin-lasair",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "provider-failure",
+          "source_key": "ztf-irsa",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "1 new public record (1 from Konus-Wind): KONUS-WIND-20261218T150935745.",
+        "7 sources went degraded: Fink ZTF Science-Module Scores (scheduled to provider-failure); Fink (active-returning-data to temporarily-unavailable); Fink Rubin Positional Candidates (scheduled to provider-failure); Lasair (scheduled to provider-failure); IAU Transient Name Server (active-returning-data to temporarily-unavailable); and 2 more.",
+        "3 sources recovered: NASA/IPAC Infrared Science Archive (provider-failure to scheduled); NASA/IPAC Extragalactic Database (provider-failure to scheduled); ZTF Public Data-Release Light Curves at IRSA (provider-failure to scheduled).",
+        "CTAS passed 400,000 executed source-query receipts (399,933 to 400,191)."
+      ]
+    },
+    {
+      "base_commit": "67374dd814395870ffb5770e330f1b5cfb3b4153",
+      "candidate_count": 22738,
+      "catalog_content_checksum_sha256": "d1ecbf6054927929bdfd998bccde5c5423f7389611a8329bddb1c7cbc99a0685",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "8dc98530a0c32b19852041b52e05290ce8040d9516270fe3146930c2424923f9",
+      "new_event_count": 3,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "743554a6-ba4f-4a0d-b6b8-c644db5a6f5c",
+          "event_type": "optical-transient",
+          "name": "AT2026aobo",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "090fe994-1d5d-40f4-988f-b575829c0317",
+          "event_type": "optical-transient",
+          "name": "AT2026aobp",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN IIn",
+          "discovery_survey": "GOTO",
+          "event_id": "7eb3e1e4-b8b2-44ce-afe9-1868efe1075b",
+          "event_type": "optical-transient",
+          "name": "SN2025seu",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22735,
+      "previous_catalog_content_checksum_sha256": "3fdd8e1844f8a4058384c38b93a543cce1a0ac558f4242f56220c83bbc88b78e",
+      "published_at": "2026-12-18T19:05:50Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 0,
+      "source_state_changes": [],
+      "summary": [
+        "3 new public records (1 from GOTO, 1 from ZTF, 1 from survey not recorded): AT2026aobo, AT2026aobp, SN2025seu."
+      ]
+    },
+    {
+      "base_commit": "0f1fcd6ab4a99b0a04594091c5d38a0dee4b1b66",
+      "candidate_count": 22735,
+      "catalog_content_checksum_sha256": "3fdd8e1844f8a4058384c38b93a543cce1a0ac558f4242f56220c83bbc88b78e",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "049b06919dbc04c40c3b12e16733e3817a168e929956cf9f1c4f8041796787fa",
+      "new_event_count": 11,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "1072b2a5-4461-49c5-ba66-bb5a75aa5949",
+          "event_type": "optical-transient",
+          "name": "AT2026aobi",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "2adca2e4-e3e5-4adc-80f4-9e990c274b03",
+          "event_type": "optical-transient",
+          "name": "AT2026aobj",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "5f8978d9-804d-4e2a-9828-4f53ecb11250",
+          "event_type": "optical-transient",
+          "name": "AT2026aobk",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "73940fdc-4c0a-4e3d-bc09-8d0dc2d3e398",
+          "event_type": "optical-transient",
+          "name": "AT2026aobl",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "6f8a7d87-7e8e-4b3d-9404-da30f6443ae5",
+          "event_type": "optical-transient",
+          "name": "AT2026aobm",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "dd62cfb0-5d25-43d8-817f-39cb7f976ff0",
+          "event_type": "optical-transient",
+          "name": "AT2026aobn",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Gamma-ray burst candidate",
+          "discovery_survey": "Fermi",
+          "event_id": "322dfd76-f362-455a-a717-60facc3b555c",
+          "event_type": "gamma-ray-burst-candidate",
+          "name": "Fermi-GBM-819299379",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "0b0f0d56-dd55-4430-82eb-9705fe0b394e",
+          "event_type": "gamma-ray-transient",
+          "name": "GRB 261218.48",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "3c16ed78-39c8-43f9-a5db-86e1f8c60d66",
+          "event_type": "gamma-ray-transient",
+          "name": "GRB 261218.63",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "3279bda4-77d9-48b0-9a35-bd7cbecbeb28",
+          "event_type": "gamma-ray-transient",
+          "name": "GRB 261218D",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "a7ecf4aa-dd33-4917-a8af-971ebd114f1f",
+          "event_type": "gamma-ray-transient",
+          "name": "sb26121801",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 22724,
+      "previous_catalog_content_checksum_sha256": "abd3de55d3062dbab0656dba0e1cbc071ea3bbde7f5b51638d30ccbc9fd4daae",
+      "published_at": "2026-12-18T16:52:29Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 5,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "irsa",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "NASA/IPAC Extragalactic Database",
+          "previous_state": "scheduled",
+          "source_key": "ned",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "scheduled",
+          "source_key": "ztf-irsa",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "11 new public records (7 from survey not recorded, 3 from ZTF, 1 from Fermi): AT2026aobi, AT2026aobj, AT2026aobk, AT2026aobl, AT2026aobm and 6 more.",
+        "3 sources went degraded: NASA/IPAC Infrared Science Archive (scheduled to provider-failure); NASA/IPAC Extragalactic Database (scheduled to provider-failure); ZTF Public Data-Release Light Curves at IRSA (scheduled to provider-failure).",
+        "2 sources recovered: TNS Public Object Details and Spectra (provider-failure to scheduled); WISeREP Public Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "ab667972d56d012dd8eaaad8fccb7325a4078200",
+      "candidate_count": 22724,
+      "catalog_content_checksum_sha256": "abd3de55d3062dbab0656dba0e1cbc071ea3bbde7f5b51638d30ccbc9fd4daae",
+      "classification_change_count": 2,
+      "classification_changes": [
+        {
+          "classification": "periodic-like",
+          "event_id": "85245336-bb25-4b88-bd8c-6f7d7526888e",
+          "kind": "revised",
+          "name": "LSST diaObject 170028511864553474",
+          "previous_classification": "non-periodic-variable-like"
+        },
+        {
+          "classification": "SN-like",
+          "event_id": "b1712a06-34eb-41e7-bdbf-90d5083f434e",
+          "kind": "revised",
+          "name": "LSST diaObject 170028510536007783",
+          "previous_classification": "long-transient-like"
+        }
+      ],
+      "coverage_milestones": [
+        {
+          "kind": "dataBearingSourceEvaluations",
+          "text": "CTAS passed 69,000 source evaluations that returned retained data (68,939 to 69,000).",
+          "value": 69000
+        }
+      ],
+      "entry_id": "69a4454c00f300ddf4fa1a3a76271c50329f053474630c212d224d197b85706f",
+      "new_event_count": 3,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "47d4442b-fdc8-4c4a-af24-63336c1f05a9",
+          "event_type": "optical-transient",
+          "name": "AT2026aobe",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "CALET",
+          "event_id": "cc08f81b-4b79-4777-8632-94802bd29b77",
+          "event_type": "high-energy-trigger",
+          "name": "CALET-1481627273",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "1de3e9c5-fdf5-4d0e-af36-703ee6b3ed65",
+          "event_type": "gamma-ray-transient",
+          "name": "GRB 261218C",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 22721,
+      "previous_catalog_content_checksum_sha256": "5690880ac22c1e6616aae52006383b079c4535ecc2bbd915f5d0fa315096a592",
+      "published_at": "2026-12-18T13:24:37Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "HEASARC",
+          "previous_state": "provider-failure",
+          "source_key": "heasarc",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "provider-failure",
+          "source_key": "mast",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "3 new public records (1 from ALeRCE, 1 from CALET, 1 from survey not recorded): AT2026aobe, CALET-1481627273, GRB 261218C.",
+        "2 revised classifications: LSST diaObject 170028511864553474 from non-periodic-variable-like to periodic-like; LSST diaObject 170028510536007783 from long-transient-like to SN-like.",
+        "2 sources went degraded: TNS Public Object Details and Spectra (scheduled to provider-failure); WISeREP Public Spectra (scheduled to provider-failure).",
+        "2 sources recovered: HEASARC (provider-failure to scheduled); Mikulski Archive for Space Telescopes (provider-failure to scheduled).",
+        "CTAS passed 69,000 source evaluations that returned retained data (68,939 to 69,000)."
+      ]
+    },
+    {
+      "base_commit": "46e07c5821b7bf7ce93a872ff0f4cdac89076ddd",
+      "candidate_count": 22721,
+      "catalog_content_checksum_sha256": "5690880ac22c1e6616aae52006383b079c4535ecc2bbd915f5d0fa315096a592",
+      "classification_change_count": 13,
+      "classification_changes": [
+        {
+          "classification": "SN II",
+          "event_id": "1095b7ff-a5d6-43c2-a7d0-0d65a17f3e59",
+          "kind": "new",
+          "name": "SN2026anie",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN II",
+          "event_id": "191b4522-0139-419d-b345-90a5884254aa",
+          "kind": "new",
+          "name": "SN2026anon",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "52989bfc-85e9-463b-9b32-30b083c5f8f9",
+          "kind": "new",
+          "name": "SN2026amvl",
+          "previous_classification": null
+        },
+        {
+          "classification": "periodic-like",
+          "event_id": "77558964-ce34-47da-8ae7-35252f9492cf",
+          "kind": "revised",
+          "name": "LSST diaObject 313932595869515860",
+          "previous_classification": "non-periodic-variable-like"
+        },
+        {
+          "classification": "SN II",
+          "event_id": "796df34c-3f45-4232-9b59-46a28f013d79",
+          "kind": "new",
+          "name": "SN2026ajyd",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "8c2ac282-fff7-4531-812f-64adc0869427",
+          "kind": "new",
+          "name": "SN2026aktn",
+          "previous_classification": null
+        },
+        {
+          "classification": "periodic-like",
+          "event_id": "9e1a794d-1b98-4406-bc95-2329687da3b7",
+          "kind": "revised",
+          "name": "LSST diaObject 313875415088234498",
+          "previous_classification": "non-periodic-variable-like"
+        },
+        {
+          "classification": "SN-like",
+          "event_id": "9f8f8ea4-7994-4f19-af56-549b0eed9ab7",
+          "kind": "revised",
+          "name": "LSST diaObject 170028521893134428",
+          "previous_classification": "SN-vs-other score"
+        },
+        {
+          "classification": "SN-like",
+          "event_id": "c9529307-585c-47a8-909e-bbd87a4bee9b",
+          "kind": "revised",
+          "name": "LSST diaObject 170028510536007787",
+          "previous_classification": "SN-vs-other score"
+        },
+        {
+          "classification": "periodic-like",
+          "event_id": "d0ea0e7a-efc2-4526-9dce-0d223e3b34d5",
+          "kind": "revised",
+          "name": "LSST diaObject 313980948214972520",
+          "previous_classification": "fast-transient-like"
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "e1124381-8cfa-41c7-83cf-a3fcba4a813b",
+          "kind": "new",
+          "name": "SN2026angi",
+          "previous_classification": null
+        },
+        {
+          "classification": "periodic-like",
+          "event_id": "fcb5d0af-a012-4dce-883b-4322799cba8a",
+          "kind": "revised",
+          "name": "LSST diaObject 313888627074007083",
+          "previous_classification": "non-periodic-variable-like"
+        },
+        {
+          "classification": "SN-like",
+          "event_id": "fda1b8e0-ac5e-40af-8348-7f874eb511c1",
+          "kind": "revised",
+          "name": "LSST diaObject 170032901169086594",
+          "previous_classification": "non-periodic-variable-like"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "49eb68a6fd8daac6cb1f52a411a6c7f9d53d67b6bab42b03beb436b5be766925",
+      "new_event_count": 47,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "30f30588-a564-47e8-a1d3-e8e3c8d55814",
+          "event_type": "optical-transient",
+          "name": "AT2026akgy",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "d1b955e1-b59a-447e-bc3b-f75785e56ac0",
+          "event_type": "optical-transient",
+          "name": "AT2026akzx",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "c9d517da-7aa1-45a3-87e1-b6fd1ea8f5e5",
+          "event_type": "optical-transient",
+          "name": "AT2026anyi",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "85de45ca-d7de-43b1-a450-c15d7b3ea4fe",
+          "event_type": "optical-transient",
+          "name": "AT2026anyj",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "4588d428-c821-45b9-b058-2f29bff9cc8d",
+          "event_type": "optical-transient",
+          "name": "AT2026anyk",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "d4cd514d-0bd0-4eb4-b9c6-eaee5daabcbb",
+          "event_type": "optical-transient",
+          "name": "AT2026anyl",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "717d289b-b473-4e08-bdea-cfaa48c32a21",
+          "event_type": "optical-transient",
+          "name": "AT2026anym",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "b31481c4-cf34-456a-890c-e85445ff8853",
+          "event_type": "optical-transient",
+          "name": "AT2026anyn",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "0907e838-1d30-4b68-acdf-fc479dc7b754",
+          "event_type": "optical-transient",
+          "name": "AT2026anyo",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "58ef6421-a43c-48e1-a3e7-e74d690f44c7",
+          "event_type": "optical-transient",
+          "name": "AT2026anyp",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "24efba9c-5551-485e-ac90-b06f9a39cf69",
+          "event_type": "optical-transient",
+          "name": "AT2026anyq",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "XOSS",
+          "event_id": "35e2c181-0fe3-4d09-9852-fe5fb118958f",
+          "event_type": "optical-transient",
+          "name": "AT2026anyr",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "XOSS",
+          "event_id": "1112efd3-abd2-491f-ae95-0d34eb50991d",
+          "event_type": "optical-transient",
+          "name": "AT2026anys",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "df09d2c8-90ff-4bc2-a74d-c38d107abb50",
+          "event_type": "optical-transient",
+          "name": "AT2026anyy",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "7ec08bc3-028a-4523-b870-919391dde7ed",
+          "event_type": "optical-transient",
+          "name": "AT2026anyz",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "46a488c1-04d3-49bb-9f50-4b1bd7a75a4e",
+          "event_type": "optical-transient",
+          "name": "AT2026anza",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "36f33ac9-69f6-40ac-a5ad-aaaf921d5124",
+          "event_type": "optical-transient",
+          "name": "AT2026anzb",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "410fdc34-5edb-4d32-b182-2a152278efad",
+          "event_type": "optical-transient",
+          "name": "AT2026anzc",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "48753fbd-229d-4e22-8f5f-9ac50d50680b",
+          "event_type": "optical-transient",
+          "name": "AT2026anzd",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "cfbd9afc-b761-4430-9ca4-2e862d0cc7d4",
+          "event_type": "optical-transient",
+          "name": "AT2026anze",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "cca5d81f-dd33-4167-a058-b02bcfdd6bba",
+          "event_type": "optical-transient",
+          "name": "AT2026anzf",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "727f41f9-e3bb-43ab-a919-9db5e2dd1308",
+          "event_type": "optical-transient",
+          "name": "AT2026anzg",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "cc890beb-bb6a-4f66-879b-8c7bb3068cfd",
+          "event_type": "optical-transient",
+          "name": "AT2026anzh",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "c294d682-e484-4db4-87b6-b6372368d5d4",
+          "event_type": "optical-transient",
+          "name": "AT2026anzi",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "be4eb58b-6b0c-4569-811c-ced0b546dcec",
+          "event_type": "optical-transient",
+          "name": "AT2026anzj",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "2c9675d3-92d2-4aa9-b082-b42781d1db43",
+          "event_type": "optical-transient",
+          "name": "AT2026anzk",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "353a80d2-217f-4db7-83c1-7951fd787407",
+          "event_type": "optical-transient",
+          "name": "AT2026anzl",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "ce3ff2b8-5a34-44a2-8f4a-9505807df123",
+          "event_type": "optical-transient",
+          "name": "AT2026anzm",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "87a36c27-1391-4de0-9500-46e2c813cff3",
+          "event_type": "optical-transient",
+          "name": "AT2026anzn",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "d0a6a4a1-c768-4d21-9afa-9cdb8980210a",
+          "event_type": "optical-transient",
+          "name": "AT2026anzo",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "968911e1-9e7d-4574-a9e1-df838c8a176e",
+          "event_type": "optical-transient",
+          "name": "AT2026anzp",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "c30ff581-d718-4fef-9863-337f64c15abe",
+          "event_type": "optical-transient",
+          "name": "AT2026anzq",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "8b55f2ee-87ef-444d-ac37-ee194c8a4d5f",
+          "event_type": "optical-transient",
+          "name": "AT2026anzr",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "CALET",
+          "event_id": "b20adf9c-ba1f-49c6-ba97-30a3fb3eb6de",
+          "event_type": "high-energy-trigger",
+          "name": "CALET-1481621549",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "Einstein Probe",
+          "event_id": "036bfd10-3753-4271-9bab-77e140e7caaf",
+          "event_type": "x-ray-transient",
+          "name": "Einstein Probe-01709323310",
+          "primary_messenger": "x-ray"
+        },
+        {
+          "classification": "Gamma-ray burst candidate",
+          "discovery_survey": "Fermi",
+          "event_id": "a5a650f2-4a8d-472a-8eb7-dd4fd72e305c",
+          "event_type": "gamma-ray-burst-candidate",
+          "name": "Fermi-GBM-819282689",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "1723cb7d-bfa1-4c1b-9f51-b903b13c5dc0",
+          "event_type": "gamma-ray-transient",
+          "name": "GRB 261218A",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "272e40e5-47aa-49e5-ab9b-e13894fe3664",
+          "event_type": "gamma-ray-transient",
+          "name": "GRB 261218B",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "periodic-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "bada5680-dcea-43e4-b913-5bc88e2b5c2d",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170046093272809539",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "non-periodic-variable-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "52c6ff61-1e5e-4772-836e-e0a418800686",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170046097187143719",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-vs-other score",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "9090f369-df93-4709-87b5-5f0e84c4b709",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171356740191256586",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "non-periodic-variable-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f1b66387-8d0e-4b43-a9f9-d9f10993e6e5",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 313888627087114293",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN II",
+          "discovery_survey": null,
+          "event_id": "4ea45a01-ce26-445c-af19-767344f94675",
+          "event_type": "optical-transient",
+          "name": "SN2022lxg",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN IIn",
+          "discovery_survey": null,
+          "event_id": "f4433c63-9899-4a5b-9bdb-d826063e98fb",
+          "event_type": "optical-transient",
+          "name": "SN2024crf",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN II",
+          "discovery_survey": "ZTF",
+          "event_id": "95d9862b-a8eb-4a85-8178-e2dfbdbf8687",
+          "event_type": "optical-transient",
+          "name": "SN2026aktt",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN II",
+          "discovery_survey": null,
+          "event_id": "277f57c0-2368-4d79-b7c9-7842ad8c3a8d",
+          "event_type": "optical-transient",
+          "name": "SN2026krx",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN Ia",
+          "discovery_survey": null,
+          "event_id": "2d44810b-bb81-4fb8-91a8-9065763bdc18",
+          "event_type": "optical-transient",
+          "name": "SN2026qdd",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22674,
+      "previous_catalog_content_checksum_sha256": "2b9f43281cb760e6406673e595ad31b1ead9fd8bc1e9566f32b23f567f84dfa3",
+      "published_at": "2026-12-18T11:10:47Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 10,
+      "renames": [
+        {
+          "event_id": "1095b7ff-a5d6-43c2-a7d0-0d65a17f3e59",
+          "name": "SN2026anie",
+          "previous_name": "AT2026anie"
+        },
+        {
+          "event_id": "191b4522-0139-419d-b345-90a5884254aa",
+          "name": "SN2026anon",
+          "previous_name": "AT2026anon"
+        },
+        {
+          "event_id": "52989bfc-85e9-463b-9b32-30b083c5f8f9",
+          "name": "SN2026amvl",
+          "previous_name": "AT2026amvl"
+        },
+        {
+          "event_id": "796df34c-3f45-4232-9b59-46a28f013d79",
+          "name": "SN2026ajyd",
+          "previous_name": "AT2026ajyd"
+        },
+        {
+          "event_id": "8c2ac282-fff7-4531-812f-64adc0869427",
+          "name": "SN2026aktn",
+          "previous_name": "AT2026aktn"
+        },
+        {
+          "event_id": "9c6040e2-238f-4fd0-ae27-548fe1366a7f",
+          "name": "AT2026afpw",
+          "previous_name": "SN2026afpw"
+        },
+        {
+          "event_id": "a0778010-0ea9-4db6-9cfd-21978f72b7dd",
+          "name": "AT2026kye",
+          "previous_name": "SN2026kye"
+        },
+        {
+          "event_id": "a8508d95-b8fb-4fe3-be5a-be50161cabe1",
+          "name": "AT2026nhc",
+          "previous_name": "SN2026nhc"
+        },
+        {
+          "event_id": "af710f41-92b6-42cf-b8f2-cbfd76373de7",
+          "name": "AT2026acpj",
+          "previous_name": "SN2026acpj"
+        },
+        {
+          "event_id": "e1124381-8cfa-41c7-83cf-a3fcba4a813b",
+          "name": "SN2026angi",
+          "previous_name": "AT2026angi"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 2,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "HEASARC",
+          "previous_state": "scheduled",
+          "source_key": "heasarc",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "scheduled",
+          "source_key": "mast",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "47 new public records (19 from survey not recorded, 12 from ZTF, 4 from ATLAS, 4 from Vera C. Rubin Observatory): AT2026akgy, AT2026akzx, AT2026anyi, AT2026anyj, AT2026anyk and 42 more.",
+        "6 new classifications: SN2026anie is now reported as SN II; SN2026anon is now reported as SN II; SN2026amvl is now reported as SN Ia; SN2026ajyd is now reported as SN II; SN2026aktn is now reported as SN Ia; and 1 more.",
+        "7 revised classifications: LSST diaObject 313932595869515860 from non-periodic-variable-like to periodic-like; LSST diaObject 313875415088234498 from non-periodic-variable-like to periodic-like; LSST diaObject 170028521893134428 from SN-vs-other score to SN-like; LSST diaObject 170028510536007787 from SN-vs-other score to SN-like; LSST diaObject 313980948214972520 from fast-transient-like to periodic-like; and 2 more.",
+        "10 renames (same event id): AT2026anie is now SN2026anie; AT2026anon is now SN2026anon; AT2026amvl is now SN2026amvl; AT2026ajyd is now SN2026ajyd; AT2026aktn is now SN2026aktn; and 5 more.",
+        "2 sources went degraded: HEASARC (scheduled to provider-failure); Mikulski Archive for Space Telescopes (scheduled to provider-failure)."
+      ]
+    },
+    {
+      "base_commit": "c6aa9fb0a2299fd7e56290626794691b892bf600",
+      "candidate_count": 22674,
+      "catalog_content_checksum_sha256": "2b9f43281cb760e6406673e595ad31b1ead9fd8bc1e9566f32b23f567f84dfa3",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "periodic-like",
+          "event_id": "025fae82-0f72-4531-99ed-050a88c69f2f",
+          "kind": "revised",
+          "name": "LSST diaObject 313875415246569500",
+          "previous_classification": "non-periodic-variable-like"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "7ca40902a14196440cb2aec6f9cfb1cff93a642dd34fed57fb2f80a90bb92b43",
+      "new_event_count": 16,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "191b4522-0139-419d-b345-90a5884254aa",
+          "event_type": "optical-transient",
+          "name": "AT2026anon",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "9238a41f-9a7b-49c2-90bf-8695713ffc52",
+          "event_type": "optical-transient",
+          "name": "AT2026anop",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "TURBO",
+          "event_id": "92bd43ad-cfa2-4f18-bacb-51e2207e16f8",
+          "event_type": "optical-transient",
+          "name": "AT2026anxu",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "5f581027-cd65-4ae2-92bd-cd52a3996247",
+          "event_type": "optical-transient",
+          "name": "AT2026anxv",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "38a5df06-84a0-4bab-b660-a402f9e20507",
+          "event_type": "optical-transient",
+          "name": "AT2026anxw",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "b9a50d6e-a90e-4706-a33e-a8956e561cab",
+          "event_type": "optical-transient",
+          "name": "AT2026anxx",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "GOTO",
+          "event_id": "082517d0-01cc-4676-b975-ca3d1d478821",
+          "event_type": "optical-transient",
+          "name": "AT2026anxy",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "68ec01eb-4f85-44d6-834d-f05bbed0b094",
+          "event_type": "optical-transient",
+          "name": "AT2026anxz",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "d31f5943-a948-4a15-9690-d13e6e987ba5",
+          "event_type": "optical-transient",
+          "name": "AT2026anya",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "624bad66-9ce6-4816-8500-c1c7d014d56a",
+          "event_type": "optical-transient",
+          "name": "AT2026anyb",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "d4c1f61f-2983-4e5e-8396-40a724ce55b4",
+          "event_type": "optical-transient",
+          "name": "AT2026anyc",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "50d5a110-b5dc-4e7f-a29d-5baf02d19cac",
+          "event_type": "optical-transient",
+          "name": "AT2026anyd",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "9f5db207-d9e0-4c88-87ba-29dd61acae09",
+          "event_type": "optical-transient",
+          "name": "AT2026anye",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "91ab68f8-0899-431f-a3b6-f4ce1328c504",
+          "event_type": "optical-transient",
+          "name": "AT2026anyf",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "26e30d7f-5b19-4f49-b330-fe66b825555a",
+          "event_type": "optical-transient",
+          "name": "AT2026anyg",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "42cc764b-05d1-47af-a431-cb937a13d9db",
+          "event_type": "optical-transient",
+          "name": "AT2026anyh",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22658,
+      "previous_catalog_content_checksum_sha256": "ff0581bd898dcb6aa60ef1fbf9321ed7be2fcb6e70d9766beb5aed536db1eef8",
+      "published_at": "2026-12-18T00:04:30Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 1,
+      "renames": [
+        {
+          "event_id": "fedc159d-e945-4887-803f-781cd352cefa",
+          "name": "AT2026wza",
+          "previous_name": "SN2026wza"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "irsa",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "provider-failure",
+          "source_key": "mast",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "NASA/IPAC Extragalactic Database",
+          "previous_state": "provider-failure",
+          "source_key": "ned",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "provider-failure",
+          "source_key": "ztf-irsa",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "16 new public records (9 from survey not recorded, 6 from GOTO, 1 from TURBO): AT2026anon, AT2026anop, AT2026anxu, AT2026anxv, AT2026anxw and 11 more.",
+        "1 revised classification: LSST diaObject 313875415246569500 from non-periodic-variable-like to periodic-like.",
+        "1 rename (same event id): SN2026wza is now AT2026wza.",
+        "4 sources recovered: NASA/IPAC Infrared Science Archive (provider-failure to scheduled); Mikulski Archive for Space Telescopes (provider-failure to scheduled); NASA/IPAC Extragalactic Database (provider-failure to scheduled); ZTF Public Data-Release Light Curves at IRSA (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "cd0c03cedc9d36c9e04deabe4ba13cda757053c8",
+      "candidate_count": 22658,
+      "catalog_content_checksum_sha256": "ff0581bd898dcb6aa60ef1fbf9321ed7be2fcb6e70d9766beb5aed536db1eef8",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "periodic-like",
+          "event_id": "e5f06ca7-a12d-44c1-8820-d2f3c2c000e3",
+          "kind": "revised",
+          "name": "LSST diaObject 170028522199318533",
+          "previous_classification": "fast-transient-like"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "8134d22cde7c96a498d91916753b6bb6c23accff94501309bc2ba9c14c3e879f",
+      "new_event_count": 15,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "3d469e33-9e00-4c0c-8921-d5d25c1a8e4c",
+          "event_type": "optical-transient",
+          "name": "AT2026akvk",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "89427587-d64a-4a11-ab00-ff21e7964df7",
+          "event_type": "optical-transient",
+          "name": "AT2026annb",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "05312a53-48b4-40cb-aebe-a8e01635326d",
+          "event_type": "optical-transient",
+          "name": "AT2026anwq",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "19f48768-59b7-4a93-82a6-e50a3deecb22",
+          "event_type": "optical-transient",
+          "name": "AT2026anxa",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "4e789d77-1bb1-4906-8527-074cdc9890bb",
+          "event_type": "optical-transient",
+          "name": "AT2026anxb",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "38394a50-3087-42d7-95bc-bd1a56608d29",
+          "event_type": "optical-transient",
+          "name": "AT2026anxc",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "22f64c82-b3e5-465c-8f7e-0e785a8ac93c",
+          "event_type": "optical-transient",
+          "name": "AT2026anxd",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "467da8ec-5a3f-47c6-98da-396c35817163",
+          "event_type": "optical-transient",
+          "name": "AT2026anxe",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "3bffae64-d7dd-4af7-846f-2e99166bea67",
+          "event_type": "optical-transient",
+          "name": "AT2026anxf",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "c219bb01-3b20-4f99-8646-1a2d1858144b",
+          "event_type": "optical-transient",
+          "name": "AT2026anxg",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "9ea7bcfc-790e-4c33-ad49-f74a4de41c98",
+          "event_type": "optical-transient",
+          "name": "AT2026anxh",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "2311cdcf-e3e8-41af-99cf-5cb0d96205ec",
+          "event_type": "optical-transient",
+          "name": "AT2026anxi",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "SNHunt",
+          "event_id": "8b914c4e-5379-4361-aea9-c56a90c3e6ca",
+          "event_type": "optical-transient",
+          "name": "AT2026anxj",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "e6211cfe-2225-4405-b7cf-82010947e643",
+          "event_type": "optical-transient",
+          "name": "AT2026anxk",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "52a39dc1-ee63-4feb-ba6c-c218aa91cd6e",
+          "event_type": "optical-transient",
+          "name": "AT2026anxl",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22643,
+      "previous_catalog_content_checksum_sha256": "c69fc445b92c60551f9cd20a1887862fe3a65ce0e791901ad133dc748aa7d499",
+      "published_at": "2026-12-17T18:37:07Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 3,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "ATLAS",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "atlas",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "irsa",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "scheduled",
+          "source_key": "ztf-irsa",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "15 new public records (9 from ATLAS, 3 from ALeRCE, 1 from SNHunt, 1 from ZTF): AT2026akvk, AT2026annb, AT2026anwq, AT2026anxa, AT2026anxb and 10 more.",
+        "1 revised classification: LSST diaObject 170028522199318533 from fast-transient-like to periodic-like.",
+        "2 sources went degraded: NASA/IPAC Infrared Science Archive (scheduled to provider-failure); ZTF Public Data-Release Light Curves at IRSA (scheduled to provider-failure).",
+        "1 source recovered: ATLAS (temporarily-unavailable to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "83dcf9b02fbc6086f5ec978911c1f72f0d9d6d6a",
+      "candidate_count": 22643,
+      "catalog_content_checksum_sha256": "c69fc445b92c60551f9cd20a1887862fe3a65ce0e791901ad133dc748aa7d499",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "periodic-like",
+          "event_id": "d53078ec-242b-4b57-8ea5-49ca083f1f34",
+          "kind": "revised",
+          "name": "LSST diaObject 313893021502931005",
+          "previous_classification": "SN-vs-other score"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "623ab100a29647e10257ecb017a531e3fe98dd184bf9b4f1c63e7d6b8b992864",
+      "new_event_count": 1,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "ec5b18f8-0ba9-46b4-aad0-27e878314a47",
+          "event_type": "optical-transient",
+          "name": "AT2026anwz",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22642,
+      "previous_catalog_content_checksum_sha256": "922032da7ecc07dc3f48861f807a5531b5a6f0d77826b14aadd427c9eb335c86",
+      "published_at": "2026-12-17T16:41:58Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 8,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "ATLAS",
+          "previous_state": "scheduled",
+          "source_key": "atlas",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "recovered",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "irsa",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "scheduled",
+          "source_key": "mast",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "Lasair",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-lasair",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "provider-failure",
+          "source_key": "ztf-irsa",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "1 new public record (1 from ZTF): AT2026anwz.",
+        "1 revised classification: LSST diaObject 313893021502931005 from SN-vs-other score to periodic-like.",
+        "2 sources went degraded: ATLAS (scheduled to temporarily-unavailable); Mikulski Archive for Space Telescopes (scheduled to provider-failure).",
+        "6 sources recovered: NASA/IPAC Infrared Science Archive (provider-failure to scheduled); Lasair (provider-failure to scheduled); IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled); WISeREP Public Spectra (provider-failure to scheduled); and 1 more."
+      ]
+    },
+    {
+      "base_commit": "4cfd7250dfbe96d2beceb89334f34b92fae5f777",
+      "candidate_count": 22642,
+      "catalog_content_checksum_sha256": "922032da7ecc07dc3f48861f807a5531b5a6f0d77826b14aadd427c9eb335c86",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "37f173f28f618c9204993a9bea4b8543992d392aa7073760102f98296edf48a7",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 22642,
+      "previous_catalog_content_checksum_sha256": "1894dd4d25c1791f5067d9ddde6b9b9f2c37cd1a756ddb8bee7dd74460547025",
+      "published_at": "2026-12-17T15:46:02Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "Lasair",
+          "previous_state": "scheduled",
+          "source_key": "rubin-lasair",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "4 sources went degraded: Lasair (scheduled to provider-failure); IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure); WISeREP Public Spectra (scheduled to provider-failure)."
+      ]
+    },
+    {
+      "base_commit": "1648ddff20ac6485bc4b75a1aa285802eeb39ceb",
+      "candidate_count": 22642,
+      "catalog_content_checksum_sha256": "1894dd4d25c1791f5067d9ddde6b9b9f2c37cd1a756ddb8bee7dd74460547025",
+      "classification_change_count": 6,
+      "classification_changes": [
+        {
+          "classification": "SN Ia",
+          "event_id": "30b6d16f-d493-4156-ab34-6e4500fc7909",
+          "kind": "new",
+          "name": "SN2026acww",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "4cd12cea-0642-45c4-bf54-492fed855735",
+          "kind": "new",
+          "name": "SN2026adiz",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN IIn",
+          "event_id": "8df8a593-1d7e-429f-84fb-b91d771165b5",
+          "kind": "new",
+          "name": "SN2026ahqi",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN IIP",
+          "event_id": "96beaaa2-1037-4fe4-8495-6fc2e848fede",
+          "kind": "new",
+          "name": "SN2026abhx",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "b2d9987f-1c27-46a4-be0f-fe95c8f67dfe",
+          "kind": "new",
+          "name": "SN2026afgc",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "d7d858a2-e903-4cbf-9589-4d0f725aada2",
+          "kind": "new",
+          "name": "SN2026akud",
+          "previous_classification": null
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "32f39a980e6915144767497a64792d6d0c62e73f3017011c70d3492c60b0e0b4",
+      "new_event_count": 11,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "dc047e7d-462e-437f-9cbe-084040ea39e8",
+          "event_type": "optical-transient",
+          "name": "AT2026antw",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "cec4fbee-b31b-46c8-9d05-2db683550087",
+          "event_type": "optical-transient",
+          "name": "AT2026antx",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "3f24d9cf-acf5-4717-ad21-c4d7165c0c9c",
+          "event_type": "optical-transient",
+          "name": "AT2026anty",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "1d3ef8e3-be9e-4db7-8045-99410f73e169",
+          "event_type": "optical-transient",
+          "name": "AT2026antz",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "66690f00-1fc8-408a-a1fd-9f3c89856f3f",
+          "event_type": "optical-transient",
+          "name": "AT2026anua",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "58d8fbd3-dd41-4945-967e-c7511dfccb05",
+          "event_type": "optical-transient",
+          "name": "AT2026anub",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "d23a5a00-ae7b-4129-a9ab-741ed5eba1bd",
+          "event_type": "optical-transient",
+          "name": "AT2026anuc",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "940f632a-6bbe-492d-9127-0b29db93aa39",
+          "event_type": "optical-transient",
+          "name": "AT2026anud",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "12aff54a-e66e-4cf2-89d9-739320016105",
+          "event_type": "optical-transient",
+          "name": "AT2026anue",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "6d876499-bf88-4873-9efa-a3061171214d",
+          "event_type": "optical-transient",
+          "name": "AT2026anuf",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ALeRCE",
+          "event_id": "d90059b5-fea3-4e4c-adc3-95f8bb6b6599",
+          "event_type": "optical-transient",
+          "name": "AT2026anug",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22631,
+      "previous_catalog_content_checksum_sha256": "381e4c7413f98f926425f3968dc4ea77a51ffb4641108bb2cc03df7589c394fb",
+      "published_at": "2026-12-17T14:02:36Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 6,
+      "renames": [
+        {
+          "event_id": "30b6d16f-d493-4156-ab34-6e4500fc7909",
+          "name": "SN2026acww",
+          "previous_name": "AT2026acww"
+        },
+        {
+          "event_id": "4cd12cea-0642-45c4-bf54-492fed855735",
+          "name": "SN2026adiz",
+          "previous_name": "AT2026adiz"
+        },
+        {
+          "event_id": "8df8a593-1d7e-429f-84fb-b91d771165b5",
+          "name": "SN2026ahqi",
+          "previous_name": "AT2026ahqi"
+        },
+        {
+          "event_id": "96beaaa2-1037-4fe4-8495-6fc2e848fede",
+          "name": "SN2026abhx",
+          "previous_name": "AT2026abhx"
+        },
+        {
+          "event_id": "b2d9987f-1c27-46a4-be0f-fe95c8f67dfe",
+          "name": "SN2026afgc",
+          "previous_name": "AT2026afgc"
+        },
+        {
+          "event_id": "d7d858a2-e903-4cbf-9589-4d0f725aada2",
+          "name": "SN2026akud",
+          "previous_name": "AT2026akud"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 1,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "ATLAS",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "atlas",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "11 new public records (11 from ALeRCE): AT2026antw, AT2026antx, AT2026anty, AT2026antz, AT2026anua and 6 more.",
+        "6 new classifications: SN2026acww is now reported as SN Ia; SN2026adiz is now reported as SN Ia; SN2026ahqi is now reported as SN IIn; SN2026abhx is now reported as SN IIP; SN2026afgc is now reported as SN Ia; and 1 more.",
+        "6 renames (same event id): AT2026acww is now SN2026acww; AT2026adiz is now SN2026adiz; AT2026ahqi is now SN2026ahqi; AT2026abhx is now SN2026abhx; AT2026afgc is now SN2026afgc; and 1 more.",
+        "1 source recovered: ATLAS (temporarily-unavailable to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "06fd74d4027b93cec6572ae1f2073f50b2f7de7a",
+      "candidate_count": 22631,
+      "catalog_content_checksum_sha256": "381e4c7413f98f926425f3968dc4ea77a51ffb4641108bb2cc03df7589c394fb",
+      "classification_change_count": 8,
+      "classification_changes": [
+        {
+          "classification": "SN II",
+          "event_id": "00cc224c-c82c-41ed-91f7-5b7d3fa5705d",
+          "kind": "new",
+          "name": "SN2026ajke",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "10f9c22d-2b89-4322-886b-192c48c9e509",
+          "kind": "new",
+          "name": "SN2026alwq",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "2d3aee41-84e1-4222-9d6f-46f2bdd9bd20",
+          "kind": "new",
+          "name": "SN2026alww",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "43a243f8-68a7-4de9-95f7-ef99d80649e4",
+          "kind": "new",
+          "name": "SN2026amyk",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN IIb",
+          "event_id": "6a37f9df-04da-4f64-ad35-e8df612e4772",
+          "kind": "new",
+          "name": "SN2026zhj",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "8dbb5cce-b2d1-489f-8e6f-2447b5687924",
+          "kind": "new",
+          "name": "SN2026akue",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "f354bc80-1885-4f49-984d-890cab0f8ab4",
+          "kind": "new",
+          "name": "SN2018mws",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN Ia",
+          "event_id": "ff4bd17f-95a7-4c17-ba93-9c296b20cf76",
+          "kind": "new",
+          "name": "SN2026amxl",
+          "previous_classification": null
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "208148ec7983de9d983ccf9c1e6fe2bcf3fbf8a0ab244e6234afa4e05956f331",
+      "new_event_count": 6,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "b4c8ea82-f8a8-464b-97e7-13d228c6d845",
+          "event_type": "optical-transient",
+          "name": "AT2026antt",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "68f734a0-1153-4ff0-8eb2-bb31bfc13ab4",
+          "event_type": "optical-transient",
+          "name": "AT2026antu",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "Shadow",
+          "event_id": "ae8605ba-05ef-4b1d-bc63-515b85123692",
+          "event_type": "optical-transient",
+          "name": "AT2026antv",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "CALET",
+          "event_id": "51062b5a-f583-4cbe-8bba-595082507bdc",
+          "event_type": "high-energy-trigger",
+          "name": "CALET-1481537989",
+          "primary_messenger": "gamma-ray"
+        },
+        {
+          "classification": "SN Ia",
+          "discovery_survey": "ZTF",
+          "event_id": "a7c1586f-1b3c-45ec-807c-d65621248bcf",
+          "event_type": "optical-transient",
+          "name": "SN2026ampc",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN Ia",
+          "discovery_survey": "ZTF",
+          "event_id": "eafd6889-34e2-4606-85b8-51ef921d64b0",
+          "event_type": "optical-transient",
+          "name": "SN2026anlq",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22625,
+      "previous_catalog_content_checksum_sha256": "6bb8684869a8510f8be4ffb6e1bdd1263dc6cec9055ed9f60b8561c5ef3307cc",
+      "published_at": "2026-12-17T12:05:51Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 8,
+      "renames": [
+        {
+          "event_id": "00cc224c-c82c-41ed-91f7-5b7d3fa5705d",
+          "name": "SN2026ajke",
+          "previous_name": "AT2026ajke"
+        },
+        {
+          "event_id": "10f9c22d-2b89-4322-886b-192c48c9e509",
+          "name": "SN2026alwq",
+          "previous_name": "AT2026alwq"
+        },
+        {
+          "event_id": "2d3aee41-84e1-4222-9d6f-46f2bdd9bd20",
+          "name": "SN2026alww",
+          "previous_name": "AT2026alww"
+        },
+        {
+          "event_id": "43a243f8-68a7-4de9-95f7-ef99d80649e4",
+          "name": "SN2026amyk",
+          "previous_name": "AT2026amyk"
+        },
+        {
+          "event_id": "6a37f9df-04da-4f64-ad35-e8df612e4772",
+          "name": "SN2026zhj",
+          "previous_name": "AT2026zhj"
+        },
+        {
+          "event_id": "8dbb5cce-b2d1-489f-8e6f-2447b5687924",
+          "name": "SN2026akue",
+          "previous_name": "AT2026akue"
+        },
+        {
+          "event_id": "f354bc80-1885-4f49-984d-890cab0f8ab4",
+          "name": "SN2018mws",
+          "previous_name": "AT2018mws"
+        },
+        {
+          "event_id": "ff4bd17f-95a7-4c17-ba93-9c296b20cf76",
+          "name": "SN2026amxl",
+          "previous_name": "AT2026amxl"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 6,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "ATLAS",
+          "previous_state": "scheduled",
+          "source_key": "atlas",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "recovered",
+          "name": "HEASARC",
+          "previous_state": "provider-failure",
+          "source_key": "heasarc",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "Lasair",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-lasair",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "6 new public records (3 from ZTF, 1 from CALET, 1 from Shadow, 1 from survey not recorded): AT2026antt, AT2026antu, AT2026antv, CALET-1481537989, SN2026ampc and 1 more.",
+        "8 new classifications: SN2026ajke is now reported as SN II; SN2026alwq is now reported as SN Ia; SN2026alww is now reported as SN Ia; SN2026amyk is now reported as SN Ia; SN2026zhj is now reported as SN IIb; and 3 more.",
+        "8 renames (same event id): AT2026ajke is now SN2026ajke; AT2026alwq is now SN2026alwq; AT2026alww is now SN2026alww; AT2026amyk is now SN2026amyk; AT2026zhj is now SN2026zhj; and 3 more.",
+        "1 source went degraded: ATLAS (scheduled to temporarily-unavailable).",
+        "5 sources recovered: HEASARC (provider-failure to scheduled); Lasair (provider-failure to scheduled); IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled); WISeREP Public Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "e1811dc5be7047c117ee7962332736c887a5f8bc",
+      "candidate_count": 22625,
+      "catalog_content_checksum_sha256": "6bb8684869a8510f8be4ffb6e1bdd1263dc6cec9055ed9f60b8561c5ef3307cc",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "eac6d65626d89ff43deabef88fbb2c73d52442c55c471d107bc9d012f42b9b63",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 22625,
+      "previous_catalog_content_checksum_sha256": "cbbf91b13e95ca2f6b551ec09a23eeb7484ad5c378473dcf0f2d04a978fd7f1f",
+      "published_at": "2026-12-17T09:35:55Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "Lasair",
+          "previous_state": "scheduled",
+          "source_key": "rubin-lasair",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "4 sources went degraded: Lasair (scheduled to provider-failure); IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure); WISeREP Public Spectra (scheduled to provider-failure)."
+      ]
+    },
+    {
+      "base_commit": "65f489fb6f94225a5bfaad36561d2817549214da",
+      "candidate_count": 22625,
+      "catalog_content_checksum_sha256": "cbbf91b13e95ca2f6b551ec09a23eeb7484ad5c378473dcf0f2d04a978fd7f1f",
+      "classification_change_count": 2,
+      "classification_changes": [
+        {
+          "classification": "periodic-like",
+          "event_id": "248b8242-8d31-4aac-aacc-70bf38cee29f",
+          "kind": "revised",
+          "name": "LSST diaObject 313985345528004656",
+          "previous_classification": "SN-like"
+        },
+        {
+          "classification": "fast-transient-like",
+          "event_id": "8914a5f7-f06b-4aa3-bef9-8d25032f8959",
+          "kind": "revised",
+          "name": "LSST diaObject 313985345023639575",
+          "previous_classification": "non-periodic-variable-like"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "d460ed3ba5d235023d792ce816890e3dbb2e4fecca16ef0b290520fe1fef0ab0",
+      "new_event_count": 248,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "Lasair",
+          "event_id": "f87f7650-8c8e-4acf-a9e6-339cac8a919f",
+          "event_type": "optical-transient",
+          "name": "AT2026ansm",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "127251d7-ab0c-47a9-bf48-fa11ef4280b9",
+          "event_type": "optical-transient",
+          "name": "AT2026ansn",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "f34357a0-285a-476f-8b03-fff60c25ccbc",
+          "event_type": "optical-transient",
+          "name": "AT2026anso",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "014320b9-9641-4340-a10a-574960e39def",
+          "event_type": "optical-transient",
+          "name": "AT2026ansp",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "88541ea9-bfc6-4349-8641-8ecf054cd20c",
+          "event_type": "optical-transient",
+          "name": "AT2026ansq",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "6059aa35-db06-494e-b523-f61d1f721a05",
+          "event_type": "optical-transient",
+          "name": "AT2026ansr",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "0c2f1544-b150-4d5c-b4c3-c356de49061c",
+          "event_type": "optical-transient",
+          "name": "AT2026anss",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "5ce04564-1952-4562-bc82-b8b3c316805b",
+          "event_type": "optical-transient",
+          "name": "AT2026anst",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "d4f4b3c1-11ef-459b-9eb8-57899acb3f62",
+          "event_type": "optical-transient",
+          "name": "AT2026ansu",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "b50219e2-d6f2-49d8-b664-46406372a0ce",
+          "event_type": "optical-transient",
+          "name": "AT2026ansv",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "186051fd-3b9f-47ce-82b8-3aa2cfffa256",
+          "event_type": "optical-transient",
+          "name": "AT2026answ",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "cd1eab7c-c09d-4d90-9096-c1ea173c1a1f",
+          "event_type": "optical-transient",
+          "name": "AT2026ansx",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "cd72a94e-bb2d-4df3-a0bd-8c7ae34f0578",
+          "event_type": "optical-transient",
+          "name": "AT2026ansy",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "31d078c1-2f08-4249-a0b9-dd52ceb3cb75",
+          "event_type": "optical-transient",
+          "name": "AT2026ansz",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "24455f4b-96f5-4ffb-a952-c6e2371b2e89",
+          "event_type": "optical-transient",
+          "name": "AT2026anta",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "58a30aa0-84b6-44a6-93e6-e2ec68d0d71d",
+          "event_type": "optical-transient",
+          "name": "AT2026antb",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "07a60240-a027-408f-890a-49092307df32",
+          "event_type": "optical-transient",
+          "name": "AT2026antc",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "664eafae-c5fc-411c-bb05-d9e0148d5b56",
+          "event_type": "optical-transient",
+          "name": "AT2026antd",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "bd4a1a06-21f8-43ed-8493-3c14cc5608ed",
+          "event_type": "optical-transient",
+          "name": "AT2026ante",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "ed9c0610-9d71-4612-bc69-dfab88d5d4de",
+          "event_type": "optical-transient",
+          "name": "AT2026antf",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "e9ef0319-cc0c-4356-90f8-ab402991111b",
+          "event_type": "optical-transient",
+          "name": "AT2026antg",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "4fee6e94-b047-4148-b974-361dc9966659",
+          "event_type": "optical-transient",
+          "name": "AT2026anth",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "Shadow",
+          "event_id": "fb0b9c29-53b3-4f72-8ee9-e1c0abfb2308",
+          "event_type": "optical-transient",
+          "name": "AT2026anti",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "SGLF",
+          "event_id": "766e15a3-184d-43b1-847b-ec52f0bc0d4b",
+          "event_type": "optical-transient",
+          "name": "AT2026antj",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "02029219-ad96-497c-b592-b12c7c58aa6a",
+          "event_type": "optical-transient",
+          "name": "AT2026antk",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "5dd4f2ee-78b5-4fa3-aa7b-9f09aeab40c1",
+          "event_type": "optical-transient",
+          "name": "AT2026antl",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "fb0af555-47f5-481d-946a-47584f128e0c",
+          "event_type": "optical-transient",
+          "name": "AT2026antm",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "ccac3fce-4815-4872-88d9-871d6de4a192",
+          "event_type": "optical-transient",
+          "name": "AT2026antn",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "7b0eff2f-49ec-4558-9227-e5f120c60196",
+          "event_type": "optical-transient",
+          "name": "AT2026anto",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "long-transient-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "c6e39e0a-36bc-4563-b0bf-b5aa48387110",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170028510536007751",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "long-transient-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "b1712a06-34eb-41e7-bdbf-90d5083f434e",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170028510536007783",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-vs-other score",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "c9529307-585c-47a8-909e-bbd87a4bee9b",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170028510536007787",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "non-periodic-variable-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "85245336-bb25-4b88-bd8c-6f7d7526888e",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170028511864553474",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "long-transient-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "a3a211d6-98c6-44d4-a2c4-70087a79db1d",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170028512367345806",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-vs-other score",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "9f8f8ea4-7994-4f19-af56-549b0eed9ab7",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170028521893134428",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "fast-transient-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "e5f06ca7-a12d-44c1-8820-d2f3c2c000e3",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170028522199318533",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "non-periodic-variable-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "fda1b8e0-ac5e-40af-8348-7f874eb511c1",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170032901169086594",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "626400ac-de10-4166-96ed-04b310ae945f",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352006078485",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "7f4d2a06-881c-4c0a-a907-58ad5ae2d483",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352017612806",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "a329a7ae-3eda-4579-82c9-a5644e9d0058",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352018661426",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "a8dc0708-39de-4fdc-896d-00d4a33d929e",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352020234257",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "28d060e1-73e3-46f1-9dd9-96e34391a0a0",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352022331420",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "1736371e-65c8-4e53-af9d-7b379b28ce3a",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352023379969",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "7c065722-bdc5-4fc1-b5c4-330e38b9a038",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352041205853",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "45e2a619-b95c-4a35-955f-ac4db4768fce",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352043303004",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "dc6ba81f-abde-476b-a80e-41d46cc62d51",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352044875874",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-vs-other score",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "ab5e90fb-c35a-4c61-88d5-d967e95621db",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352047497254",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "periodic-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "ce35846f-28b2-4a1b-9777-451ae6d14f7c",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352070041661",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "30858e49-245a-42ef-82dd-1b59412dbc05",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352071090219",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "b67fd29c-5d6f-4d99-a3dc-114db6e4e772",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352071090246",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d9be70d5-a86b-4c2b-a0af-6070bbf6f07d",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352073187425",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "0dc838c7-e8dd-499d-8f07-07afab47350c",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352148684842",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "e97c4ed0-299a-4c00-9b18-8dc4e2a2618b",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352149209169",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "b1d44155-e92d-4755-9192-10bdfde40576",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352188530753",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "a02171ce-573c-4830-ba85-2039651ee106",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352206880830",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "9f262226-cae4-4eab-a876-7259fccd6c40",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352269271123",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d687d566-40c3-4c01-a955-6e7cfd74d9ee",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352336379936",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "1f4abf98-d0ab-48ad-8f09-b24ccb3c0e76",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352457490467",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f12374ee-076e-4e41-b956-f9d6c463b4f3",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352686080070",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "3aa2de72-87b4-4680-a2f2-f3efaaaa8139",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352687128696",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "cf28fa4c-4cea-4cdd-9d36-d23a1f21910b",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352735363147",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "2036fbe3-bdad-4a96-afd5-e8ddedbf0acf",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352352810336281",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "aaa63eba-2029-4300-a158-617b88100e8e",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353088733259",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "8022f653-370b-4435-82b3-28dccdd81085",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353281146944",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "5daced07-4d24-4625-832b-2ca1e842b26a",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353388625961",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "094c420b-7420-4a9b-a006-eed4239c8f06",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353627177008",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "6509b44d-577b-4829-9f39-fd8cdea174db",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353638711314",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "3549115d-f107-4a7b-a5cf-68906c3d751e",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353654964275",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "aaff7f09-5f46-4cb1-8e12-80609996c037",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353739899125",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f959ecad-c435-4760-884e-d8f62dd445e5",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353740423189",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "ea2743e0-747e-4a17-ae2f-5058c2a9bdca",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353744093239",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "4292f224-d234-4d4b-83a0-12ed03013dd3",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353747763488",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "6d46d588-70a0-48e0-a0ef-6f0618bb7b0a",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353749860388",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "194ab1ba-3d7e-4414-8148-400bc7975d2c",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353749860476",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "e172236a-e940-41e0-b005-e9bf274adba4",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353751433311",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "efbabf93-532a-47da-9843-6dbaf6d5f0d5",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353757724814",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "39aa3e44-9272-42b3-8f3b-20f1dcad2ae2",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353764016269",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "43b2a56a-1298-4c82-b4fa-7dfa22ca6ec3",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353768210435",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "e4212561-75d9-4cb6-91d5-c59025c78691",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353770307674",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "2adf80c7-69e8-4fb4-925b-6eee7da3c665",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353772929148",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "eb3841cd-09eb-4c45-bae6-450a18b8e2e7",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353792327734",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "b010d049-1b15-42c1-82a1-2aa002814b83",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353793376304",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "8136e121-2b09-4a01-9604-3db17dc2a6a9",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353795473440",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "2f60dcc6-33db-40f0-aa72-175080d193c6",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353800192028",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "846b3b87-3ad8-45a8-86e5-316b2365174b",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353807532148",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "8c06d5af-7ee4-49b8-a499-4cee4453720c",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353812250652",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "2da52590-c033-4399-9def-82c8208be89c",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353812250732",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "ad03b496-5b3f-41e6-a21c-4416c32b30f9",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353821687873",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "1abc990f-a77d-4715-88b3-01f7a14ca5fb",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353834795069",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "fc35b9fb-79ee-40d7-ae86-cc9fd6c9a1eb",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353876738202",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "1d2d1e54-d838-4307-a38b-37d4b24192b9",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353890369642",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "fe476e7e-c901-469f-9b26-e27bf9f7344d",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353894563978",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "6b7c2ecd-cf21-4880-9929-a9b40e601d80",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353902428235",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f5da803f-f7a8-430b-ba11-50f74e24c561",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353929166868",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "994f31dd-7c52-497d-b6bb-72776b825823",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353948041223",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "402f0ef0-8943-4336-86fd-c21a2e46b43e",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353954332703",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f6c99778-b290-463f-9e1d-fcbe4ce83641",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352353967439885",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "25bb92ff-0f69-4d44-8a56-898f49f77e5a",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352354019868788",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "1e97c132-cb0d-4fbb-9502-a916b846d5ec",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352354060238881",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "3798990e-fc26-4a3d-94c3-6aeff8e31e13",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352354145699483",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "2209c8ef-929e-4475-b310-9278a05c7a65",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352354146223462",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "c99c8b90-3e70-4714-a227-49d80df54b93",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352354338635840",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "b883b6cd-cba3-420b-8321-6a5e6b8ca2bb",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352354499067982",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "8d30c367-47fc-4d40-bc33-6d990d37f5fe",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352354756493453",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "bab785df-cf9f-4024-8846-0a6e3c759444",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352354959392816",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "124e224f-9207-4778-873d-a811834edb55",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352354986131593",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "2b63326a-fe7f-4d96-828e-876116d77764",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355013394487",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "8194a341-5c00-44e9-bc9d-11fc00be7127",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355014443079",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "a6e71368-9e4f-45ba-9f9d-69a88595772a",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355017064461",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d0271c58-266d-4a71-bf44-84f5674751ba",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355021783053",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "fe62de93-61a1-4a2d-9318-9c7222f448c0",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355025977415",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f5b50d95-67b1-4af5-9f58-b78e85f76e28",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355081551928",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "9aa81211-ac74-43bd-9b3d-661df73ab0cd",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355086270467",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "ddc3438f-23eb-4793-a791-85bf82dbfc47",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355086794798",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "392fc33e-a79d-42ec-98bf-dfb28fe314cf",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355088367700",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "0c403e79-5852-4045-a113-40aef38af726",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355092037674",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "609a5bc0-c886-4519-8b30-54aa3f07a53b",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355093610581",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "a240e607-6a6f-404a-9332-aafcd69ba649",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355094134860",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "682120c6-4fe7-457f-a0e4-7e9eb5f4a70c",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355100950588",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "b2b32144-9171-4759-9280-80406a27ae32",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355103047727",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "1f031f6a-4b30-4d56-a6ce-dc4d73877884",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355104096258",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "7848fc73-12e1-4d29-8e3c-0b4ced95c6d7",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355108814863",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "ec82d7b3-455c-4e4f-b8b2-4dc82c79ba96",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355108814880",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "e0026cc0-8f1e-4100-9eea-43f99e910ade",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355109339144",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "22dddf9e-3f8e-46ef-857a-f6c9bc62a02b",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355112484953",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "4bcb1c8c-53a8-4c5a-9d9e-5fa2e913d68b",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355115106371",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "69185613-da22-496c-a019-58226fd3dab2",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355121397792",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "c424639d-ba62-4fb7-ab3b-e832a0cb7f94",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355126116376",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "2cd2d2d9-0955-492b-acc8-992a7da9422e",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355128737836",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "0b22df71-268f-43a6-bc0d-8b8c3119f3c3",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355142893647",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "6fb203d1-3528-4130-b425-6bdfab2cdd29",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355147087954",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "041be2c2-f869-4f39-8e88-bffa5d7956f4",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355157049370",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "c9c8ca34-e196-4645-abab-9f4de9f63ce8",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355158622250",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "4e0fadeb-1916-4823-87dc-2719eea30b71",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355159146606",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "1100fa17-8ede-4af4-a111-8d8da21c99f6",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355160719361",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "014ee2b7-b1ad-4612-aba3-fd41db5b9b2c",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355165962340",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "b23b2ffe-16aa-4b67-a729-adaa03734b92",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355173826630",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "adb115c6-a402-43b3-859d-72bf37035965",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355215769710",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "bfea694f-1c93-4c4c-a4dd-6ef9e76c4391",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355217342498",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "85ef0473-0927-4bee-91b6-8245fe414798",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355217342583",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "237334fe-3d01-46a9-b384-c46fed285a22",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355218391149",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f08e484c-b268-49c2-9f58-6fdd22d1b96b",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355219439645",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "1e9e3289-1816-4dfa-9895-1ea64e85edb1",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355219439675",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "ce5d3e28-b318-4f8a-afdc-dbae2ce144e1",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355221536805",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "3357c315-b785-4812-a93c-004af409bbbe",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355222585374",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "6e997261-b973-4e9b-8a18-02cb091bc097",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355229401230",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "4f673a21-c746-414c-b5e4-53b93192e3f4",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355231498245",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "88190413-2865-43da-b96f-a0424ee5b2cb",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355234119778",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "6b45853e-2e2e-45f9-ab5d-bc58c103fd43",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355236741187",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "82d5f151-a528-4a57-a943-44dd0f9c1e19",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355239362592",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f4d0ad52-5e7e-4b11-a1ac-a4759e2dbaea",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355239362633",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "9778fcbe-6c3b-44da-b258-1d7de65a1381",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355240935533",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "a05f8cc5-b7a2-47a5-9f18-e60dd02b3afe",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355241984065",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "2c9d6620-053a-4d1c-9555-b5cadbec990b",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355243556930",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d4631f0b-e370-483f-8e55-614c2030a900",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355246178365",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "dcbbcebc-25c4-4e92-af8a-19c5a9122fbc",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355246702608",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "78a3a025-dc48-4840-a586-fb469a1d8ec8",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355247751186",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "67f4d34b-4da4-4ad6-9b62-d83ee5c4ee1f",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355248275512",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "8cd8c7fe-ab85-4500-b392-f7b13f1b88d4",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355248275545",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "50c8103d-d508-4101-a069-54e37fa0c09e",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355254042684",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "be841376-7640-4f9b-87f7-01c1249312cd",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355263479857",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f2a7a9a0-f3d0-467d-b1ab-fe3ec38b8075",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355263479887",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "ba12ade1-fb78-4758-b0c9-0827346a504d",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355264004134",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "8ecb4792-28b7-49da-8241-7f01bcc7321d",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355264004159",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "bcd2b6ad-8d84-4e2a-9406-ae26c6710ef0",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355266625560",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "94640789-c431-455c-afc3-871bef2739bb",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355267149860",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "c68b0a28-6c30-4660-9aa6-259ced5218ba",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355268198422",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f8ec3ed6-8617-436d-bab3-f5bab62f7493",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355275014242",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "0699cc8a-68f7-4643-9a24-14db32e7b949",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355278159937",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "c0c39ee8-10b9-43dc-905d-3fb832a083f0",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355278159938",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "281cb003-cf5b-4862-93a8-8f219d0aefed",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355285500001",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "4782741a-b8c7-45e3-8625-34d4757b2d78",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355288121420",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "6fc650f5-e1da-4796-864b-80f8a0aec357",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355290218562",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "abe50d48-8c92-48b0-9af6-4aadd94b206a",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355290742810",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f2a15a40-09ac-4e88-8a54-6209334d7ee7",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355295461464",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "6fc1f554-8b17-48c7-b1a6-df1c10a50705",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355305947182",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d0f7898b-b1d7-4593-8d13-e5be14516b25",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355306471447",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "f0d3c729-011a-48b7-8c00-5c3e48c7b4d8",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355306471525",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "a041bf7b-0609-4614-b69c-cc1526d439ee",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355311190035",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "fb4226a8-54a3-4108-ad7d-2b39a9f99ce2",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355351036214",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "dc254220-e76a-45af-83da-78301f1e355a",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355351560211",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "8e98c934-0a12-4508-b426-4d5a9701ea9c",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355352084512",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "415403e6-a5cf-49df-82cc-ba1786b52113",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355352084539",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "2cbb5fec-b2fc-4b55-bbaa-c6e3b45d96b1",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355356803089",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "0d8154fc-0961-42a4-9bab-369de9665e99",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355358376917",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "b5ef4dab-2a3d-428b-904b-0d286f287345",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355364143240",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "8a982949-de95-4220-b20c-51c5ada87f91",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355370434571",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "52c1c54f-3573-45fa-92c9-1c6f8b8aff29",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355370434635",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "0d8842ce-f9b0-4e2f-87de-9f42e9562e1c",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355373580323",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d6b8ab2c-c80b-4034-a23c-85e0d517a603",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355374104648",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "53fe0e19-783e-4a99-86b0-e268582f8ede",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355376201752",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d58ea486-fff6-4af5-9a97-b14a4418fc96",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355376726048",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "089e06e1-ee67-48ff-89bd-1e75b177b0aa",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355387211788",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "218c50df-75dd-457f-88cf-7968f62e632e",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355388260494",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "59ac572c-86b8-4425-91a7-63e49699c722",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355399270475",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "74d09469-3e91-484d-ae06-aacd3487d762",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355403989106",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d43f7d2c-82c8-422d-a027-65ee856c69f2",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355408183301",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d277dcdd-6242-43a7-8a49-347087f99727",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355410804739",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "a83f32d3-6ad0-4e5d-8d5d-1f1b868f9f63",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355410804793",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "2a381097-f41d-48e1-bd00-275aaed068ba",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352355414474775",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22377,
+      "previous_catalog_content_checksum_sha256": "7d7c9128ad4925e6f508ae967f1cab1a2ed21a32c4cc21c3cf638cba1164859d",
+      "published_at": "2026-12-17T08:47:27Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 8,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "HEASARC",
+          "previous_state": "scheduled",
+          "source_key": "heasarc",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "irsa",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "NASA/IPAC Extragalactic Database",
+          "previous_state": "scheduled",
+          "source_key": "ned",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "Lasair",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-lasair",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "scheduled",
+          "source_key": "ztf-irsa",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "248 new public records (of the first 200: 171 from Vera C. Rubin Observatory, 21 from survey not recorded, 5 from ZTF, 1 from Lasair): AT2026ansm, AT2026ansn, AT2026anso, AT2026ansp, AT2026ansq and 243 more.",
+        "2 revised classifications: LSST diaObject 313985345528004656 from SN-like to periodic-like; LSST diaObject 313985345023639575 from non-periodic-variable-like to fast-transient-like.",
+        "4 sources went degraded: HEASARC (scheduled to provider-failure); NASA/IPAC Infrared Science Archive (scheduled to provider-failure); NASA/IPAC Extragalactic Database (scheduled to provider-failure); ZTF Public Data-Release Light Curves at IRSA (scheduled to provider-failure).",
+        "4 sources recovered: Lasair (provider-failure to scheduled); IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled); WISeREP Public Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "1f44dff3321eaa89da38dca06e1606d8b3d2a9ad",
+      "candidate_count": 22377,
+      "catalog_content_checksum_sha256": "7d7c9128ad4925e6f508ae967f1cab1a2ed21a32c4cc21c3cf638cba1164859d",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN-like",
+          "event_id": "b75bc21e-66a5-4048-9605-93da3d1c8b8c",
+          "kind": "new",
+          "name": "LSST diaObject 171343496714649634",
+          "previous_classification": null
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "0725140937d335305e31c453e8261654bf8d307fd6dab24eb3d85355797ed421",
+      "new_event_count": 13,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "Shadow",
+          "event_id": "3418d073-9967-41de-a55e-9d84970b9d65",
+          "event_type": "optical-transient",
+          "name": "AT2026anrt",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "5d8754a8-06c5-4234-a0b3-f7b2268f150b",
+          "event_type": "optical-transient",
+          "name": "AT2026anru",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "99f7faa0-1c7d-4a57-8553-4e5cd12837ae",
+          "event_type": "optical-transient",
+          "name": "AT2026anrv",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "b68d906a-006c-4e09-9c4b-73bbbba989d3",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170028510526046259",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "non-periodic-variable-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "c558b16b-d15a-4879-81e3-da7a2a92dc46",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170028512571293791",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "7334e897-41f5-48f9-a1b8-7954aabac406",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 170261593411551345",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "48cca44f-4d79-4c96-9a12-335b780f9fc1",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171343497551937573",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-vs-other score",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "c6f14f9e-1622-491c-bc7e-40e99ec6bc3d",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352333240762372",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-vs-other score",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "cc1cf605-7236-4881-bc96-36db03318441",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 171352333250199571",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-vs-other score",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d53078ec-242b-4b57-8ea5-49ca083f1f34",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 313893021502931005",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "non-periodic-variable-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "77558964-ce34-47da-8ae7-35252f9492cf",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 313932595869515860",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "SN-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "0c2e8eb2-71e6-43da-bc5b-9b8d5607e2ae",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 313967765858287672",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "fast-transient-like",
+          "discovery_survey": "Vera C. Rubin Observatory",
+          "event_id": "d0ea0e7a-efc2-4526-9dce-0d223e3b34d5",
+          "event_type": "optical-transient",
+          "name": "LSST diaObject 313980948214972520",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22364,
+      "previous_catalog_content_checksum_sha256": "1df621c20db640ff250b3a8310e59af915e53a7991ef1c228882cc2ad58361a4",
+      "published_at": "2026-12-17T05:54:32Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 2,
+      "renames": [
+        {
+          "event_id": "a385788a-f6d8-4f3a-af55-9755db1d7aa1",
+          "name": "LSST diaObject 171308318395990105",
+          "previous_name": "AT2026anjq"
+        },
+        {
+          "event_id": "b75bc21e-66a5-4048-9605-93da3d1c8b8c",
+          "name": "LSST diaObject 171343496714649634",
+          "previous_name": "AT2026ankl"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 3,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "ATLAS",
+          "previous_state": "provider-failure",
+          "source_key": "atlas",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "NASA/IPAC Extragalactic Database",
+          "previous_state": "provider-failure",
+          "source_key": "ned",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "Lasair",
+          "previous_state": "scheduled",
+          "source_key": "rubin-lasair",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "13 new public records (10 from Vera C. Rubin Observatory, 2 from survey not recorded, 1 from Shadow): AT2026anrt, AT2026anru, AT2026anrv, LSST diaObject 170028510526046259, LSST diaObject 170028512571293791 and 8 more.",
+        "1 new classification: LSST diaObject 171343496714649634 is now reported as SN-like.",
+        "2 renames (same event id): AT2026anjq is now LSST diaObject 171308318395990105; AT2026ankl is now LSST diaObject 171343496714649634.",
+        "1 source went degraded: Lasair (scheduled to provider-failure).",
+        "2 sources recovered: ATLAS (provider-failure to scheduled); NASA/IPAC Extragalactic Database (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "ec88913374628b974c71866f0905d78fadfe6617",
+      "candidate_count": 22364,
+      "catalog_content_checksum_sha256": "1df621c20db640ff250b3a8310e59af915e53a7991ef1c228882cc2ad58361a4",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "dc6ff2a754fc0ef03089fd6248dec3f1f20f1e58527e3cb87e56f05e9771f889",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 22364,
+      "previous_catalog_content_checksum_sha256": "956ec9e5676a04968a63b220004f32fe1202f314d6011c8b9e990d8281b7e05b",
+      "published_at": "2026-12-17T02:56:11Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 5,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "ATLAS",
+          "previous_state": "scheduled",
+          "source_key": "atlas",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "provider-failure",
+          "source_key": "mast",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "4 sources went degraded: ATLAS (scheduled to provider-failure); IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure); WISeREP Public Spectra (scheduled to provider-failure).",
+        "1 source recovered: Mikulski Archive for Space Telescopes (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "4830f3640f81dc7e7226598d3d8889dd21830b27",
+      "candidate_count": 22364,
+      "catalog_content_checksum_sha256": "956ec9e5676a04968a63b220004f32fe1202f314d6011c8b9e990d8281b7e05b",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN-like",
+          "event_id": "64f83e96-9c1f-4353-a3b7-33d07b2665aa",
+          "kind": "revised",
+          "name": "LSST diaObject 313862201599852669",
+          "previous_classification": "non-periodic-variable-like"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "1a83253d5247a3627739a1b08068b801a35db1be6df4b7746203d14fef10ce10",
+      "new_event_count": 5,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "1af2e823-c8f7-4e65-9649-4059c2f4a843",
+          "event_type": "optical-transient",
+          "name": "AT2026anro",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "304dd8a5-aa89-4c6c-bd7d-85ab6d4a08b0",
+          "event_type": "optical-transient",
+          "name": "AT2026anrp",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "XOSS",
+          "event_id": "b843a8a2-fbb3-4eda-a199-decff93fd862",
+          "event_type": "optical-transient",
+          "name": "AT2026anrq",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "XOSS",
+          "event_id": "e06a9359-8fc9-4f52-a7dd-0817c688bc23",
+          "event_type": "optical-transient",
+          "name": "AT2026anrr",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "XOSS",
+          "event_id": "7d8d772f-e80e-419e-9356-dba15fb0f312",
+          "event_type": "optical-transient",
+          "name": "AT2026anrs",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22359,
+      "previous_catalog_content_checksum_sha256": "44e93960f2eebd9d49454727af4b95d310cf4aedeff5d8006e0fbd5d74cd1ce5",
+      "published_at": "2026-12-17T01:11:31Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 1,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "Mikulski Archive for Space Telescopes",
+          "previous_state": "scheduled",
+          "source_key": "mast",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "5 new public records (3 from XOSS, 2 from survey not recorded): AT2026anro, AT2026anrp, AT2026anrq, AT2026anrr, AT2026anrs.",
+        "1 revised classification: LSST diaObject 313862201599852669 from non-periodic-variable-like to SN-like.",
+        "1 source went degraded: Mikulski Archive for Space Telescopes (scheduled to provider-failure)."
+      ]
+    },
+    {
+      "base_commit": "edf276789b483db074b55e8c1766eb0108644605",
+      "candidate_count": 22359,
+      "catalog_content_checksum_sha256": "44e93960f2eebd9d49454727af4b95d310cf4aedeff5d8006e0fbd5d74cd1ce5",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "fad62290190c6a6e671cb37b4708bfe418bacd44591ea999679e8c20041b17c9",
+      "new_event_count": 5,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "bda2f1fa-448f-43df-ba03-30911db215a0",
+          "event_type": "optical-transient",
+          "name": "AT2026anmo",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "a91c20fb-9472-4597-ac93-8ae61570300c",
+          "event_type": "optical-transient",
+          "name": "AT2026anqy",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "f6250f6d-8a48-4579-ae7f-21d5aeb53be5",
+          "event_type": "optical-transient",
+          "name": "AT2026anre",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "cdcd686b-73b1-4b72-908b-0b8efbc7a7fb",
+          "event_type": "optical-transient",
+          "name": "AT2026anrm",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "8a43cfcf-2b7c-47ff-9011-9ffb4c62fb8f",
+          "event_type": "optical-transient",
+          "name": "AT2026anrn",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22354,
+      "previous_catalog_content_checksum_sha256": "058c7a13b804509e67756c785e1bb91e00a70924ce1eb8f66c3b2a33e3385246",
+      "published_at": "2026-12-17T00:10:49Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "Lasair",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-lasair",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "5 new public records (5 from survey not recorded): AT2026anmo, AT2026anqy, AT2026anre, AT2026anrm, AT2026anrn.",
+        "4 sources recovered: Lasair (provider-failure to scheduled); IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled); WISeREP Public Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "fbf1fcc411d69e6abb95a5152615ce06388f47e7",
+      "candidate_count": 22354,
+      "catalog_content_checksum_sha256": "7a8cf7b5dc1978e9d1a1e3457d0b6f400033ba9eb962f0e52afbd141c352a817",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "non-periodic-variable-like",
+          "event_id": "de4af59b-8d66-46de-83de-ba806bda72c2",
+          "kind": "revised",
+          "name": "LSST diaObject 170028513218789424",
+          "previous_classification": "SN-vs-other score"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "fd8dc7321a2273b4bf3d487618930288ff176ab82d93165fae72bbddf81cc06c",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 22354,
+      "previous_catalog_content_checksum_sha256": "d861aaa74387ca98a79699d9eb789af9664d9936b6039423e513bdfad4bb8a5d",
+      "published_at": "2026-12-16T20:53:44Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 5,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "HEASARC",
+          "previous_state": "provider-failure",
+          "source_key": "heasarc",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "scheduled",
+          "source_key": "wiserep",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "provider-failure",
+          "source_key": "ztf-irsa",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "1 revised classification: LSST diaObject 170028513218789424 from SN-vs-other score to non-periodic-variable-like.",
+        "3 sources went degraded: IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure); WISeREP Public Spectra (scheduled to provider-failure).",
+        "2 sources recovered: HEASARC (provider-failure to scheduled); ZTF Public Data-Release Light Curves at IRSA (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "2c3c43c0f54f2f75395df7956784077606bbcc24",
+      "candidate_count": 22354,
+      "catalog_content_checksum_sha256": "d861aaa74387ca98a79699d9eb789af9664d9936b6039423e513bdfad4bb8a5d",
+      "classification_change_count": 2,
+      "classification_changes": [
+        {
+          "classification": "AGN",
+          "event_id": "24d3178a-74f4-4087-a727-4dfd89677518",
+          "kind": "new",
+          "name": "AT2026aiwk",
+          "previous_classification": null
+        },
+        {
+          "classification": "SN-like",
+          "event_id": "8644a641-a84e-4347-a902-dd535abb6e01",
+          "kind": "revised",
+          "name": "LSST diaObject 313963405702594595",
+          "previous_classification": "SN-vs-other score"
+        }
+      ],
+      "coverage_milestones": [
+        {
+          "kind": "dataBearingSourceEvaluations",
+          "text": "CTAS passed 68,000 source evaluations that returned retained data (67,970 to 68,000).",
+          "value": 68000
+        }
+      ],
+      "entry_id": "4d3cfdbc1115448b3f62f06bec22e6ee6f765a8a5408a20e36497fe8d6608a0c",
+      "new_event_count": 8,
+      "new_events": [
+        {
+          "classification": "AGN",
+          "discovery_survey": "ZTF",
+          "event_id": "6627d16a-e91c-4a0f-a553-a569ea1a8931",
+          "event_type": "optical-transient",
+          "name": "AT2026ajdb",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "388b693d-4419-47ef-a36c-f742dbbb1197",
+          "event_type": "optical-transient",
+          "name": "AT2026akwg",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "8f63a464-f6ba-486e-973f-84ae25c45909",
+          "event_type": "optical-transient",
+          "name": "AT2026angs",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "ab91bd34-944c-4420-ac9c-dcb479f84c61",
+          "event_type": "optical-transient",
+          "name": "AT2026anqd",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "045f6215-70ec-48d3-a432-35252c59b0a8",
+          "event_type": "optical-transient",
+          "name": "AT2026anqe",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "827ce81f-a551-49fc-8b7c-38425feaa6c7",
+          "event_type": "optical-transient",
+          "name": "AT2026anqf",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "41f8e282-75f2-4f7a-bc7e-2276de6b1c77",
+          "event_type": "optical-transient",
+          "name": "AT2026anqg",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "846d34c4-a345-402b-a408-cafd6feef71e",
+          "event_type": "optical-transient",
+          "name": "AT2026anqh",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22346,
+      "previous_catalog_content_checksum_sha256": "d37bfb8d555830eff4e850067bc03e0bf63879ad406c7f2c8cf05db416ae649f",
+      "published_at": "2026-12-16T19:37:03Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 1,
+      "renames": [
+        {
+          "event_id": "b593c8c1-d5e2-40b8-8456-fa0dd3ee0d81",
+          "name": "AT2026alzj",
+          "previous_name": "SN2026alzj"
+        }
+      ],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 3,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "irsa",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS AstroNotes",
+          "previous_state": "active-returning-data",
+          "source_key": "tns-astronotes",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "8 new public records (6 from survey not recorded, 2 from ZTF): AT2026ajdb, AT2026akwg, AT2026angs, AT2026anqd, AT2026anqe and 3 more.",
+        "1 new classification: AT2026aiwk is now reported as AGN.",
+        "1 revised classification: LSST diaObject 313963405702594595 from SN-vs-other score to SN-like.",
+        "1 rename (same event id): SN2026alzj is now AT2026alzj.",
+        "1 source went degraded: TNS AstroNotes (active-returning-data to temporarily-unavailable).",
+        "2 sources recovered: NASA/IPAC Infrared Science Archive (provider-failure to scheduled); TNS Public Object Details and Spectra (provider-failure to scheduled).",
+        "CTAS passed 68,000 source evaluations that returned retained data (67,970 to 68,000)."
+      ]
+    },
+    {
+      "base_commit": "2b6f93308d566e127a57e6ae058124b0e3bac655",
+      "candidate_count": 22346,
+      "catalog_content_checksum_sha256": "d37bfb8d555830eff4e850067bc03e0bf63879ad406c7f2c8cf05db416ae649f",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN-like",
+          "event_id": "212a73cc-44e9-485a-af97-f4c393a37c18",
+          "kind": "revised",
+          "name": "LSST diaObject 314011776699596885",
+          "previous_classification": "SN-vs-other score"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "7db7aa3f46182b0d11b33b303b44c6178d2bb0e7295eb6bfe7b3bd37497cfab1",
+      "new_event_count": 13,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ATLAS",
+          "event_id": "b3b8b9ef-b8f3-43d6-84b0-ce79ea7b2a37",
+          "event_type": "optical-transient",
+          "name": "AT2026anep",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "5651631e-2e29-42c8-b80d-ddbaae338b69",
+          "event_type": "optical-transient",
+          "name": "AT2026anps",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "c12ae632-71b1-4c85-af99-455579b58721",
+          "event_type": "optical-transient",
+          "name": "AT2026anpt",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "fdd2ec3a-e034-494b-84ba-c6ca0267b6d0",
+          "event_type": "optical-transient",
+          "name": "AT2026anpu",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "c962ecce-dd05-451a-ae5c-7caa08c3a403",
+          "event_type": "optical-transient",
+          "name": "AT2026anpv",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "9d4579a3-f31d-44b4-8538-80c62ecf18ca",
+          "event_type": "optical-transient",
+          "name": "AT2026anpw",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "ad1979f5-fb89-4d8a-8bd6-7880520bafee",
+          "event_type": "optical-transient",
+          "name": "AT2026anpx",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "5106b5b0-df7f-4865-b271-9d2ce8789d9a",
+          "event_type": "optical-transient",
+          "name": "AT2026anpy",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "105f6315-954e-43f8-a877-701755cd9ae0",
+          "event_type": "optical-transient",
+          "name": "AT2026anpz",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "f5ce09ed-60e2-4fbb-98ee-b634f285a7c3",
+          "event_type": "optical-transient",
+          "name": "AT2026anqa",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "2a4379d3-0a0c-4473-9ec1-026bad134f80",
+          "event_type": "optical-transient",
+          "name": "AT2026anqb",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "ZTF",
+          "event_id": "cdfc92fd-6fe5-4e9e-b1e8-6ec376ab2f68",
+          "event_type": "optical-transient",
+          "name": "AT2026anqc",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "Konus-Wind",
+          "event_id": "48541507-4ff2-4622-8e6d-994f5b6b2317",
+          "event_type": "high-energy-count-rate-trigger",
+          "name": "KONUS-WIND-20261216T074251738",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 22333,
+      "previous_catalog_content_checksum_sha256": "c4b564c28bd29568e76a41fc393108a0c1d5a89c896af490eca385eb4c5811aa",
+      "published_at": "2026-12-16T18:38:12Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 8,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "HEASARC",
+          "previous_state": "scheduled",
+          "source_key": "heasarc",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "NASA/IPAC Infrared Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "irsa",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "Fink",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "rubin-fink",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "Fink Rubin Positional Candidates",
+          "previous_state": "provider-failure",
+          "source_key": "rubin-fink-crossmatch",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "Lasair",
+          "previous_state": "scheduled",
+          "source_key": "rubin-lasair",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS AstroNotes",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns-astronotes",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "scheduled",
+          "source_key": "ztf-irsa",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "13 new public records (6 from ZTF, 5 from survey not recorded, 1 from ATLAS, 1 from Konus-Wind): AT2026anep, AT2026anps, AT2026anpt, AT2026anpu, AT2026anpv and 8 more.",
+        "1 revised classification: LSST diaObject 314011776699596885 from SN-vs-other score to SN-like.",
+        "5 sources went degraded: HEASARC (scheduled to provider-failure); NASA/IPAC Infrared Science Archive (scheduled to provider-failure); Lasair (scheduled to provider-failure); TNS Public Object Details and Spectra (scheduled to provider-failure); ZTF Public Data-Release Light Curves at IRSA (scheduled to provider-failure).",
+        "3 sources recovered: Fink (temporarily-unavailable to active-returning-data); Fink Rubin Positional Candidates (provider-failure to scheduled); TNS AstroNotes (temporarily-unavailable to active-returning-data)."
+      ]
+    },
+    {
+      "base_commit": "0b5cde0d3ca1c778b5edacb5ee227083df919aac",
+      "candidate_count": 22333,
+      "catalog_content_checksum_sha256": "c4b564c28bd29568e76a41fc393108a0c1d5a89c896af490eca385eb4c5811aa",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN-like",
+          "event_id": "5e22294d-2443-44eb-bd54-0fa08e6e4dea",
+          "kind": "revised",
+          "name": "LSST diaObject 170028512691355656",
+          "previous_classification": "long-transient-like"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "ef86d9967e1a87b2bed059e8d9d03f08bbd3ca622871a0046617c2885f17c1ff",
+      "new_event_count": 2,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": "MASTER",
+          "event_id": "acf42b6c-00e6-4d98-97e3-f34cef17ed0d",
+          "event_type": "optical-transient",
+          "name": "AT2026anpr",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "c33d19f2-262a-423f-ad27-ffeec84415c5",
+          "event_type": "gamma-ray-transient",
+          "name": "GRB 261216.46",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 22331,
+      "previous_catalog_content_checksum_sha256": "751902b346134e06b3c097142dded9c5ac0eb05c98f10b729316bd0b55c18857",
+      "published_at": "2026-12-16T17:18:09Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 5,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "Fink",
+          "previous_state": "active-returning-data",
+          "source_key": "rubin-fink",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "Fink Rubin Positional Candidates",
+          "previous_state": "scheduled",
+          "source_key": "rubin-fink-crossmatch",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "WISeREP Public Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "wiserep",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "2 new public records (1 from MASTER, 1 from survey not recorded): AT2026anpr, GRB 261216.46.",
+        "1 revised classification: LSST diaObject 170028512691355656 from long-transient-like to SN-like.",
+        "2 sources went degraded: Fink (active-returning-data to temporarily-unavailable); Fink Rubin Positional Candidates (scheduled to provider-failure).",
+        "3 sources recovered: IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled); WISeREP Public Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "d98df84173781bd70e339e62059576a5246eb31a",
+      "candidate_count": 22331,
+      "catalog_content_checksum_sha256": "751902b346134e06b3c097142dded9c5ac0eb05c98f10b729316bd0b55c18857",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN-like",
+          "event_id": "a47a814a-ddb0-4782-9708-98b32c7f0ee6",
+          "kind": "revised",
+          "name": "LSST diaObject 170028510472044640",
+          "previous_classification": "SN-vs-other score"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "f1e1a7b3f02c5e436a327cabb26d81725d544d4a2a04f6ac3e1b08f54ea269e5",
+      "new_event_count": 0,
+      "new_events": [],
+      "previous_candidate_count": 22331,
+      "previous_catalog_content_checksum_sha256": "4a7989c299b7d25f22f635e0c48f2fbb6921c6cc5a17601159f874ced67f242e",
+      "published_at": "2026-12-16T16:22:53Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "NASA/IPAC Extragalactic Database",
+          "previous_state": "scheduled",
+          "source_key": "ned",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "recovered",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "provider-failure",
+          "source_key": "ztf-irsa",
+          "state": "scheduled"
+        }
+      ],
+      "summary": [
+        "1 revised classification: LSST diaObject 170028510472044640 from SN-vs-other score to SN-like.",
+        "3 sources went degraded: NASA/IPAC Extragalactic Database (scheduled to provider-failure); IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure).",
+        "1 source recovered: ZTF Public Data-Release Light Curves at IRSA (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "878cc7d341c2fbf591a94172ce13d88bf98e241d",
+      "candidate_count": 22331,
+      "catalog_content_checksum_sha256": "4a7989c299b7d25f22f635e0c48f2fbb6921c6cc5a17601159f874ced67f242e",
+      "classification_change_count": 1,
+      "classification_changes": [
+        {
+          "classification": "SN-like",
+          "event_id": "e850be97-1b9e-4442-bcde-45d8acff401a",
+          "kind": "revised",
+          "name": "LSST diaObject 170028512365772930",
+          "previous_classification": "non-periodic-variable-like"
+        }
+      ],
+      "coverage_milestones": [],
+      "entry_id": "4bbeb5b59cfcf140a303ff1ffb2e59f6f08f5037975fc17e3c8ef64c34d3dfe8",
+      "new_event_count": 5,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "22053819-25e8-4f7b-9d23-ac1c9e974464",
+          "event_type": "optical-transient",
+          "name": "AT2026anpe",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "08df727a-5bfb-474a-ba2c-74831bd893ee",
+          "event_type": "optical-transient",
+          "name": "AT2026anpf",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "8df7c938-da51-4d25-828a-df64bf3f8079",
+          "event_type": "optical-transient",
+          "name": "AT2026anpg",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "173ec0ba-484f-4000-992f-db72469246a3",
+          "event_type": "optical-transient",
+          "name": "AT2026anph",
+          "primary_messenger": "electromagnetic"
+        },
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "9ba84657-3a46-441e-8bae-ebf86092cd49",
+          "event_type": "optical-transient",
+          "name": "AT2026anpi",
+          "primary_messenger": "electromagnetic"
+        }
+      ],
+      "previous_candidate_count": 22326,
+      "previous_catalog_content_checksum_sha256": "75bbc3c842f868587ac3efd84f4e3f7e5003cd17e3b8d30917cd3cd7b7de96de",
+      "published_at": "2026-12-16T15:25:56Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 4,
+      "source_state_changes": [
+        {
+          "direction": "recovered",
+          "name": "ESO Science Archive",
+          "previous_state": "provider-failure",
+          "source_key": "eso-archive",
+          "state": "scheduled"
+        },
+        {
+          "direction": "recovered",
+          "name": "IAU Transient Name Server",
+          "previous_state": "temporarily-unavailable",
+          "source_key": "tns",
+          "state": "active-returning-data"
+        },
+        {
+          "direction": "recovered",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "provider-failure",
+          "source_key": "tns-public-reports",
+          "state": "scheduled"
+        },
+        {
+          "direction": "degraded",
+          "name": "ZTF Public Data-Release Light Curves at IRSA",
+          "previous_state": "scheduled",
+          "source_key": "ztf-irsa",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "5 new public records (5 from survey not recorded): AT2026anpe, AT2026anpf, AT2026anpg, AT2026anph, AT2026anpi.",
+        "1 revised classification: LSST diaObject 170028512365772930 from non-periodic-variable-like to SN-like.",
+        "1 source went degraded: ZTF Public Data-Release Light Curves at IRSA (scheduled to provider-failure).",
+        "3 sources recovered: ESO Science Archive (provider-failure to scheduled); IAU Transient Name Server (temporarily-unavailable to active-returning-data); TNS Public Object Details and Spectra (provider-failure to scheduled)."
+      ]
+    },
+    {
+      "base_commit": "f88708bf336ed4aa0a59e0a62f64c0b08a775f43",
+      "candidate_count": 22326,
+      "catalog_content_checksum_sha256": "75bbc3c842f868587ac3efd84f4e3f7e5003cd17e3b8d30917cd3cd7b7de96de",
+      "classification_change_count": 0,
+      "classification_changes": [],
+      "coverage_milestones": [],
+      "entry_id": "edf1ea11ec9fa2eaddff72b5c7ee8c6ffae2443d57f974f4ebd1c810e1e32f59",
+      "new_event_count": 1,
+      "new_events": [
+        {
+          "classification": "Unclassified",
+          "discovery_survey": null,
+          "event_id": "ca984ec4-866d-4a6d-8766-0b43f2f7ae8b",
+          "event_type": "gamma-ray-transient",
+          "name": "EP261216a",
+          "primary_messenger": "gamma-ray"
+        }
+      ],
+      "previous_candidate_count": 22325,
+      "previous_catalog_content_checksum_sha256": "7746d3cc2aa6423afbda36afcda64f6e27303825b5776e21a1fbc367223abc76",
+      "published_at": "2026-12-16T14:22:21Z",
+      "removed_event_count": 0,
+      "removed_events": [],
+      "rename_count": 0,
+      "renames": [],
+      "retraction_count": 0,
+      "retractions": [],
+      "source_state_change_count": 3,
+      "source_state_changes": [
+        {
+          "direction": "degraded",
+          "name": "ESO Science Archive",
+          "previous_state": "scheduled",
+          "source_key": "eso-archive",
+          "state": "provider-failure"
+        },
+        {
+          "direction": "degraded",
+          "name": "IAU Transient Name Server",
+          "previous_state": "active-returning-data",
+          "source_key": "tns",
+          "state": "temporarily-unavailable"
+        },
+        {
+          "direction": "degraded",
+          "name": "TNS Public Object Details and Spectra",
+          "previous_state": "scheduled",
+          "source_key": "tns-public-reports",
+          "state": "provider-failure"
+        }
+      ],
+      "summary": [
+        "1 new public record (1 from survey not recorded): EP261216a.",
+        "3 sources went degraded: ESO Science Archive (scheduled to provider-failure); IAU Transient Name Server (active-returning-data to temporarily-unavailable); TNS Public Object Details and Spectra (scheduled to provider-failure)."
+      ]
+    }
+  ],
+  "entry_count": 24,
+  "generated_at": "2026-12-18T20:28:37Z",
+  "schema": "ctas.public-release-changelog@1.0.0",
+  "statement": "What changed between consecutive public CTAS releases, in plain words, derived from the previous release's published files (the exporter's --release-base-ref). Newest first, at most 24 entries; each list is capped at 200 rows and carries its full count."
+}
