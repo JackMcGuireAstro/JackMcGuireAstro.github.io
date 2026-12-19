@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "worldsindex-bulk-downloads.v1",
+  "generatedAt": "2026-12-18T11:03:49.646Z",
+  "atlasProjectionId": "sky-89a0b3c25593a3b7d49b",
+  "releaseTag": "worldsindex-data-latest",
+  "releaseUrl": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/releases/tag/worldsindex-data-latest",
+  "repository": "JackMcGuireAstro/JackMcGuireAstro.github.io",
+  "statement": "Bulk tables are published as assets of one rolling GitHub Release, not in the GitHub Pages tree. The publisher replaces each asset after the release is built; verify the SHA-256 below against the downloaded file, because an asset can lag the Pages release by one cycle while an upload is in flight or has failed.",
+  "claimBoundary": "Formats and metadata follow the IVOA documents named in each file; the content is the same retained public catalog projection as the JSON release, not an independent measurement. Source membership is not independent confirmation; nothing is averaged across sources.",
+  "unavailableReason": null,
+  "assets": [
+    {
+      "name": "worldsindex-objects.parquet",
+      "table": "objects",
+      "rows": 31799,
+      "columns": 52,
+      "bytes": 4374570,
+      "sha256": "fcc4fb013b781654caaabac1608255597abb68d8800dc836b008f8f99131aaf1",
+      "format": "VOParquet 1.0 (Apache Parquet, zstd, IVOA.VOTable-Parquet.version/content metadata), rows sorted by healpix_8_nested",
+      "downloadUrl": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/releases/download/worldsindex-data-latest/worldsindex-objects.parquet",
+      "sourceEcsvSha256": "cabcbcdb8efa6032c314e4d4b00188d26ac7d84ff0f992444147a02f9da69cd2"
+    },
+    {
+      "name": "worldsindex-measurements.parquet",
+      "table": "measurements",
+      "rows": 440465,
+      "columns": 23,
+      "bytes": 7703220,
+      "sha256": "9e511a3d3f6f6abd430f387e9ed6dcbcb5ca130167b49e3cf6b4077822448750",
+      "format": "VOParquet 1.0 (Apache Parquet, zstd, IVOA.VOTable-Parquet.version/content metadata), rows sorted by healpix_8_nested",
+      "downloadUrl": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/releases/download/worldsindex-data-latest/worldsindex-measurements.parquet",
+      "sourceEcsvSha256": "f04b3d71301ad051a2423dd8b2b926e986945089871f85ae267d3a04af38edcb"
+    }
+  ]
+}
