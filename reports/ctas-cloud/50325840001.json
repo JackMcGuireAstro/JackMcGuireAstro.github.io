@@ -1,0 +1,190 @@
+{
+  "check_counts": {
+    "block": 0,
+    "pass": 3,
+    "skip": 0,
+    "warn": 1
+  },
+  "checks": [
+    {
+      "class": "advisory",
+      "id": "ctas.incremental-reuse",
+      "mode": "warn",
+      "outcome": "warn",
+      "output_tail": [
+        "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlasc.value: 5.281449 -> 5.273607",
+        "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlaso.sigma: 7784.0 -> 17.59",
+        "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlaso.value: 4.957364 -> 5.044812",
+        "  lightcurve_science.runs[1].result.parameters.log_gamma.sigma: 1243.0 -> 12.53",
+        "  lightcurve_science.runs[1].result.parameters.log_gamma.value: 0.0695888 -> -0.128129",
+        "  lightcurve_science.runs[1].result.parameters.log_tau_fall.sigma: 0.1635 -> 0.5337",
+        "  lightcurve_science.runs[1].result.parameters.log_tau_fall.value: 1.193392 -> 1.184878",
+        "  lightcurve_science.runs[1].result.parameters.log_tau_rise.sigma: 1234.0 -> 15.2",
+        "  lightcurve_science.runs[1].result.parameters.log_tau_rise.value: -1.998285 -> -0.7953421",
+        "  lightcurve_science.runs[1].result.parameters.plateau_slope.sigma: 7251.0 -> 20.76",
+        "  lightcurve_science.runs[1].result.parameters.plateau_slope.value: -0.00151155 -> -0.006328716",
+        "  lightcurve_science.runs[1].result.parameters.t0.sigma: 1333.0 -> 10.93",
+        "  lightcurve_science.runs[1].result.parameters.t0.value: -1.075286 -> -0.8797398",
+        "  lightcurve_science.runs[1].result.reducedChi2: 3.063 -> 4.7504",
+        "  lightcurve_science.runs[1].resultChecksumSha256: \"cc91bc9f7c440def435b899fcc7e42c62832e954b2f41c993f8acc334440515b\" -> \"e74e775aff7c7962793057aa8c336e50b64e42d70939b506b717cc7d7a1846ce\""
+      ],
+      "parts": [],
+      "scope": "ctas-publish"
+    }
+  ],
+  "commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+  "decision": {
+    "action": "block",
+    "blocking": [],
+    "explanation": "the runner guard stopped the release (memory ceiling: 883 MB of memory and swap left (floor 1536 MB) (publisher)); the database was still saved and the published release is unchanged. See the phase lines and logs/resources.log.",
+    "main_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "reason": "memory-ceiling"
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "advisory",
+    "id": "ctas.incremental-reuse",
+    "mode": "warn",
+    "outcome": "warn",
+    "output_tail": [
+      "  lightcurve_science.runs[1].result.parameters.log_tau_rise.sigma: 110.5 -> 20.84",
+      "  lightcurve_science.runs[1].result.parameters.log_tau_rise.value: 4.597967 -> 2.653768",
+      "  lightcurve_science.runs[1].result.parameters.plateau_slope.sigma: 0.2379 -> 8.062",
+      "  lightcurve_science.runs[1].result.parameters.plateau_slope.value: -0.01245781 -> -0.06963056",
+      "  lightcurve_science.runs[1].result.parameters.t0.sigma: 32.69 -> 1407.0",
+      "  lightcurve_science.runs[1].result.parameters.t0.value: -29.6783 -> -3.476085",
+      "  lightcurve_science.runs[1].result.reducedChi2: 1.9146 -> 1.8415",
+      "  lightcurve_science.runs[1].resultChecksumSha256: \"b8c31e60d35b5f0e66c938a883e84b732e15fd69932955866c9be5b11e79a5a4\" -> \"dcb31cc3fc6a06d09ec0cf01130094fb961efa63a94122bafea42f6ac3fbeb4e\"",
+      "  lightcurve_science.runs[2].result.peakMjd: 61345.75449 -> 61345.7545",
+      "differences in 17c8a389-197a-466b-a705-300600f764e8:",
+      "  lightcurve_science.runs[6].result.parameters.x1.value: -1.872856 -> -1.872857",
+      "  lightcurve_science.runs[6].resultChecksumSha256: \"40390ae555d3609a3812c4dc80d814a981e821f8cdd861884198fe907af4d86d\" -> \"3e04167c0b345c7b52386c0325c556475d0e3f907034ab49804dc1db33e69bfc\"",
+      "differences in 1e543d62-317f-4184-a7ea-c93c933acced:",
+      "  lightcurve_science.runs[0].result.parameters.log_amplitude_atlasc.value: 5.111826 -> 5.111846",
+      "  lightcurve_science.runs[0].result.parameters.log_amplitude_atlaso.value: 5.10114 -> 5.101167",
+      "  lightcurve_science.runs[0].result.parameters.log_tau_fall.value: 1.637293 -> 1.63738",
+      "  lightcurve_science.runs[0].result.parameters.log_tau_rise.sigma: 0.801 -> 0.8009",
+      "  lightcurve_science.runs[0].result.parameters.log_tau_rise.value: 1.446897 -> 1.446961",
+      "  lightcurve_science.runs[0].result.parameters.t0.value: 60.09418 -> 60.09356",
+      "  lightcurve_science.runs[0].resultChecksumSha256: \"cb7a9340ee6d88128fb9890e8d5c531ff9da525422993dc71e0d32e65ec4e3f8\" -> \"40eb81751b4d3085b16b39d328addfe394cbeb16c3cd6b315042530d2098295e\"",
+      "  lightcurve_science.runs[1].result.aicc: 74.62173 -> 72.44609",
+      "  lightcurve_science.runs[1].result.chi2: 55.0217 -> 52.8461",
+      "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlasc.sigma: 19.0 -> 23.48",
+      "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlasc.value: 5.439735 -> 5.247058",
+      "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlaso.sigma: 19.03 -> 23.51",
+      "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlaso.value: 5.688238 -> 5.485691",
+      "  lightcurve_science.runs[1].result.parameters.log_gamma.sigma: 41.22 -> 60.74",
+      "  lightcurve_science.runs[1].result.parameters.log_gamma.value: 1.99701 -> 1.634315",
+      "  lightcurve_science.runs[1].result.parameters.log_tau_fall.sigma: 90.68 -> 72.85",
+      "  lightcurve_science.runs[1].result.parameters.log_tau_fall.value: 6.214608 -> 6.136014",
+      "  lightcurve_science.runs[1].result.parameters.log_tau_rise.sigma: 14.72 -> 11.89",
+      "  lightcurve_science.runs[1].result.parameters.log_tau_rise.value: 2.923368 -> 2.846051",
+      "  lightcurve_science.runs[1].result.parameters.plateau_slope.sigma: 1.744 -> 2.916",
+      "  lightcurve_science.runs[1].result.parameters.plateau_slope.value: -0.08188496 -> -0.09983325",
+      "  lightcurve_science.runs[1].result.parameters.t0.sigma: 405.1 -> 309.4",
+      "  lightcurve_science.runs[1].result.parameters.t0.value: 9.982008 -> 12.22306",
+      "  lightcurve_science.runs[1].result.reducedChi2: 2.6201 -> 2.5165",
+      "differences in 1e99b7f0-64d2-4167-ab56-9f85111a9bee:",
+      "  lightcurve_science.runs[1].result.parameters.log_tau_rise.value: 0.8988657 -> 0.8988658",
+      "  lightcurve_science.runs[1].result.parameters.plateau_slope.value: -0.009378905 -> -0.009378903",
+      "  lightcurve_science.runs[1].resultChecksumSha256: \"49d42a2f96d2b9d3f929606baf970f938443aaeef5cbde731978a6590fb50ede\" -> \"9a4082262f735992ac9172187119a78e01a82e72041ab488d532c501c96d3c9d\"",
+      "differences in 279dde55-174b-4c17-9bb2-d4dc68f1393b:",
+      "  lightcurve_science.runs[1].result.aicc: 55.56735 -> 70.75331",
+      "  lightcurve_science.runs[1].result.chi2: 27.5674 -> 42.7533",
+      "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlasc.sigma: 7784.0 -> 17.86",
+      "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlasc.value: 5.281449 -> 5.273607",
+      "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlaso.sigma: 7784.0 -> 17.59",
+      "  lightcurve_science.runs[1].result.parameters.log_amplitude_atlaso.value: 4.957364 -> 5.044812",
+      "  lightcurve_science.runs[1].result.parameters.log_gamma.sigma: 1243.0 -> 12.53",
+      "  lightcurve_science.runs[1].result.parameters.log_gamma.value: 0.0695888 -> -0.128129",
+      "  lightcurve_science.runs[1].result.parameters.log_tau_fall.sigma: 0.1635 -> 0.5337",
+      "  lightcurve_science.runs[1].result.parameters.log_tau_fall.value: 1.193392 -> 1.184878",
+      "  lightcurve_science.runs[1].result.parameters.log_tau_rise.sigma: 1234.0 -> 15.2",
+      "  lightcurve_science.runs[1].result.parameters.log_tau_rise.value: -1.998285 -> -0.7953421",
+      "  lightcurve_science.runs[1].result.parameters.plateau_slope.sigma: 7251.0 -> 20.76",
+      "  lightcurve_science.runs[1].result.parameters.plateau_slope.value: -0.00151155 -> -0.006328716",
+      "  lightcurve_science.runs[1].result.parameters.t0.sigma: 1333.0 -> 10.93",
+      "  lightcurve_science.runs[1].result.parameters.t0.value: -1.075286 -> -0.8797398",
+      "  lightcurve_science.runs[1].result.reducedChi2: 3.063 -> 4.7504",
+      "  lightcurve_science.runs[1].resultChecksumSha256: \"cc91bc9f7c440def435b899fcc7e42c62832e954b2f41c993f8acc334440515b\" -> \"e74e775aff7c7962793057aa8c336e50b64e42d70939b506b717cc7d7a1846ce\""
+    ],
+    "parts": [],
+    "reason": "advisory: never blocks",
+    "scope": "ctas-publish"
+  },
+  "failing_checks": [],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: 16:27:31  FAIL  memory ceiling: 883 MB of memory and swap left (floor 1536 MB); stopping the publisher cleanly",
+    "runner.log: WARN  check ctas.incremental-reuse failed: advisory, not blocking [advisory: never blocks]",
+    "runner.log: 16:32:51  phase  setup took 2s (peak memory used 1.0 of 15.6 GiB, min available 14.6 GiB, peak swap 0.0 GiB, min headroom 17.6 GiB, min free disk / 83.5 GiB, work 83.5 GiB; 1 samples)",
+    "runner.log: 16:32:51  phase  restore took 68s (peak memory used 1.4 of 15.6 GiB, min available 14.2 GiB, peak swap 0.0 GiB, min headroom 17.2 GiB, min free disk / 77.8 GiB, work 77.8 GiB; 2 samples)",
+    "runner.log: 16:32:51  phase  collect took 954s (peak memory used 1.6 of 15.6 GiB, min available 14.0 GiB, peak swap 0.0 GiB, min headroom 17.0 GiB, min free disk / 74.4 GiB, work 74.4 GiB; 32 samples)",
+    "runner.log: 16:32:51  phase  publish took 2764s (peak memory used 13.6 of 15.6 GiB, min available 2.0 GiB, peak swap 1.7 GiB, min headroom 3.5 GiB, min free disk / 70.1 GiB, work 70.1 GiB; 91 samples)",
+    "runner.log: 16:32:51  phase  retention took 83s (peak memory used 0.9 of 15.6 GiB, min available 14.7 GiB, peak swap 0.1 GiB, min headroom 17.6 GiB, min free disk / 70.2 GiB, work 70.2 GiB; 2 samples)",
+    "runner.log: 16:32:51  phase  save took 235s (peak memory used 1.2 of 15.6 GiB, min available 14.4 GiB, peak swap 0.1 GiB, min headroom 17.3 GiB, min free disk / 69.4 GiB, work 69.4 GiB; 8 samples)",
+    "runner.log: 16:32:51  phase  deploy took 1s (no sample)",
+    "publish.log: 2026-12-18 15:43:11 UTC  phase  freeze-database took 0s",
+    "publish.log: 2026-12-18 16:24:55 UTC  phase  export took 2504s",
+    "publish.log: WARN  check ctas.incremental-reuse failed: advisory, not blocking [advisory: never blocks]"
+  ],
+  "note": null,
+  "outcome": "failed",
+  "phases": [
+    {
+      "log": "runner.log",
+      "phase": "setup",
+      "seconds": 2
+    },
+    {
+      "log": "runner.log",
+      "phase": "restore",
+      "seconds": 68
+    },
+    {
+      "log": "runner.log",
+      "phase": "collect",
+      "seconds": 954
+    },
+    {
+      "log": "runner.log",
+      "phase": "publish",
+      "seconds": 2764
+    },
+    {
+      "log": "runner.log",
+      "phase": "retention",
+      "seconds": 83
+    },
+    {
+      "log": "runner.log",
+      "phase": "save",
+      "seconds": 235
+    },
+    {
+      "log": "runner.log",
+      "phase": "deploy",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "freeze-database",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "export",
+      "seconds": 2504
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "50325840001",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/50325840001",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [
+    "ctas.incremental-reuse"
+  ],
+  "workflow": "ctas-cloud.yml",
+  "written_at": "2026-12-18T16:32:51Z"
+}

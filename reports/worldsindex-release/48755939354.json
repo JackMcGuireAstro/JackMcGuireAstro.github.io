@@ -1,0 +1,49 @@
+{
+  "check_counts": {
+    "block": 0,
+    "pass": 74,
+    "skip": 25,
+    "warn": 0
+  },
+  "checks": [],
+  "commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+  "decision": {
+    "action": "block",
+    "blocking": [],
+    "candidates": [
+      {
+        "blocking": [],
+        "commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+        "label": "main",
+        "status": "passed",
+        "warnings": []
+      }
+    ],
+    "decided_at": "2026-12-11T09:56:40Z",
+    "explanation": "validated, but the Pages deploy ended success and the live check failure",
+    "fallback": false,
+    "fallback_label": null,
+    "landing_window": false,
+    "main_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "reason": "deploy-failed",
+    "release_commit": null,
+    "schema": "release-decision@1",
+    "scope": "deploy"
+  },
+  "event": "workflow_dispatch",
+  "failing_check": null,
+  "failing_checks": [],
+  "failing_phase": null,
+  "lines": [],
+  "note": "jobs: validate=success deploy=success verify-live=failure (never matched after 20 attempts: CTAS-status(HTTP 200)); deployed code: main 32c6d91c9f",
+  "outcome": "failed",
+  "phases": [],
+  "run_attempt": "1",
+  "run_id": "48755939354",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/48755939354",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "worldsindex-release.yml",
+  "written_at": "2026-12-11T10:04:13Z"
+}

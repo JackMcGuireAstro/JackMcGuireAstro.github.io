@@ -1,0 +1,90 @@
+{
+  "check_counts": {
+    "block": 0,
+    "pass": 4,
+    "skip": 0,
+    "warn": 0
+  },
+  "checks": [],
+  "commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+  "decision": {
+    "action": "block",
+    "blocking": [],
+    "explanation": "the runner guard stopped the release (memory ceiling: 801 MB of memory and swap left (floor 1536 MB) (publisher)); the database was still saved and the published release is unchanged. See the phase lines and logs/resources.log.",
+    "main_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "reason": "memory-ceiling"
+  },
+  "event": "workflow_dispatch",
+  "failing_check": null,
+  "failing_checks": [],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: 20:11:15  FAIL  memory ceiling: 801 MB of memory and swap left (floor 1536 MB); stopping the publisher cleanly",
+    "runner.log: 20:16:29  phase  setup took 2s (peak memory used 1.0 of 15.6 GiB, min available 14.6 GiB, peak swap 0.0 GiB, min headroom 17.6 GiB, min free disk / 83.5 GiB, work 83.5 GiB; 1 samples)",
+    "runner.log: 20:16:29  phase  restore took 60s (peak memory used 1.4 of 15.6 GiB, min available 14.2 GiB, peak swap 0.0 GiB, min headroom 17.2 GiB, min free disk / 74.3 GiB, work 74.3 GiB; 2 samples)",
+    "runner.log: 20:16:29  phase  collect took 954s (peak memory used 1.5 of 15.6 GiB, min available 14.1 GiB, peak swap 0.0 GiB, min headroom 17.1 GiB, min free disk / 74.9 GiB, work 74.9 GiB; 31 samples)",
+    "runner.log: 20:16:29  phase  publish took 2228s (peak memory used 15.4 of 15.6 GiB, min available 0.2 GiB, peak swap 1.2 GiB, min headroom 2.0 GiB, min free disk / 70.7 GiB, work 70.7 GiB; 74 samples)",
+    "runner.log: 20:16:29  phase  retention took 84s (peak memory used 0.8 of 15.6 GiB, min available 14.8 GiB, peak swap 0.1 GiB, min headroom 17.6 GiB, min free disk / 70.7 GiB, work 70.7 GiB; 3 samples)",
+    "runner.log: 20:16:29  phase  save took 228s (peak memory used 1.2 of 15.6 GiB, min available 14.4 GiB, peak swap 0.1 GiB, min headroom 17.3 GiB, min free disk / 69.9 GiB, work 69.9 GiB; 7 samples)",
+    "runner.log: 20:16:29  phase  deploy took 1s (no sample)",
+    "publish.log: 2026-12-17 19:35:35 UTC  phase  freeze-database took 0s",
+    "publish.log: 2026-12-17 20:09:11 UTC  phase  export took 2016s"
+  ],
+  "note": null,
+  "outcome": "failed",
+  "phases": [
+    {
+      "log": "runner.log",
+      "phase": "setup",
+      "seconds": 2
+    },
+    {
+      "log": "runner.log",
+      "phase": "restore",
+      "seconds": 60
+    },
+    {
+      "log": "runner.log",
+      "phase": "collect",
+      "seconds": 954
+    },
+    {
+      "log": "runner.log",
+      "phase": "publish",
+      "seconds": 2228
+    },
+    {
+      "log": "runner.log",
+      "phase": "retention",
+      "seconds": 84
+    },
+    {
+      "log": "runner.log",
+      "phase": "save",
+      "seconds": 228
+    },
+    {
+      "log": "runner.log",
+      "phase": "deploy",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "freeze-database",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "export",
+      "seconds": 2016
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "50135996866",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/50135996866",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "ctas-cloud.yml",
+  "written_at": "2026-12-17T20:16:30Z"
+}
