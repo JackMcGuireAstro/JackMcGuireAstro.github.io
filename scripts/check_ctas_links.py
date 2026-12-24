@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import re
+import tempfile
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -94,6 +95,63 @@ def json_path(path: tuple[object, ...]) -> str:
     return ".".join("[]" if isinstance(part, int) else str(part) for part in path)
 
 
+class SpilledCandidates:
+    """The complete candidate records in catalog order, held on disk and read one at a time.
+
+    The reconstructed catalog is several gigabytes of JSON and many times that as Python
+    objects: holding it whole took more than 12.9 GiB on the 2026-12-18 release and stopped
+    the publisher at its memory ceiling (2026-12-24). Each pass parses one record at a time."""
+
+    def __init__(self) -> None:
+        self._file = tempfile.TemporaryFile(prefix="ctas-link-check-")
+        self._spans: dict[str, tuple[int, int, int]] = {}
+        self._order: list[str] = []
+
+    def __del__(self) -> None:
+        self._file.close()
+
+    def __contains__(self, event_id: object) -> bool:
+        return event_id in self._spans
+
+    def __len__(self) -> int:
+        return len(self._spans)
+
+    def event_ids(self) -> set[str]:
+        return set(self._spans)
+
+    def add(self, event_id: str, candidate: dict[str, Any]) -> None:
+        # The canonical bytes feed the checksum. The record as published is kept beside them
+        # only when its key order differs, so a pass visits URLs in the published order.
+        canonical = json.dumps(candidate, sort_keys=True, separators=(",", ":")).encode()
+        published = json.dumps(candidate, separators=(",", ":")).encode()
+        extra = b"" if published == canonical else published
+        offset = self._file.seek(0, os.SEEK_END)
+        self._file.write(canonical)
+        self._file.write(extra)
+        self._spans[event_id] = (offset, len(canonical), len(extra))
+
+    def set_order(self, event_ids: list[str]) -> None:
+        self._order = list(event_ids)
+
+    def canonical_sha256(self) -> str:
+        """sha256 of json.dumps([...], sort_keys=True, separators=(",", ":")) plus a newline."""
+        digest = hashlib.sha256(b"[")
+        for position, event_id in enumerate(self._order):
+            offset, length, _ = self._spans[event_id]
+            self._file.seek(offset)
+            if position:
+                digest.update(b",")
+            digest.update(self._file.read(length))
+        digest.update(b"]\n")
+        return digest.hexdigest()
+
+    def __iter__(self) -> Iterator[dict[str, Any]]:
+        for event_id in self._order:
+            offset, length, extra = self._spans[event_id]
+            self._file.seek(offset + length if extra else offset)
+            yield json.loads(self._file.read(extra or length))
+
+
 def iter_urls(
     value: object,
     *,
@@ -128,7 +186,7 @@ def iter_urls(
                 source_key=local_source,
                 designation=local_designation,
             )
-    elif isinstance(value, list):
+    elif isinstance(value, (list, SpilledCandidates)):
         for index, child in enumerate(value):
             yield from iter_urls(
                 child,
@@ -278,10 +336,13 @@ def validate_tns_object(occurrence: dict) -> tuple[dict | None, str | None]:
 
 
 def audit_links(snapshot: dict, universe: dict | None) -> tuple[dict, list[dict], list[str]]:
-    occurrences = list(iter_urls(snapshot, artifact="candidate-catalog"))
-    if universe is not None:
-        occurrences.extend(iter_urls(universe, artifact="source-universe"))
+    def occurrences() -> Iterator[dict]:
+        yield from iter_urls(snapshot, artifact="candidate-catalog")
+        if universe is not None:
+            yield from iter_urls(universe, artifact="source-universe")
 
+    # Millions of occurrences: they are counted as they pass, never collected.
+    distinct_urls: set[str] = set()
     render_counts: Counter[str] = Counter()
     role_counts: Counter[str] = Counter()
     artifact_counts: dict[str, Counter[str]] = {}
@@ -290,7 +351,8 @@ def audit_links(snapshot: dict, universe: dict | None) -> tuple[dict, list[dict]
     structural_problems: list[str] = []
     tns_links: list[dict] = []
 
-    for occurrence in occurrences:
+    for occurrence in occurrences():
+        distinct_urls.add(occurrence["url"])
         state, reason = renderability(occurrence["url"])
         role = link_role(occurrence)
         render_counts[state] += 1
@@ -324,13 +386,13 @@ def audit_links(snapshot: dict, universe: dict | None) -> tuple[dict, list[dict]
             name: dict(sorted(counts.items()))
             for name, counts in sorted(artifact_counts.items())
         },
-        "url_occurrence_count": len(occurrences),
-        "distinct_url_count": len({row["url"] for row in occurrences}),
-        "checked_candidate_url_occurrence_count": sum(
-            row["artifact"] == "candidate-catalog" for row in occurrences
+        "url_occurrence_count": sum(render_counts.values()),
+        "distinct_url_count": len(distinct_urls),
+        "checked_candidate_url_occurrence_count": (
+            artifact_counts.get("candidate-catalog", Counter())["url_occurrence_count"]
         ),
-        "checked_source_universe_url_occurrence_count": sum(
-            row["artifact"] == "source-universe" for row in occurrences
+        "checked_source_universe_url_occurrence_count": (
+            artifact_counts.get("source-universe", Counter())["url_occurrence_count"]
         ),
         "renderability_counts": dict(sorted(render_counts.items())),
         "role_counts": {role: role_counts.get(role, 0) for role in ROLE_DEFINITIONS},
@@ -420,7 +482,9 @@ def public_artifact_path(manifest_path: Path, public_path: str) -> Path:
 
 
 def load_partitioned_catalog(index_path: Path, manifest_path: Path) -> dict[str, Any]:
-    """Verify and reconstruct every complete record from the public shards."""
+    """Verify and reconstruct every complete record from the public shards.
+
+    ``candidates`` in the result is a SpilledCandidates: iterable, in catalog order."""
 
     manifest_raw = manifest_path.read_bytes()
     manifest = json.loads(manifest_raw)
@@ -495,7 +559,7 @@ def load_partitioned_catalog(index_path: Path, manifest_path: Path) -> dict[str,
         consumed_parts.add(path)
         return raw
 
-    complete_by_id: dict[str, dict[str, Any]] = {}
+    complete_by_id = SpilledCandidates()
     for metadata in chunks:
         path = str(metadata["path"])
         chunk_path = public_artifact_path(manifest_path, path)
@@ -516,7 +580,7 @@ def load_partitioned_catalog(index_path: Path, manifest_path: Path) -> dict[str,
             event_id = str(candidate.get("event_id") or "")
             if not event_id or event_id in complete_by_id:
                 raise ValueError(f"chunk contains a missing or duplicate event_id: {path}")
-            complete_by_id[event_id] = candidate
+            complete_by_id.add(event_id, candidate)
 
     if consumed_parts != set(parts_by_path):
         raise ValueError("complete-catalog manifest declares unreachable candidate chunk parts")
@@ -526,16 +590,15 @@ def load_partitioned_catalog(index_path: Path, manifest_path: Path) -> dict[str,
         len(index_ids) != len(index_rows)
         or "" in index_ids
         or len(index_ids) != len(set(index_ids))
-        or set(index_ids) != set(complete_by_id)
+        or set(index_ids) != complete_by_id.event_ids()
         or len(index_ids) != manifest.get("candidate_count")
         or len(index_ids) != index.get("candidate_count")
     ):
         raise ValueError("catalog-index and complete-chunk UUID sets do not match")
-    ordered = [complete_by_id[event_id] for event_id in index_ids]
-    canonical = (json.dumps(ordered, sort_keys=True, separators=(",", ":")) + "\n").encode()
-    if manifest.get("assembled_candidates_checksum_sha256") != hashlib.sha256(canonical).hexdigest():
+    complete_by_id.set_order(index_ids)
+    if manifest.get("assembled_candidates_checksum_sha256") != complete_by_id.canonical_sha256():
         raise ValueError("reconstructed complete-catalog checksum does not match the manifest")
-    return {**index, "candidates": ordered}
+    return {**index, "candidates": complete_by_id}
 
 
 def main() -> int:

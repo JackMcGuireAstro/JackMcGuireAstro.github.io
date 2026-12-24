@@ -184,7 +184,7 @@ class RecursiveAuditTests(unittest.TestCase):
             manifest_path = chunks / "manifest.json"
             manifest_path.write_text(json.dumps(manifest))
             reconstructed = LINKS.load_partitioned_catalog(index_path, manifest_path)
-            self.assertEqual(reconstructed["candidates"], ordered)
+            self.assertEqual(list(reconstructed["candidates"]), ordered)
 
             (root / chunk_rows[0]["path"]).write_bytes(b"tampered\n")
             with self.assertRaisesRegex(ValueError, "byte length mismatch"):
@@ -251,11 +251,23 @@ class MultipartCatalogTests(unittest.TestCase):
 
     def test_mixed_multipart_and_ordinary_catalog_keeps_all_nested_links(self):
         result = self.load()
-        self.assertEqual(result["candidates"], self.ordered)
+        self.assertEqual(list(result["candidates"]), self.ordered)
         audit, tns, problems = LINKS.audit_links(result, {"sources": []})
         self.assertEqual(audit["url_occurrence_count"], 1)
         self.assertEqual({row["object_id"] for row in tns}, {"2026abc"})
         self.assertFalse(problems)
+
+    def test_spilled_records_keep_published_key_order_and_canonical_checksum(self):
+        records = [{"b": 1.5, "a": ["\u00e9", None]}, {"a": {"z": 1, "c": 2}}, {"a": 1, "b": 2}]
+        spilled = LINKS.SpilledCandidates()
+        for name, record in zip("xyz", records):
+            spilled.add(name, record)
+        spilled.set_order(["z", "x", "y"])
+        ordered = [records[2], records[0], records[1]]
+        canonical = (json.dumps(ordered, sort_keys=True, separators=(",", ":")) + "\n").encode()
+        self.assertEqual(spilled.canonical_sha256(), hashlib.sha256(canonical).hexdigest())
+        for _ in range(2):
+            self.assertEqual([json.dumps(row) for row in spilled], [json.dumps(row) for row in ordered])
 
     def test_missing_global_part_declaration_is_rejected(self):
         del self.manifest["parts"]
