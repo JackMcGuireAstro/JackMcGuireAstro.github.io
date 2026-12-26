@@ -140,6 +140,7 @@ export function compareWithRelease(source, result, base) {
   else if (live && !latestRetained && base.releasedAt && live > base.releasedAt) parts.push(`updated upstream ${live}, after this release was built (${base.releasedAt})`);
   if (count > retained) parts.push(`${count.toLocaleString()} upstream vs ${retained.toLocaleString()} retained (+${(count - retained).toLocaleString()})`);
   if (parts.length) return {state: 'new', text: parts.join('; ')};
+  if (count === retained && count && source.undated) return {state: 'same', text: `same number of rows as the release (${count.toLocaleString()}); NASA gives no update date for this table, so a changed value would not show here`};
   if (count === retained) return {state: 'same', text: count ? `matches the release (${count.toLocaleString()} retained)` : 'none here, none retained'};
   return {state: 'fewer', text: `release holds more (${retained.toLocaleString()} retained, ${count.toLocaleString()} answered now)`};
 }
@@ -159,11 +160,12 @@ source({key: 'nasa-ps', label: 'NASA Planetary Systems', kind: 'catalog', family
     const rows = tapRows(await ctx.tap(`select pl_name,pl_refname,default_flag,rowupdate,pl_pubdate from ps where pl_name = '${sql(ids.names[0])}'`)) || [];
     return okOrNone({how: `pl_name = ${ids.names[0]}`, count: rows.length, rows, latest: latestOf(rows, ['rowupdate', 'pl_pubdate']), link: archiveLink('PS', 'pl_name', ids.names[0])});
   }});
-source({key: 'nasa-pscomppars', label: 'NASA PSCompPars composite', kind: 'catalog', family: ['nasa-pscomppars'], unit: ['composite row', 'composite rows'], relay: true,
+// PSCompPars has no rowupdate column: a query that names it is refused (ORA-00904, HTTP 400; found 2026-12-25).
+source({key: 'nasa-pscomppars', label: 'NASA PSCompPars composite', kind: 'catalog', undated: true, family: ['nasa-pscomppars'], unit: ['composite row', 'composite rows'], relay: true,
   applies: (ids) => ids.names.length ? true : 'No planet name',
   run: async (ids, ctx) => {
-    const rows = tapRows(await ctx.tap(`select pl_name,hostname,tic_id,gaia_dr3_id,sy_pnum,disc_refname,rowupdate from pscomppars where pl_name = '${sql(ids.names[0])}'`)) || [];
-    return okOrNone({how: `pl_name = ${ids.names[0]}`, count: rows.length, rows, latest: latestOf(rows, ['rowupdate']), link: archiveLink('PSCompPars', 'pl_name', ids.names[0])});
+    const rows = tapRows(await ctx.tap(`select pl_name,hostname,tic_id,gaia_dr3_id,sy_pnum,disc_refname from pscomppars where pl_name = '${sql(ids.names[0])}'`)) || [];
+    return okOrNone({how: `pl_name = ${ids.names[0]}`, count: rows.length, rows, link: archiveLink('PSCompPars', 'pl_name', ids.names[0])});
   }});
 source({key: 'nasa-toi', label: 'NASA TESS Objects of Interest', kind: 'catalog', family: ['nasa-toi'], unit: ['TOI row', 'TOI rows'], relay: true,
   applies: (ids) => ids.toi.length || ids.tic.length ? true : 'No TOI or TIC identifier in the record',
