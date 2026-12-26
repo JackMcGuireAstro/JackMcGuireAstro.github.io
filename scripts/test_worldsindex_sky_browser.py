@@ -428,6 +428,7 @@ class SkyBrowserTests(unittest.TestCase):
         page.close()
         page, more = self.open(f"/worldsindex/?object={undated[0]['objectId']}&section=sky&identity=all")
         self.assertTrue(page.text_content("#atlas-count").startswith(f"{len(objects):,} "), "the link opens every record")
+        page.wait_for_selector("#selection-summary", state="visible", timeout=30000)  # the page appears once the planet's file is read
         self.assertRegex(page.inner_text("#selection-summary"), r"(?i)discovery\s+—")
         self.assertEqual(errors + more, [])
         page.close()
