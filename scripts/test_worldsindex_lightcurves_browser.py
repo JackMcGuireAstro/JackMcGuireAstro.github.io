@@ -14,6 +14,7 @@ import functools
 import gzip
 import http.server
 import json
+import re
 import socket
 import threading
 import unittest
@@ -296,6 +297,18 @@ class LightcurveBrowserTests(unittest.TestCase):
         page.wait_for_function("document.querySelector('#lc-live-note').textContent.includes('unavailable')", timeout=20000)
         self.assertIn("HTTP 503", page.text_content("#lc-live-note"))
         self.assertTrue(page.is_enabled("#lc-live-search"), "the search can be retried")
+        page.close()
+
+    def test_author_names_are_shown_with_their_letters(self):
+        page, errors = self.open(object_id="object-hat-p-12-b")
+        for tab in page.eval_on_selector_all(".object-tabs button:not([hidden])", "els => els.map(e => e.dataset.tab)"):
+            page.click(f"#object-tab-{tab}")
+            page.wait_for_timeout(1500)
+            text = page.inner_text(f"#tab-{tab}")
+            self.assertEqual(re.findall(r"&(?:#?\w+);", text), [], tab)
+        page.click("#object-tab-measurements")
+        self.assertIn("Öztürk & Erdem 2019", page.inner_text("#tab-measurements"))
+        self.assertEqual(errors, [])
         page.close()
 
     def test_no_sideways_scroll_at_phone_widths(self):

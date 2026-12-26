@@ -11,6 +11,7 @@
 // address is unchanged, so its one-hour edge cache still stands between visitors and the
 // providers. The last summary per object is kept in this browser's localStorage so a later
 // visit can say what changed since the reader last looked (per-viewer convenience only).
+import { escapeText } from './text.js?v=20261225a';
 import {relayAddress, hostIdentifiers} from './live-mast.js?v=20261224';
 import {exofopTarget, adsQuery, planetNames, spectrumFileUrl, spectraPage, parseIpacTable, spectrumPoints, referenceHtml} from './live-nasa.js?v=20261017';
 
@@ -19,7 +20,7 @@ const VIZIER = 'https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync';
 const SIMBAD = 'https://simbad.cds.unistra.fr/simbad/sim-tap/sync';
 const CONCURRENCY = 4;
 const TIMEOUT_MS = 25000;
-export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+export const esc = escapeText;
 const sql = s => String(s ?? '').replace(/'/g, "''");
 const via = (relay, url) => `${relay}/?url=${encodeURIComponent(url)}`;
 const tapUrl = (base, query, format = 'csv') => `${base}?REQUEST=doQuery&LANG=ADQL&FORMAT=${format}&QUERY=${encodeURIComponent(query)}`;

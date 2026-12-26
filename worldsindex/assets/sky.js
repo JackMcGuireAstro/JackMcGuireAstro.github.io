@@ -25,6 +25,7 @@
  * Objects without coordinates (nine in the 2026-10 releases) get no panel: the tab stays hidden.
  */
 
+import { escapeText } from './text.js?v=20261225a';
 export const ALADIN_VERSION = '3.6.1';
 const ALADIN_CDN = 'https://aladin.cds.unistra.fr/AladinLite/api/v3/';
 export const ALADIN_URL = `${ALADIN_CDN}${ALADIN_VERSION}/aladin.js`;
@@ -50,7 +51,7 @@ const CATALOG_MARKER_CAP = 5000;
 
 const runtime = { aladinPromise: null, aladinSource: null };
 
-function esc(value) { return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const esc = escapeText;
 function finite(value) { return value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)); }
 
 /** The catalog coordinate of an index/atlas record, or null when the release has none for it. */

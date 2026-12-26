@@ -384,7 +384,7 @@ PY_OBSERVATIONS
 )
 check worldsindex.test_worldsindex_static in_site python3 scripts/test_worldsindex_static.py \
   || block "static release validation failed"
-check worldsindex.front-syntax in_site node_check worldsindex/assets/app.js worldsindex/assets/sky.js worldsindex/assets/status.js worldsindex/assets/compare.js worldsindex/assets/derived.js worldsindex/assets/photometry.js worldsindex/assets/lightcurves.js worldsindex/assets/bls.js worldsindex/assets/bls-worker.js worldsindex/assets/transit-search.js worldsindex/assets/search.js worldsindex/assets/observe.js worldsindex/assets/gaia-dr4.js \
+check worldsindex.front-syntax in_site node_check worldsindex/assets/text.js worldsindex/assets/app.js worldsindex/assets/sky.js worldsindex/assets/status.js worldsindex/assets/compare.js worldsindex/assets/derived.js worldsindex/assets/photometry.js worldsindex/assets/lightcurves.js worldsindex/assets/bls.js worldsindex/assets/bls-worker.js worldsindex/assets/transit-search.js worldsindex/assets/search.js worldsindex/assets/observe.js worldsindex/assets/gaia-dr4.js \
   || block "static release validation failed: a front-end script does not parse"
 check worldsindex.test_worldsindex_front in_site node --test scripts/test_worldsindex_front.mjs \
   || block "static release validation failed: front-end helpers"

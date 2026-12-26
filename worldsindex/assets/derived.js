@@ -1,8 +1,9 @@
 // Calculated quantities, population plots and ephemeris staleness on the planet page
 // (Framework v2, Track 3b). Everything here is read from release files built by
 // scripts/worldsindex_derived.mjs; the browser only formats and places a marker.
+import { escapeText } from './text.js?v=20261225a';
 const base = new URL('../data/', import.meta.url);
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = escapeText;
 const shards = new Map();
 let summaryPromise = null;
 

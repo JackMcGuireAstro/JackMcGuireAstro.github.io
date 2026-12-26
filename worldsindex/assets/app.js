@@ -1,3 +1,4 @@
+import { escapeText, plainText } from './text.js?v=20261225a';
 import { mountLightcurves } from './lightcurves.js?v=20261225';
 import { mountLiveSources } from './live-sources.js?v=20261224';
 import { exactMatch as exactSearchResult, findMatches as findNames, normalize, searchEntries } from './search.js?v=20261225';
@@ -33,7 +34,7 @@ const measurementFields = {
 };
 const axisMeasurement = {orbitalPeriodDays:'orbital_period',radiusEarth:'radius',massEarth:'mass',minimumMassEarth:'minimum_mass',estimatedMassEarth:'estimated_mass',eccentricity:'eccentricity',equilibriumTemperatureK:'equilibrium_temperature',insolationEarth:'insolation'};
 
-function escapeHtml(value){return String(value??'').replace(/[&<>'"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+const escapeHtml=escapeText;
 function fmt(value,digits=6){if(value===null||value===undefined||value==='')return '—';const n=Number(value);if(!Number.isFinite(n))return escapeHtml(value);if(n===0)return '0';if(Math.abs(n)>=1e5||Math.abs(n)<1e-4)return n.toExponential(4);return n.toLocaleString(undefined,{maximumSignificantDigits:digits});}
 function fmtYear(value){if(value===null||value===undefined||value==='')return '—';const n=Number(value);return Number.isFinite(n)?String(Math.trunc(n)):'—';}
 function toast(message){const node=$('#toast');clearTimeout(toast.timer);clearTimeout(toast.clearTimer);node.textContent=message;node.removeAttribute('aria-hidden');node.classList.add('show');toast.timer=setTimeout(()=>{node.classList.remove('show');toast.clearTimer=setTimeout(()=>{node.textContent='';node.setAttribute('aria-hidden','true')},260)},2600);}
@@ -182,7 +183,7 @@ const BASE_TITLE=document.title;
 function updateDocumentTitle(){document.title=state.activePage==='object'&&state.selected?`${state.selected.name} · WorldsIndex | Jack McGuire`:BASE_TITLE;}
 function renderDossier(){
 updateDocumentTitle();
-  const d=state.selected;if(!d){$('#object-empty').hidden=false;$('#object-dossier').hidden=true;return}$('#object-empty').hidden=true;$('#object-dossier').hidden=false;$('#object-name').textContent=d.name;$('#object-subtitle').textContent=`${d.hostName} · ${fmt(d.raDeg)}° RA · ${fmt(d.decDeg)}° Dec · ${d.discoveryFacility||'discovery facility not supplied'}`;$('#object-status').textContent=labels[d.normalizedStatus]||d.normalizedStatus;$('#object-status').style.color=colors[d.normalizedStatus]||colors.UNKNOWN;mountSkyTab(d);prepareCompareTab(d);updateReportLink();updateRunListButton(d);
+  const d=state.selected;if(!d){$('#object-empty').hidden=false;$('#object-dossier').hidden=true;return}$('#object-empty').hidden=true;$('#object-dossier').hidden=false;$('#object-name').textContent=d.name;$('#object-subtitle').textContent=`${plainText(d.hostName)} · ${fmt(d.raDeg)}° RA · ${fmt(d.decDeg)}° Dec · ${d.discoveryFacility||'discovery facility not supplied'}`;$('#object-status').textContent=labels[d.normalizedStatus]||d.normalizedStatus;$('#object-status').style.color=colors[d.normalizedStatus]||colors.UNKNOWN;mountSkyTab(d);prepareCompareTab(d);updateReportLink();updateRunListButton(d);
   if(!d.population&&state.detailFailed){const failed='<div class="plain-language-summary" role="alert"><p><strong>This record’s evidence could not be loaded.</strong> The connection may have dropped. Nothing is wrong with the record itself.</p><p><button class="button" type="button" data-retry-detail>Try again</button></p></div>';['overview','system','measurements','sources','provenance'].forEach((name)=>{$(`#tab-${name}`).innerHTML=failed});activateObjectTab(state.objectTab);return}
   if(!d.population){$('#tab-overview').innerHTML='<div class="loading-shell" role="status"><span class="loading-pulse" aria-hidden="true"></span><span>Opening the object’s evidence shard…</span></div>';['system','measurements','sources','provenance'].forEach((name)=>{$(`#tab-${name}`).innerHTML='<p class="muted">Evidence details are loading.</p>'});activateObjectTab(state.objectTab);return}
   const method=state.registry.methods.entries.find((item)=>item.code===d.methodCode);

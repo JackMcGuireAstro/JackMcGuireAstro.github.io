@@ -4,7 +4,8 @@
 // data/gaia-dr4.json (scripts/worldsindex_gaia_dr4.mjs; built by the ExoNexus fail-closed adapter);
 // the browser only formats. Gaia values are shown under Gaia's column names; the only derived values
 // are the builder's unit conversions, marked "calculated". Absent data shows nothing.
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+import { escapeText } from './text.js?v=20261225a';
+const esc = escapeText;
 const SHOWN = new Set(['AVAILABLE', 'PARTIAL']);
 const NOT_GIVEN = '<span class="muted">not given</span>';
 

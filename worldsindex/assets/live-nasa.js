@@ -2,8 +2,9 @@
 // key on, the spectrum-file address, the IPAC table reader and readable references. The
 // live panel itself (every source, "Check all sources now", the release comparison) is
 // worldsindex/assets/live-sources.js. Nothing here is stored by WorldsIndex.
+import { escapeText } from './text.js?v=20261225a';
 const ARCHIVE = 'https://exoplanetarchive.ipac.caltech.edu';
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const esc = escapeText;
 
 export function planetNames(object) {
   const name = String(object.name || '').trim();

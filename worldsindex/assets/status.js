@@ -10,7 +10,8 @@
  * Nothing here is fetched from a provider and nothing about the reader is stored.
  */
 
-const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+import { escapeText } from './text.js?v=20261225a';
+const esc = escapeText;
 const n = (value) => (value === null || value === undefined ? '—' : Number(value).toLocaleString());
 const when = (value) => {
   if (!value) return '—';

@@ -8,6 +8,7 @@ import test from 'node:test';
 
 import * as sky from '../worldsindex/assets/sky.js';
 import * as status from '../worldsindex/assets/status.js';
+import { escapeText, plainText } from '../worldsindex/assets/text.js';
 import { acceptSourceContributions, CONTRIBUTIONS_SCHEMA_VERSIONS, describeSourceContributions } from './worldsindex_contributions.mjs';
 
 const hd = { objectId: 'object-hd-209458-b', name: 'HD 209458 b', hostName: 'HD 209458', raDeg: 330.7950219, decDeg: 18.8842419, normalizedStatus: 'CONFIRMED', methodCode: 'primary-transit-photometry', discoveryYear: 1999,
@@ -26,6 +27,17 @@ test('coordinates: only finite in-range RA/Dec count; the nine coordinate-less o
   assert.equal(sky.coordinatesOf(null), null);
   assert.equal(sky.sexagesimal(330.7950219, 18.8842419), '22:03:10.81 +18:53:03.3');
   assert.equal(sky.sexagesimal(0, -0.5), '00:00:00.00 −00:30:00.0');
+});
+
+test('catalogue codes for letters are shown as letters, and never become markup', () => {
+  assert.equal(plainText('Gajdo&scaron; et al. 2019'), 'Gajdoš et al. 2019');
+  assert.equal(plainText('&Ouml;zt&uuml;rk &amp; Erdem 2019'), 'Öztürk & Erdem 2019');
+  assert.equal(plainText('Ba&#x10D;i&#263; &#321;'), 'Bačić Ł');
+  assert.equal(plainText('Smith & Jones; AT&T; &nosuch; &#0; &#xD800;'), 'Smith & Jones; AT&T; &nosuch; &#0; &#xD800;', 'plain ampersands and unknown codes stay');
+  assert.equal(plainText('&amp;lt;b&amp;gt;'), '&lt;b&gt;', 'decoded once');
+  assert.equal(escapeText('&lt;img src=x onerror=alert(1)&gt; &quot;'), '&lt;img src=x onerror=alert(1)&gt; &quot;', 'a coded tag stays text');
+  assert.equal(escapeText('Gajdo&scaron; <b>'), 'Gajdoš &lt;b&gt;');
+  assert.equal(escapeText(null), '');
 });
 
 test('nearby objects: within 5′ by great-circle separation, nearest first, the object itself excluded, same-host flagged', () => {

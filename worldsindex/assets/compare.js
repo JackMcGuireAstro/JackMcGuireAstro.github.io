@@ -15,6 +15,7 @@
  * with its table. Nothing here is fetched from a provider, and nothing about the visitor is kept.
  */
 
+import { escapeText, plainText } from './text.js?v=20261225a';
 export const EXPORT_SCHEMA_VERSION = 'worldsindex-compare-export.v1';
 export const SELECTION_LABEL = 'selection, not a measurement';
 
@@ -43,7 +44,7 @@ const RELATION_WORDS = {
   'epoch-dependent': 'epoch or time system differs', 'identity-ambiguity': 'identity ambiguous', 'status-conflict': 'status conflict', 'revision-or-retraction': 'revision or retraction', 'not-yet-assessed': 'not assessed',
 };
 
-export function esc(value) { return String(value ?? '').replace(/[&<>'"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c])); }
+export const esc = escapeText;
 export function sourceName(id) { return SOURCE_NAMES[id] || id; }
 export function fmt(value, digits = 6) {
   if (value === null || value === undefined || !Number.isFinite(Number(value))) return '—';
@@ -333,7 +334,7 @@ export function citationList(product, rows) {
     if (label || url) refs.set(`${label}|${url}`, { label, url, bibcode });
   }
   const lines = [`Citations for the ${rows.length} exported WorldsIndex compare rows of ${product.name} (${product.objectId}).`, '', 'References cited by the exported rows:'];
-  for (const ref of [...refs.values()].sort((a, b) => String(a.label).localeCompare(String(b.label)))) lines.push(`- ${ref.label || ref.bibcode}${ref.bibcode ? ` [${ref.bibcode}]` : ''}${ref.url ? ` ${ref.url}` : ''}`);
+  for (const ref of [...refs.values()].sort((a, b) => String(a.label).localeCompare(String(b.label)))) lines.push(`- ${plainText(ref.label) || ref.bibcode}${ref.bibcode ? ` [${ref.bibcode}]` : ''}${ref.url ? ` ${ref.url}` : ''}`);
   if (!refs.size) lines.push('- (no row states a reference)');
   lines.push('', 'Sources (rights and acknowledgement terms of each source travel with the release: registry.json.gz):');
   for (const source of [...sources].sort()) lines.push(`- ${sourceName(source)} (${source})${ACKNOWLEDGEMENTS[source] ? `: ${ACKNOWLEDGEMENTS[source]}` : ''}`);

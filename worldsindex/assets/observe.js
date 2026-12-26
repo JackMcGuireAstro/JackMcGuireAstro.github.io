@@ -4,6 +4,7 @@
 // ephemeris uncertainty; iCal and CSV export. The same functions build the release's
 // precomputed 30-night list for WIRO and Red Buttes (scripts/worldsindex_observing.mjs).
 // No DOM below the "page" section, no network: it runs the same in Node and in the browser.
+import { escapeText } from './text.js?v=20261225a';
 import { julianDate, sunPosition, moonPosition, moonIllumination, separationDeg, altitudeDeg, airmass,
   utcMsToBjdTdb, bjdTdbToUtcMs, localSiderealDeg } from '../../tonight/astro.js?v=20261004';
 import { transitsBetween } from './ephemeris.js?v=20261017';
@@ -141,7 +142,7 @@ export function externalLinks(eph) {
 }
 
 // ------------------------------------------------------------------ page
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = escapeText;
 let ephemeridesPromise = null;
 async function loadEphemerides() {
   ephemeridesPromise ??= (async () => {
