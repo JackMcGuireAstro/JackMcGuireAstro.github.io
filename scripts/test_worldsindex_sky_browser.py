@@ -331,6 +331,33 @@ class SkyBrowserTests(unittest.TestCase):
                 self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 1)
         page.close()
 
+    def test_filters_do_not_hide_records_silently(self):
+        objects = _catalog()["objects"]
+        candidates = [o for o in objects if o["normalizedStatus"] == "CANDIDATE"]
+        undated = [o for o in candidates if o["discoveryYear"] is None]
+        self.assertTrue(undated, "the release has candidates without a discovery year")
+        resolved = [o for o in candidates if o["identityState"] in ("CANONICAL", "RESOLVED")]
+        page, errors = self.open("/worldsindex/?section=sky")
+        page.click(".filter-drawer summary")
+        page.select_option("#atlas-status", "CANDIDATE")
+        self.assertTrue(page.text_content("#atlas-count").startswith(f"{len(resolved):,} "))
+        self.assertIn(f"{len(candidates) - len(resolved):,} more catalog record", page.text_content("#atlas-note"))
+        page.select_option("#identity-mode", "all")
+        self.assertTrue(page.text_content("#atlas-count").startswith(f"{len(candidates):,} "), "undated candidates are counted")
+        self.assertIn("identity=all", page.url, "a shared link keeps the identity mode")
+        self.assertTrue(page.eval_on_selector("#atlas-note", "e => e.hidden"))
+        page.fill("#atlas-year-start", "2015")
+        page.press("#atlas-year-start", "Tab")
+        dated = sum(1 for o in candidates if (o["discoveryYear"] or 0) >= 2015)
+        self.assertTrue(page.text_content("#atlas-count").startswith(f"{dated:,} "))
+        self.assertIn(f"{len(undated):,} matching records have no discovery year", page.text_content("#atlas-note"))
+        page.close()
+        page, more = self.open(f"/worldsindex/?object={undated[0]['objectId']}&section=sky&identity=all")
+        self.assertTrue(page.text_content("#atlas-count").startswith(f"{len(objects):,} "), "the link opens every record")
+        self.assertRegex(page.inner_text("#selection-summary"), r"(?i)discovery\s+—")
+        self.assertEqual(errors + more, [])
+        page.close()
+
     def test_no_sideways_scroll_on_the_sky_tab(self):
         page, _ = self.open_object(self.with_coords["objectId"], width=390)
         page.click("#object-tab-sky")
