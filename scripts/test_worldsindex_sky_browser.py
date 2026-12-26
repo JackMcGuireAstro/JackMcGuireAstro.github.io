@@ -296,6 +296,24 @@ class SkyBrowserTests(unittest.TestCase):
         page.close()
 
     # ---- Status page ------------------------------------------------------------------------
+    def test_a_file_that_fails_once_can_be_tried_again(self):
+        page, _ = self.open("/worldsindex/")
+        broken = {"on": True}
+        page.route("**/worldsindex/data/details/*.json.gz", lambda route: route.abort() if broken["on"] else route.continue_())
+        page.fill("#object-search", "object-gj-436-b")
+        page.click('#search-results [data-object="object-gj-436-b"]')
+        page.wait_for_selector("#tab-overview [data-retry-detail]", timeout=10000)
+        self.assertIn("could not be loaded", page.text_content("#tab-overview"))
+        page.click("#object-tab-measurements")
+        self.assertTrue(page.is_visible("#tab-measurements [data-retry-detail]"), "every tab says so")
+        page.click("#tab-measurements [data-retry-detail]")  # still offline: the offer stays
+        page.wait_for_selector("#tab-overview [data-retry-detail]", timeout=10000)
+        broken["on"] = False
+        page.click("#tab-overview [data-retry-detail]")
+        page.wait_for_function("document.querySelector('#tab-overview').textContent.includes('listed as a confirmed planet')", timeout=10000)
+        self.assertEqual(page.locator("[data-retry-detail]").count(), 0)
+        page.close()
+
     def test_status_page_structure_and_content(self):
         page, errors = self.open("/worldsindex/status.html")
         page.wait_for_function("document.querySelector('#status-loading').hidden", timeout=30000)
