@@ -18,6 +18,8 @@ import {exofopTarget, adsQuery, planetNames, spectrumFileUrl, spectraPage, parse
 const TAP = 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=';
 const VIZIER = 'https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync';
 const SIMBAD = 'https://simbad.cds.unistra.fr/simbad/sim-tap/sync';
+// CDS (Strasbourg) runs VizieR and SIMBAD and puts notices about outages on this page. A web page may not read it.
+export const CDS_NOTICE = 'https://cds.unistra.fr/';
 const CONCURRENCY = 4;
 const TIMEOUT_MS = 25000;
 export const esc = escapeText;
@@ -41,8 +43,9 @@ export function makeContext(relay, fresh = false, fetcher = fetch) {
   const base = fresh ? {fresh: true} : {};
   const text = async (url, options = {}) => {
     const r = await timed(url, {...base, ...options}, fetcher);
-    if (r.status === 503) throw new NeedsKey(/adsabs/.test(url) ? 'NASA ADS' : 'provider');
-    if (r.status === 404) return '';
+    if (r.status === 503 && /adsabs/.test(url)) throw new NeedsKey('NASA ADS');
+    // For most sources a 404 means "nothing here". CDS answers 404 with a notice page while its services are off.
+    if (r.status === 404 && !/cds\.unistra\.fr/.test(url)) return '';
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.text();
   };
@@ -215,7 +218,7 @@ source({key: 'exofop', label: 'ExoFOP-TESS', kind: 'context', family: ['exofop']
     const tables = Object.entries(v || {}).filter(([, val]) => Array.isArray(val) && val.length).map(([key, val]) => `${key.replace(/_/g, ' ')}: ${val.length}`);
     return okOrNone({how: `${fop.label}${tables.length ? ' · ' + tables.join(', ') : ''}`, count: tables.length, items: tables, star: v?.basic_info?.star_names || '', link: `https://exofop.ipac.caltech.edu/tess/target.php?${fop.param}=${fop.value}`});
   }});
-source({key: 'gaia-dr3', label: 'Gaia DR3 (VizieR)', kind: 'context', family: ['gaia'], unit: ['source', 'sources'], relay: true,
+source({key: 'gaia-dr3', label: 'Gaia DR3 (VizieR)', provider: 'CDS', kind: 'context', family: ['gaia'], unit: ['source', 'sources'], relay: true,
   applies: (ids) => ids.gaia.length || ids.position || ids.names.length ? true : 'No Gaia id or coordinates',
   run: async (ids, ctx) => {
     let gaiaId = ids.gaia[0] || null, how = '';
@@ -233,7 +236,7 @@ source({key: 'gaia-dr3', label: 'Gaia DR3 (VizieR)', kind: 'context', family: ['
     const rows = table.rows.map(r => ({name: `Gaia DR3 ${r.Source}`, g: r.Gmag, plx: r.Plx, pm: r.PM}));
     return okOrNone({how, count: rows.length, rows, link: gaiaId ? `https://vizier.cds.unistra.fr/viz-bin/VizieR-5?-source=I/355/gaiadr3&Source=${gaiaId}` : 'https://vizier.cds.unistra.fr/viz-bin/VizieR-3?-source=I/355/gaiadr3'});
   }});
-source({key: 'simbad', label: 'SIMBAD', kind: 'context', family: ['simbad'], unit: ['object', 'objects'],
+source({key: 'simbad', label: 'SIMBAD', provider: 'CDS', kind: 'context', family: ['simbad'], unit: ['object', 'objects'],
   applies: (ids) => ids.host || ids.names.length || ids.position ? true : 'No name or coordinates',
   run: async (ids, ctx) => {
     const byName = async (name) => tapRows(await ctx.json(tapUrl(SIMBAD, `SELECT TOP 5 main_id, otype, ra, dec FROM basic JOIN ident ON ident.oidref = basic.oid WHERE ident.id = '${sql(name)}'`, 'json')));
@@ -249,7 +252,7 @@ source({key: 'simbad', label: 'SIMBAD', kind: 'context', family: ['simbad'], uni
 // table). The 2021 designation J/A+A/656/A53 is answered by CDS with "Catalogue is not found or
 // not available" and has no table in TAPVizieR (checked 2026-10-20), so a query against it can
 // never return a row; the frozen builder snapshot uses the same 2024 table.
-source({key: 'sweetcat', label: 'SWEET-Cat (VizieR, 2024 copy)', kind: 'context', family: ['vizier', 'vizier-contract-catalogs'], unit: ['host row', 'host rows'], relay: true,
+source({key: 'sweetcat', label: 'SWEET-Cat (VizieR, 2024 copy)', provider: 'CDS', kind: 'context', family: ['vizier', 'vizier-contract-catalogs'], unit: ['host row', 'host rows'], relay: true,
   applies: (ids) => ids.host ? true : 'No host name',
   run: async (ids, ctx) => {
     const table = parseCsv(await ctx.relayText(tapUrl(VIZIER, `SELECT TOP 5 * FROM "J/A+A/691/A53/catalog" WHERE Name='${sql(ids.host)}'`)));
@@ -279,7 +282,31 @@ export function problemResult(error) {
   if (error?.needsKey) return {status: 'needs-key', count: 0, note: `Needs a free ${error.needsKey} key added to the relay`};
   const reason = error?.name === 'AbortError' ? 'timed out' : error?.name === 'SyntaxError' ? 'the archive’s answer could not be read'
     : error?.name === 'TypeError' && /fetch|network/i.test(error.message || '') ? 'the archive could not be reached' : error?.message || String(error);
-  return {status: 'unavailable', count: 0, note: `Unavailable right now (${reason})`};
+  // "silent": the provider gave no usable answer (no connection, a timeout, a server error, or a 404 from CDS); a refusal of our own request (HTTP 400) is not.
+  const silent = error?.name === 'AbortError' || reason === 'the archive could not be reached' || /^HTTP (404|5\d\d)$/.test(reason);
+  return {status: 'unavailable', count: 0, silent, reason, note: `Unavailable right now (${reason})`};
+}
+// One provider runs several of these sources. When all has been asked, say whether CDS as a whole is down:
+// every CDS source asked was silent, and at least one other archive did answer (so the reader is online).
+// Returns null when CDS answered; changes the notes of the silent rows only when CDS is found to be down.
+export function cdsOutage(results) {
+  const providerOf = (r) => SOURCES.find(s => s.key === r.key)?.provider;
+  const answered = (r) => r.status === 'ok' || r.status === 'none';
+  const asked = results.filter(r => providerOf(r) === 'CDS' && (answered(r) || r.status === 'unavailable'));
+  const silent = asked.filter(r => r.silent);
+  if (!silent.length) return null;
+  const online = results.some(r => providerOf(r) !== 'CDS' && answered(r));
+  const down = online && silent.length === asked.length;
+  if (down) for (const r of silent) r.note = `CDS, the provider, is down (${r.reason})`;
+  return {down, online, asked: asked.length, silent: silent.map(r => r.source)};
+}
+export function cdsOutageHtml(outage, at) {
+  if (!outage) return '';
+  const names = esc(outage.silent.join(', ')), link = `<a href="${CDS_NOTICE}" target="_blank" rel="noopener">Read CDS’s own notice ↗</a>`;
+  const when = at ? ` at ${esc(at.slice(0, 10))} ${esc(clock(at))}` : '';
+  if (outage.down) return `<p class="plain-language-summary" data-live-outage="down" role="status"><strong>CDS, the provider of VizieR and SIMBAD, is down.</strong> No answer${when} from: ${names}. The other archives answered, so the fault is not your connection. This page cannot read CDS’s notice, so it cannot say when this began. ${link}</p>`;
+  if (!outage.online) return `<p class="plain-language-summary" data-live-outage="unknown" role="status"><strong>No archive answered${when}.</strong> Check your connection first. If other sites work, the CDS services may be down: ${link}</p>`;
+  return `<p class="plain-language-summary" data-live-outage="part" role="status"><strong>Part of CDS did not answer${when}:</strong> ${names}. Its other services here did. ${link}</p>`;
 }
 export async function runSource(spec, ids, ctx, object) {
   const started = Date.now();
@@ -313,7 +340,8 @@ export async function load(object, records = [], options = {}) {
     result.comparison = compareWithRelease(SOURCES[index], result, base);
     if (options.onRow) options.onRow(result, index);
   });
-  return {fetchedAt: new Date().toISOString(), relay, fresh: Boolean(options.fresh), results, ids, baseline: base, object};
+  const outage = cdsOutage(results);
+  return {fetchedAt: new Date().toISOString(), relay, fresh: Boolean(options.fresh), results, ids, baseline: base, object, outage};
 }
 
 // ------------------------------------------------------------------ memory (this browser only)
@@ -391,7 +419,7 @@ function spectrumSvg(points, label) {
 // The detail tables under the rows, drawn once everything has answered.
 export function extrasHtml(result) {
   const by = Object.fromEntries(result.results.map(r => [r.key, r])), object = result.object;
-  let html = '';
+  let html = cdsOutageHtml(result.outage, result.fetchedAt);
   const spec = by['nasa-spectra'];
   if (spec?.status === 'ok') {
     const rows = spec.rows;
@@ -439,6 +467,7 @@ export function mountLiveSources(container, object, records = [], options = {}) 
         li.dataset.liveStatus = result.status; li.innerHTML = rowHtml(spec, result, base, seen);
         progress.textContent = `Checked ${done} of ${SOURCES.length} sources${news ? ` · ${news} with something new since the release` : ''}`;
       }});
+      if (last.outage?.down) for (const result of last.results) if (result.silent) row(result.key).innerHTML = rowHtml(SOURCES.find(s => s.key === result.key), result, base, seen);
       out.innerHTML = extrasHtml(last);
       progress.textContent = `Checked all ${SOURCES.length} sources at ${clock(last.fetchedAt)}${news ? ` · ${news} with something new since the release` : ' · nothing newer than the release was found'}`;
       writeSeen(object.objectId, last);

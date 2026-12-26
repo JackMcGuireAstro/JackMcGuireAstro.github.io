@@ -119,6 +119,36 @@ assert.equal(problemResult({noRelay: true}).status, 'no-relay');
   assert.equal(off['nasa-ps'].status, 'no-relay'); assert.match(off['nasa-ps'].note, /relay/);
   assert.equal(off.simbad.status, 'ok');
 }
+// when CDS is down the page says so, and only then (as seen 2026-12-25: VizieR HTTP 522 through the relay, SIMBAD unreachable)
+{
+  const nasa = (target) => target.includes(' from ') && !/gaiadr3"|691\/A53/.test(target);
+  const network = ({vizier, simbad, others = true}) => async (url) => {
+    const u = String(url), target = decodeURIComponent(decodeURIComponent(u.split('?url=')[1] || ''));
+    if (u.startsWith('https://simbad')) { if (simbad) return simbad(); throw new TypeError('Failed to fetch'); }
+    if (!others) throw new TypeError('Failed to fetch');
+    if (target.includes('cds.unistra.fr')) return vizier();
+    return nasa(target) ? new Response('[]', {status: 200}) : new Response('key', {status: 503});
+  };
+  const ask = async (state) => { const r = await load(object, records, {relay: 'https://relay.test', fetcher: network(state)}); return {r, by: Object.fromEntries(r.results.map((x) => [x.key, x])), html: extrasHtml(r)}; };
+  const http = (status) => () => new Response('x', {status});
+  let seen = await ask({vizier: http(522)});
+  for (const key of ['gaia-dr3', 'sweetcat', 'simbad']) assert.match(seen.by[key].note, /^CDS, the provider, is down \(/, key);
+  assert.match(seen.by['gaia-dr3'].note, /HTTP 522/);
+  assert.match(seen.html, /data-live-outage="down"/); assert.match(seen.html, /https:\/\/cds\.unistra\.fr\//); assert.match(seen.html, /cannot say when this began/);
+  seen = await ask({vizier: http(404)});
+  assert.equal(seen.by.sweetcat.status, 'unavailable', 'the CDS notice page (404) is not "none found"');
+  seen = await ask({vizier: http(503)});
+  assert.match(seen.by.sweetcat.note, /is down \(HTTP 503\)/, 'a 503 from CDS is not a missing key');
+  // VizieR down, SIMBAD up: part of CDS
+  seen = await ask({vizier: http(522), simbad: () => new Response(JSON.stringify({metadata: [{name: 'main_id'}], data: [['WASP-39']]}), {status: 200})});
+  assert.equal(seen.by.simbad.status, 'ok'); assert.equal(seen.by.sweetcat.note, 'Unavailable right now (HTTP 522)');
+  assert.match(seen.html, /data-live-outage="part"/);
+  // our own query refused: not an outage; nothing answers at all: not blamed on CDS
+  seen = await ask({vizier: http(400), simbad: http(400)});
+  assert.equal(seen.r.outage, null); assert.doesNotMatch(seen.html, /data-live-outage/);
+  seen = await ask({vizier: http(522), others: false});
+  assert.match(seen.html, /data-live-outage="unknown"/); assert.doesNotMatch(seen.by.simbad.note, /is down/);
+}
 // rows and memory
 let html = rowHtml(byKey('nasa-ps'), null, base, null);
 assert.match(html, /not checked yet/); assert.match(html, /release holds 2 \(latest 2026-01-29\)/);

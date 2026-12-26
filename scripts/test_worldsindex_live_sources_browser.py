@@ -170,6 +170,30 @@ class LiveSourcesBrowserTests(unittest.TestCase):
                 self.assertEqual(errors, [])
                 page.close()
 
+    def test_the_page_says_when_cds_is_down(self):
+        page, errors = self.open()
+
+        def down(route):
+            if "simbad" in route.request.url:
+                route.abort()
+            elif "cds.unistra.fr" in unquote(unquote(route.request.url)):
+                route.fulfill(status=522, content_type="text/plain", body="error code: 522", headers={"Access-Control-Allow-Origin": "*"})
+            else:
+                route.fallback()
+
+        page.route("https://simbad.cds.unistra.fr/**", down)
+        page.route(f"{RELAY}/**", down)
+        page.click("[data-live-check]")
+        page.wait_for_function("document.querySelector('[data-live-progress]').textContent.startsWith('Checked all')", timeout=60000)
+        for key in ("gaia-dr3", "simbad", "sweetcat"):
+            self.assertIn("CDS, the provider, is down", page.locator(f"[data-live-row='{key}']").inner_text())
+        notice = page.locator("[data-live-outage='down']")
+        self.assertIn("CDS, the provider of VizieR and SIMBAD, is down.", notice.inner_text())
+        self.assertEqual(notice.locator("a").get_attribute("href"), "https://cds.unistra.fr/")
+        self.assertNotIn("is down", page.locator("[data-live-row='nasa-ps']").inner_text())
+        self.assertEqual([e for e in errors if "simbad" not in e.lower()], [])
+        page.close()
+
     def test_axe_reports_no_wcag_violation(self):
         axe = next((p for p in (ROOT / "node_modules" / "axe-core" / "axe.min.js",
                                 ROOT.parent / "node_modules" / "axe-core" / "axe.min.js") if p.exists()), None)

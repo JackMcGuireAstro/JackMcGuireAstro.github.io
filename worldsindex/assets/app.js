@@ -1,6 +1,6 @@
 import { escapeText, plainText } from './text.js?v=20261225a';
 import { mountLightcurves } from './lightcurves.js?v=20261225';
-import { mountLiveSources } from './live-sources.js?v=20261224';
+import { mountLiveSources } from './live-sources.js?v=20261226';
 import { exactMatch as exactSearchResult, findMatches as findNames, normalize, searchEntries } from './search.js?v=20261225';
 import { eccentricAnomaly } from './photometry.js?v=20261029';
 import { classifyPropertyAgreement, convertMeasurementToUnit, convertUncertaintyPair, makeExportMetadata, makePreferredValueRationale } from './science.js?v=20260831-evidence3';
