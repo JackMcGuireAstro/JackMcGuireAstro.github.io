@@ -1,4 +1,4 @@
-import { mountLightcurves } from './lightcurves.js?v=20261224';
+import { mountLightcurves } from './lightcurves.js?v=20261225';
 import { mountLiveSources } from './live-sources.js?v=20261224';
 import { eccentricAnomaly } from './photometry.js?v=20261029';
 import { classifyPropertyAgreement, convertMeasurementToUnit, convertUncertaintyPair, makeExportMetadata, makePreferredValueRationale } from './science.js?v=20260831-evidence3';

@@ -153,6 +153,56 @@ class LightcurveBrowserTests(unittest.TestCase):
         self.assertGreater(page.eval_on_selector("#lc-fold-canvas", "c => c.width"), 0)
         page.select_option("#lc-fold-window", "full")
         self.assertIn("532 of 532", page.text_content("#lc-fold-summary"))
+        # Box least squares runs in a worker on the loaded stream; every peak is a candidate.
+        self.assertFalse(page.eval_on_selector("#lc-search", "e => e.hidden"))
+        self.assertIn("unreviewed candidate signal", page.text_content("#lc-search"))
+        page.click("#lc-search-run")
+        page.wait_for_function("!document.querySelector('#lc-search-run').disabled", timeout=30000)
+        self.assertRegex(page.text_content("#lc-search-status"), r"Searched [\d,]+ periods|No dip|too short")
+        self.assertEqual(errors, [])
+        page.close()
+
+    def test_search_warns_about_smooth_variation(self):
+        # The worker is replaced by one that answers with a smooth strongest peak, then a dip.
+        for smooth in (True, False):
+            page, errors = self.open()
+            answer = {"result": {"state": "SEARCHED", "trialPeriods": 10, "minPeriod": 0.5, "maxPeriod": 12, "n": 532, "peaks": [
+                {"period": 0.8, "sde": 7.5, "depth": 0.01, "durationDays": 0.1, "epoch": 2458843.0, "harmonicOf": None}]},
+                "smooth": {"smooth": smooth, "divisor": 2}}
+            page.route("**/bls-worker.js*", lambda route: route.fulfill(status=200, content_type="text/javascript",
+                       body=f"self.onmessage = () => self.postMessage({json.dumps(answer)});"))
+            self.load_first(page)
+            page.click("#lc-search-run")
+            page.wait_for_selector("#lc-search-caution", timeout=20000)
+            self.assertIn("more often a variable star or an eclipsing binary than a planet", page.text_content("#lc-search-caution"))
+            self.assertEqual(page.locator("#lc-search-smooth").count(), int(smooth))
+            if smooth:
+                self.assertIn("A wave at half its period (0.40000 d)", page.text_content("#lc-search-smooth"))
+            self.assertEqual(errors, [])
+            page.close()
+
+    def test_search_cannot_start_on_a_packaged_ground_based_series(self):
+        page, errors = self.open(object_id="object-hat-p-12-b")
+        page.wait_for_function("document.querySelector('#lc-coverage').textContent.startsWith('Observed photometry')", timeout=20000)
+        self.assertTrue(page.eval_on_selector("#lc-search", "e => e.hidden"))
+        workers = []
+        page.on("worker", lambda w: workers.append(w.url))
+        press = "() => { const b = document.querySelector('#lc-search-run'); b.disabled = false; b.click(); }"
+        page.evaluate(press)
+        page.wait_for_timeout(500)
+        self.assertEqual((workers, page.text_content("#lc-search-status")), ([], ""), "a forced click starts nothing")
+        self.load_first(page)
+        self.assertFalse(page.eval_on_selector("#lc-search", "e => e.hidden"), "offered once a TESS 2-minute file is selected")
+        page.evaluate(press)
+        page.wait_for_function("!document.querySelector('#lc-search-run').disabled && document.querySelector('#lc-search-status').textContent", timeout=30000)
+        self.assertEqual(len(workers), 1)
+        ground = page.eval_on_selector_all("#lc-stream option", "els => els.map(e => e.value).filter(v => !v.includes('mast:'))")
+        self.assertTrue(ground)
+        page.select_option("#lc-stream", ground[0])
+        self.assertTrue(page.eval_on_selector("#lc-search", "e => e.hidden"), "withdrawn when the ground-based series is selected again")
+        page.evaluate(press)
+        page.wait_for_timeout(500)
+        self.assertEqual(len(workers), 1)
         self.assertEqual(errors, [])
         page.close()
 

@@ -76,7 +76,8 @@ group_worldsindex_static() {
   check worldsindex.test_worldsindex_static python3 scripts/test_worldsindex_static.py
   check worldsindex.front.science node scripts/test_worldsindex_science.mjs
   check worldsindex.front.photometry node scripts/test_worldsindex_photometry.mjs
-  check worldsindex.front-syntax node_check worldsindex/assets/lightcurves.js worldsindex/assets/app.js \
+  check worldsindex.front.bls node scripts/test_worldsindex_bls.mjs
+  check worldsindex.front-syntax node_check worldsindex/assets/lightcurves.js worldsindex/assets/bls.js worldsindex/assets/bls-worker.js worldsindex/assets/transit-search.js worldsindex/assets/app.js \
     worldsindex/assets/science.js worldsindex/assets/live-mast.js worldsindex/assets/live-nasa.js \
     worldsindex/assets/live-sources.js worldsindex/assets/ephemeris.js worldsindex/assets/sky.js worldsindex/assets/status.js \
     worldsindex/assets/compare.js worldsindex/assets/derived.js worldsindex/assets/photometry.js worldsindex/assets/observe.js worldsindex/assets/gaia-dr4.js
