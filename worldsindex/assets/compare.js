@@ -442,7 +442,9 @@ function download(name, text, type) {
   setTimeout(() => { URL.revokeObjectURL(url); link.remove(); }, 1000);
 }
 
-/** Renders the tab into `container` and wires its controls; returns the live view state. */
+const mounted = new WeakMap();
+/** Renders the tab into `container` and wires its controls; returns the live view state. The tab is one element
+ * reused for every object, so the previous object's controls are unwired first. */
 export function mountCompare(container, product, context = {}) {
   const view = { filters: { method: 'all', source: 'all', state: 'all', from: '', to: '' }, units: { ...DEFAULT_UNITS }, showCandidates: false };
   const render = (focusSelector = null) => {
@@ -450,14 +452,17 @@ export function mountCompare(container, product, context = {}) {
     container.dataset.compareRows = String(visibleRows(product, view).length);
     if (focusSelector) container.querySelector(focusSelector)?.focus();
   };
+  mounted.get(container)?.abort();
+  const wiring = new AbortController(), { signal } = wiring;
+  mounted.set(container, wiring);
   render();
   container.addEventListener('change', (event) => {
     const target = event.target;
     if (target.matches('[data-filter]')) { view.filters[target.dataset.filter] = target.value; render(`[data-filter="${target.dataset.filter}"]`); }
     else if (target.matches('[data-unit]')) { view.units[target.dataset.unit] = target.value; render(`[data-unit="${target.dataset.unit}"][value="${target.value}"]`); }
     else if (target.matches('[data-toggle="candidates"]')) { view.showCandidates = target.checked; render('[data-toggle="candidates"]'); }
-  });
-  container.addEventListener('submit', (event) => event.preventDefault());
+  }, { signal });
+  container.addEventListener('submit', (event) => event.preventDefault(), { signal });
   container.addEventListener('click', async (event) => {
     const button = event.target.closest('button');
     if (!button || !container.contains(button)) return;
@@ -477,6 +482,6 @@ export function mountCompare(container, product, context = {}) {
     if (!block) return;
     if (button.dataset.download) { download(`worldsindex-${product.objectId}-${code}.csv`, subsectionText(product, block, view, ','), 'text/csv'); if (status) status.textContent = `${block.label} rows downloaded as CSV.`; return; }
     try { await navigator.clipboard.writeText(subsectionText(product, block, view)); if (status) status.textContent = `${block.label} rows copied as tab-separated text.`; } catch { if (status) status.textContent = 'The browser did not allow copying; use the CSV download instead.'; }
-  });
+  }, { signal });
   return view;
 }

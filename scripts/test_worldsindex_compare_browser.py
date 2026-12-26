@@ -192,6 +192,26 @@ class CompareBrowserTests(unittest.TestCase):
         self.assertIn(f'nrows="{rows + selections}"', Path(info.value.path()).read_text(encoding="utf-8"))
         page.close()
 
+    def test_one_click_exports_one_file_after_several_planets(self):
+        page, errors, _ = self.open_compare()
+        for object_id in ("object-gj-436-b", "object-51-peg-b"):
+            page.click(".app-tabs [data-app-section=discover]")
+            page.fill("#object-search", object_id)
+            page.click(f'#search-results [data-object="{object_id}"]')
+            page.wait_for_timeout(700)
+            page.click("#object-tab-compare")
+            page.wait_for_function(f"document.querySelector('#tab-compare').dataset.compareMounted === '{object_id}'", timeout=30000)
+        files = []
+        page.on("download", lambda d: files.append(d.suggested_filename))
+        page.click('#tab-compare [data-export="ecsv"]')
+        page.wait_for_timeout(1500)
+        page.locator("#tab-compare [data-download]").first.click()
+        page.wait_for_timeout(1500)
+        self.assertEqual(len(files), 2, files)
+        self.assertTrue(all("object-51-peg-b" in name for name in files), files)
+        self.assertEqual(errors, [])
+        page.close()
+
     def test_evolution_plot_and_outline(self):
         page, _, _ = self.open_compare()
         if page.locator("#tab-compare figure.evolution").count():
