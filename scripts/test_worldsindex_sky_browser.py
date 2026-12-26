@@ -314,6 +314,39 @@ class SkyBrowserTests(unittest.TestCase):
         self.assertEqual(page.locator("[data-retry-detail]").count(), 0)
         page.close()
 
+    def test_a_shared_link_opens_the_tab_that_was_viewed(self):
+        page, _ = self.open_object("object-gj-436-b")
+        shown = "[...document.querySelectorAll('#object-dossier .tab-panel')].filter((p) => !p.hidden).map((p) => p.id).join()"
+        tabs = page.eval_on_selector_all(".object-tabs button:not([hidden])", "els => els.map((e) => e.dataset.tab)")
+        self.assertGreaterEqual(len(tabs), 7)
+        links = {}
+        for tab in tabs:
+            page.click(f"#object-tab-{tab}")
+            links[tab] = page.url
+        self.assertNotIn("tab=", links["overview"], "the default tab is left out of the address")
+        self.assertIn("tab%3Dsources", (page.click("#object-tab-sources"), page.get_attribute("#report-problem", "href"))[1], "the report link names the same view")
+        page.close()
+        for tab, link in links.items():
+            page, errors = self.open(link.replace(self.base, ""))
+            page.wait_for_function("document.querySelector('#tab-overview').textContent.includes('What the evidence says')", timeout=30000)
+            page.wait_for_timeout(200)
+            self.assertEqual(page.evaluate(shown), f"tab-{tab}")
+            self.assertEqual(page.url, link)
+            self.assertEqual(errors, [], tab)
+            page.close()
+        page, errors = self.open("/worldsindex/?object=object-gj-436-b&section=object&tab=nonsense")
+        page.wait_for_timeout(500)
+        self.assertEqual(page.evaluate(shown), "tab-overview")
+        page.click("#object-tab-measurements")
+        page.click(".app-tabs [data-app-section=methods]")
+        page.go_back()
+        page.wait_for_timeout(500)
+        self.assertEqual(page.evaluate(shown), "tab-measurements", "Back returns to the tab that was open")
+        page.click(".app-tabs [data-app-section=discover]")
+        self.assertNotIn("tab=", page.url)
+        self.assertEqual(errors, [])
+        page.close()
+
     def test_status_page_structure_and_content(self):
         page, errors = self.open("/worldsindex/status.html")
         page.wait_for_function("document.querySelector('#status-loading').hidden", timeout=30000)
