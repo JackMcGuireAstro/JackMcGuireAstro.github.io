@@ -1,0 +1,360 @@
+{
+  "check_counts": {
+    "block": 2,
+    "pass": 26,
+    "skip": 0,
+    "warn": 0
+  },
+  "checks": [
+    {
+      "class": "integrity",
+      "id": "ctas.test_ctas_release_build",
+      "mode": "block",
+      "outcome": "block",
+      "output_tail": [
+        "FAIL: test_a_changed_context_forces_a_full_rebuild (__main__.EndToEndTests.test_a_changed_context_forces_a_full_rebuild)",
+        "----------------------------------------------------------------------",
+        "Traceback (most recent call last):",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/test_ctas_release_build.py\", line 611, in test_a_changed_context_forces_a_full_rebuild",
+        "    self.assertEqual(build[\"mode\"], \"full\")",
+        "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: 'incremental' != 'full'",
+        "- incremental",
+        "+ full",
+        "",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 34 tests in 35.158s",
+        "",
+        "FAILED (failures=1)"
+      ],
+      "parts": [
+        "EndToEndTests.test_a_changed_context_forces_a_full_rebuild"
+      ],
+      "scope": "ctas-publish"
+    },
+    {
+      "class": "integrity",
+      "id": "ctas.test_ctas_release_build",
+      "mode": "block",
+      "outcome": "block",
+      "output_tail": [
+        "FAIL: test_a_changed_context_forces_a_full_rebuild (__main__.EndToEndTests.test_a_changed_context_forces_a_full_rebuild)",
+        "----------------------------------------------------------------------",
+        "Traceback (most recent call last):",
+        "  File \"/home/runner/work/_temp/ctas-cloud/fallback-site/scripts/test_ctas_release_build.py\", line 523, in test_a_changed_context_forces_a_full_rebuild",
+        "    self.assertEqual(build[\"mode\"], \"full\")",
+        "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: 'incremental' != 'full'",
+        "- incremental",
+        "+ full",
+        "",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 28 tests in 35.632s",
+        "",
+        "FAILED (failures=1)"
+      ],
+      "parts": [],
+      "scope": "ctas-publish"
+    }
+  ],
+  "commit": "0c44760ac616e75adc60762706f420030e617f7b",
+  "decision": {
+    "action": "block",
+    "blocking": [
+      "ctas.test_ctas_release_build"
+    ],
+    "blocking_detail": "EndToEndTests.test_a_changed_context_forces_a_full_rebuild",
+    "code_fallback": null,
+    "decided_at": "2026-12-24T07:36:29Z",
+    "explanation": "the fallback code reports the same blocking failure (ctas.test_ctas_release_build): the data itself is bad",
+    "fallback": false,
+    "fallback_blocking": [
+      "ctas.test_ctas_release_build"
+    ],
+    "main_commit": "0c44760ac616e75adc60762706f420030e617f7b",
+    "reason": "data-integrity",
+    "release_commit": "32c6d91c9f3721aebab4f26d090afa622bbccdde",
+    "schema": "release-decision@1",
+    "scope": "ctas-publish",
+    "warnings": []
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "integrity",
+    "id": "ctas.test_ctas_release_build",
+    "mode": "block",
+    "outcome": "block",
+    "output_tail": [
+      "test_a_clock_that_went_backwards_is_not (__main__.ClockRuleTests.test_a_clock_that_went_backwards_is_not) ... ok",
+      "test_archival_records_are_stable (__main__.ClockRuleTests.test_archival_records_are_stable) ... ok",
+      "test_crossing_the_follow_up_window_is_not (__main__.ClockRuleTests.test_crossing_the_follow_up_window_is_not) ... ok",
+      "test_recent_discovery_and_recent_observation_are_not (__main__.ClockRuleTests.test_recent_discovery_and_recent_observation_are_not) ... ok",
+      "test_a_changed_context_forces_a_full_rebuild (__main__.EndToEndTests.test_a_changed_context_forces_a_full_rebuild) ... FAIL",
+      "test_incremental_release_is_byte_identical_to_the_full_release (__main__.EndToEndTests.test_incremental_release_is_byte_identical_to_the_full_release) ... /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f207a20ef20>",
+      "  obj, end = self.scan_once(s, idx)",
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      "ok",
+      "test_reuse_check_passes_on_the_incremental_release (__main__.EndToEndTests.test_reuse_check_passes_on_the_incremental_release) ... ok",
+      "test_the_plan_rebuilt_exactly_the_changed_and_the_fresh_event (__main__.EndToEndTests.test_the_plan_rebuilt_exactly_the_changed_and_the_fresh_event) ... ok",
+      "test_the_release_declares_and_binds_the_fingerprints (__main__.EndToEndTests.test_the_release_declares_and_binds_the_fingerprints) ... ok",
+      "test_a_fit_number_beyond_the_tolerance_is_a_mismatch (__main__.FitToleranceTests.test_a_fit_number_beyond_the_tolerance_is_a_mismatch) ... ok",
+      "test_anything_outside_a_fit_result_is_a_mismatch (__main__.FitToleranceTests.test_anything_outside_a_fit_result_is_a_mismatch) ... ok",
+      "test_fit_numbers_past_the_seventh_digit_and_their_checksum_are_tolerated (__main__.FitToleranceTests.test_fit_numbers_past_the_seventh_digit_and_their_checksum_are_tolerated) ... ok",
+      "test_identical_dossiers_are_not_a_tolerated_difference (__main__.FitToleranceTests.test_identical_dossiers_are_not_a_tolerated_difference) ... ok",
+      "test_the_reuse_check_reports_the_tolerated_count (__main__.FitToleranceTests.test_the_reuse_check_reports_the_tolerated_count) ... ok",
+      "test_the_store_swaps_a_tolerated_dossier_for_the_previous_bytes (__main__.FitToleranceTests.test_the_store_swaps_a_tolerated_dossier_for_the_previous_bytes) ... ok",
+      "test_a_signalled_child_is_retried_once (__main__.IsolatedResearchTablesTests.test_a_signalled_child_is_retried_once) ... WARNING: the research-table process died (exit -11); running it once more",
+      "Fatal Python error: Segmentation fault",
+      "ok",
+      "test_the_child_produces_the_in_process_bytes (__main__.IsolatedResearchTablesTests.test_the_child_produces_the_in_process_bytes) ... <frozen importlib._bootstrap>:1358: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f207a20f1f0>",
+      "ResourceWarning: Enable tracemalloc to get the object allocation traceback",
+      "ok",
+      "test_two_deaths_or_a_python_error_are_final (__main__.IsolatedResearchTablesTests.test_two_deaths_or_a_python_error_are_final) ... WARNING: the research-table process died (exit 139); running it once more",
+      "Fatal Python error: Segmentation fault",
+      "ok",
+      "test_builder_facts_name_the_machine (__main__.MismatchDiagnosticTests.test_builder_facts_name_the_machine) ... ok",
+      "test_dossier_differences_name_the_leaf_paths_on_both_sides (__main__.MismatchDiagnosticTests.test_dossier_differences_name_the_leaf_paths_on_both_sides) ... ok",
+      "test_reuse_check_prints_the_differences_and_the_builder (__main__.MismatchDiagnosticTests.test_reuse_check_prints_the_differences_and_the_builder) ... ok",
+      "test_confirm_plan_drops_dossiers_the_previous_release_does_not_hold (__main__.PlanTests.test_confirm_plan_drops_dossiers_the_previous_release_does_not_hold) ... ok",
+      "test_fingerprints_document_parses_and_rejects_shapes (__main__.PlanTests.test_fingerprints_document_parses_and_rejects_shapes) ... ok",
+      "test_full_when_disabled_without_a_previous_document_or_after_a_context_change (__main__.PlanTests.test_full_when_disabled_without_a_previous_document_or_after_a_context_change) ... ok",
+      "test_reuse_decisions (__main__.PlanTests.test_reuse_decisions) ... ok",
+      "test_sample_size_is_the_larger_of_the_minimum_and_the_fraction (__main__.PlanTests.test_sample_size_is_the_larger_of_the_minimum_and_the_fraction) ... ok",
+      "test_scheduled_full_rebuild_and_the_window_after_a_mismatch (__main__.PlanTests.test_scheduled_full_rebuild_and_the_window_after_a_mismatch) ... ok",
+      "test_reports_the_build_and_fails_only_on_a_mismatch (__main__.ReuseCheckTests.test_reports_the_build_and_fails_only_on_a_mismatch) ... ok",
+      "test_context_digest_is_canonical (__main__.RowEncodingTests.test_context_digest_is_canonical) ... ok",
+      "test_every_value_type_is_distinct_and_stable (__main__.RowEncodingTests.test_every_value_type_is_distinct_and_stable) ... ok",
+      "test_chunks_are_written_from_the_store_and_reused_when_unchanged (__main__.StoreAndChunkTests.test_chunks_are_written_from_the_store_and_reused_when_unchanged) ... ok",
+      "test_index_mini_keeps_what_the_multimessenger_index_reads (__main__.StoreAndChunkTests.test_index_mini_keeps_what_the_multimessenger_index_reads) ... ok",
+      "test_store_round_trip_and_order (__main__.StoreAndChunkTests.test_store_round_trip_and_order) ... ok",
+      "test_publisher_schema_and_validator_know_the_fingerprints_file (__main__.WiringTests.test_publisher_schema_and_validator_know_the_fingerprints_file) ... ok",
+      "",
+      "======================================================================",
+      "FAIL: test_a_changed_context_forces_a_full_rebuild (__main__.EndToEndTests.test_a_changed_context_forces_a_full_rebuild)",
+      "----------------------------------------------------------------------",
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/test_ctas_release_build.py\", line 611, in test_a_changed_context_forces_a_full_rebuild",
+      "    self.assertEqual(build[\"mode\"], \"full\")",
+      "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^",
+      "AssertionError: 'incremental' != 'full'",
+      "- incremental",
+      "+ full",
+      "",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 34 tests in 35.158s",
+      "",
+      "FAILED (failures=1)"
+    ],
+    "parts": [
+      "EndToEndTests.test_a_changed_context_forces_a_full_rebuild"
+    ],
+    "reason": "promoted 2026-11-26T20:20:01Z",
+    "scope": "ctas-publish"
+  },
+  "failing_checks": [
+    "ctas.test_ctas_release_build",
+    "ctas.test_ctas_release_build"
+  ],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: FAIL  check ctas.test_ctas_release_build failed (EndToEndTests.test_a_changed_context_forces_a_full_rebuild): integrity, blocking [promoted 2026-11-26T20:20:01Z]",
+    "runner.log: FAIL  scripts/test_ctas_release_build.py failed against the generated release; nothing committed",
+    "runner.log: fallback: FAIL  check ctas.test_ctas_release_build failed: integrity, blocking [promoted 2026-11-26T20:20:01Z]",
+    "runner.log: fallback: FAIL  scripts/test_ctas_release_build.py failed against the generated release; nothing committed",
+    "runner.log: 07:42:19  phase  setup took 2s (peak memory used 0.9 of 15.6 GiB, min available 14.7 GiB, peak swap 0.0 GiB, min headroom 17.7 GiB, min free disk / 83.5 GiB, work 83.5 GiB; 1 samples)",
+    "runner.log: 07:42:19  phase  restore took 48s (peak memory used 1.2 of 15.6 GiB, min available 14.4 GiB, peak swap 0.0 GiB, min headroom 17.4 GiB, min free disk / 80.5 GiB, work 80.5 GiB; 1 samples)",
+    "runner.log: 07:42:19  phase  collect took 956s (peak memory used 1.7 of 15.6 GiB, min available 13.9 GiB, peak swap 0.0 GiB, min headroom 16.9 GiB, min free disk / 74.5 GiB, work 74.5 GiB; 32 samples)",
+    "runner.log: 07:42:19  phase  publish took 3440s (peak memory used 11.9 of 15.6 GiB, min available 3.7 GiB, peak swap 1.8 GiB, min headroom 5.9 GiB, min free disk / 66.1 GiB, work 66.1 GiB; 114 samples)",
+    "runner.log: 07:42:19  phase  retention took 81s (peak memory used 0.8 of 15.6 GiB, min available 14.8 GiB, peak swap 0.2 GiB, min headroom 17.6 GiB, min free disk / 70.3 GiB, work 70.3 GiB; 2 samples)",
+    "runner.log: 07:42:19  phase  save took 266s (peak memory used 1.1 of 15.6 GiB, min available 14.5 GiB, peak swap 0.2 GiB, min headroom 17.3 GiB, min free disk / 69.4 GiB, work 69.4 GiB; 9 samples)",
+    "runner.log: 07:42:19  phase  deploy took 1s (no sample)",
+    "publish.log: 2026-12-24 06:39:33 UTC  phase  freeze-database took 0s",
+    "publish.log: 2026-12-24 06:58:25 UTC  phase  export took 1132s",
+    "publish.log: 2026-12-24 07:02:49 UTC  phase  link-check took 264s",
+    "publish.log: 2026-12-24 07:03:00 UTC  phase  bind-link-health took 11s",
+    "publish.log: 2026-12-24 07:03:27 UTC  phase  validate-detail-pages-and-retirement took 27s",
+    "publish.log: 2026-12-24 07:06:44 UTC  phase  test_ctas_static.py took 197s",
+    "publish.log: 2026-12-24 07:06:45 UTC  phase  test_ctas_links.py took 1s",
+    "publish.log: 2026-12-24 07:06:45 UTC  phase  test_ctas_identity.py took 0s",
+    "publish.log: 2026-12-24 07:06:48 UTC  phase  test_ctas_astro_evidence.py took 3s",
+    "publish.log: 2026-12-24 07:06:48 UTC  phase  test_ctas_browser.py took 0s",
+    "publish.log: 2026-12-24 07:06:49 UTC  phase  test_ctas_chunks.py took 1s",
+    "publish.log: FAIL: test_a_changed_context_forces_a_full_rebuild (__main__.EndToEndTests.test_a_changed_context_forces_a_full_rebuild)",
+    "publish.log: FAIL  check ctas.test_ctas_release_build failed (EndToEndTests.test_a_changed_context_forces_a_full_rebuild): integrity, blocking [promoted 2026-11-26T20:20:01Z]",
+    "publish.log: 2026-12-24 07:07:25 UTC  FAIL  scripts/test_ctas_release_build.py failed against the generated release; nothing committed",
+    "publish.log: 2026-12-24 07:07:27 UTC  phase  freeze-database took 0s",
+    "publish.log: 2026-12-24 07:27:07 UTC  phase  export took 1180s",
+    "publish.log: 2026-12-24 07:31:46 UTC  phase  link-check took 279s",
+    "publish.log: 2026-12-24 07:32:01 UTC  phase  bind-link-health took 15s",
+    "publish.log: 2026-12-24 07:32:28 UTC  phase  validate-detail-pages-and-retirement took 27s",
+    "publish.log: 2026-12-24 07:35:47 UTC  phase  test_ctas_static.py took 199s",
+    "publish.log: 2026-12-24 07:35:47 UTC  phase  test_ctas_links.py took 0s",
+    "publish.log: 2026-12-24 07:35:48 UTC  phase  test_ctas_identity.py took 1s",
+    "publish.log: 2026-12-24 07:35:51 UTC  phase  test_ctas_astro_evidence.py took 3s",
+    "publish.log: 2026-12-24 07:35:51 UTC  phase  test_ctas_browser.py took 0s",
+    "publish.log: 2026-12-24 07:35:52 UTC  phase  test_ctas_chunks.py took 1s",
+    "publish.log: FAIL: test_a_changed_context_forces_a_full_rebuild (__main__.EndToEndTests.test_a_changed_context_forces_a_full_rebuild)",
+    "publish.log: FAIL  check ctas.test_ctas_release_build failed: integrity, blocking [promoted 2026-11-26T20:20:01Z]",
+    "publish.log: 2026-12-24 07:36:28 UTC  FAIL  scripts/test_ctas_release_build.py failed against the generated release; nothing committed"
+  ],
+  "note": null,
+  "outcome": "blocked",
+  "phases": [
+    {
+      "log": "runner.log",
+      "phase": "setup",
+      "seconds": 2
+    },
+    {
+      "log": "runner.log",
+      "phase": "restore",
+      "seconds": 48
+    },
+    {
+      "log": "runner.log",
+      "phase": "collect",
+      "seconds": 956
+    },
+    {
+      "log": "runner.log",
+      "phase": "publish",
+      "seconds": 3440
+    },
+    {
+      "log": "runner.log",
+      "phase": "retention",
+      "seconds": 81
+    },
+    {
+      "log": "runner.log",
+      "phase": "save",
+      "seconds": 266
+    },
+    {
+      "log": "runner.log",
+      "phase": "deploy",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "freeze-database",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "export",
+      "seconds": 1132
+    },
+    {
+      "log": "publish.log",
+      "phase": "link-check",
+      "seconds": 264
+    },
+    {
+      "log": "publish.log",
+      "phase": "bind-link-health",
+      "seconds": 11
+    },
+    {
+      "log": "publish.log",
+      "phase": "validate-detail-pages-and-retirement",
+      "seconds": 27
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_static.py",
+      "seconds": 197
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_links.py",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_identity.py",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_astro_evidence.py",
+      "seconds": 3
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_browser.py",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_chunks.py",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "freeze-database",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "export",
+      "seconds": 1180
+    },
+    {
+      "log": "publish.log",
+      "phase": "link-check",
+      "seconds": 279
+    },
+    {
+      "log": "publish.log",
+      "phase": "bind-link-health",
+      "seconds": 15
+    },
+    {
+      "log": "publish.log",
+      "phase": "validate-detail-pages-and-retirement",
+      "seconds": 27
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_static.py",
+      "seconds": 199
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_links.py",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_identity.py",
+      "seconds": 1
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_astro_evidence.py",
+      "seconds": 3
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_browser.py",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "test_ctas_chunks.py",
+      "seconds": 1
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "51525776495",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/51525776495",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "ctas-cloud.yml",
+  "written_at": "2026-12-24T07:42:19Z"
+}

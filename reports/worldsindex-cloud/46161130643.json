@@ -1,0 +1,72 @@
+{
+  "check_counts": {
+    "block": 1,
+    "pass": 0,
+    "skip": 0,
+    "warn": 0
+  },
+  "checks": [
+    {
+      "class": "integrity",
+      "id": "worldsindex.restore",
+      "mode": "block",
+      "outcome": "block",
+      "output_tail": [
+        "worldsindex_cloud_state restore: the manifest of the newest copy wi-state-20261128T144249Z.parts.json could not be downloaded; try again",
+        "WARN  manifest wi-state-20261128T144249Z.parts.json could not be downloaded (gh release download failed: release not found)"
+      ],
+      "parts": [],
+      "scope": "worldsindex-publish"
+    }
+  ],
+  "commit": "130c06b32d0d7f84cb34aceed8c1b7cd08977a38",
+  "decision": {
+    "action": "block",
+    "blocking": [
+      "worldsindex.restore"
+    ],
+    "blocking_detail": "WARN  manifest wi-state-20261128T144249Z.parts.json could not be downloaded (gh release download failed: release not found)",
+    "code_fallback": null,
+    "decided_at": "2026-11-28T15:41:44Z",
+    "explanation": "worldsindex.restore never fall back (secrets, export safety, restore safety, or builder code site code cannot change)",
+    "fallback": false,
+    "main_commit": "130c06b32d0d7f84cb34aceed8c1b7cd08977a38",
+    "reason": "not-fallback-eligible",
+    "release_commit": null,
+    "schema": "release-decision@1",
+    "scope": "worldsindex-publish",
+    "warnings": []
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "integrity",
+    "id": "worldsindex.restore",
+    "mode": "block",
+    "outcome": "block",
+    "output_tail": [
+      "worldsindex_cloud_state restore: the manifest of the newest copy wi-state-20261128T144249Z.parts.json could not be downloaded; try again",
+      "WARN  manifest wi-state-20261128T144249Z.parts.json could not be downloaded (gh release download failed: release not found)"
+    ],
+    "parts": [],
+    "reason": "baseline check (ran on real releases before the check history); no history readable",
+    "scope": "worldsindex-publish"
+  },
+  "failing_checks": [
+    "worldsindex.restore"
+  ],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: 15:41:44  FAIL  could not restore the working data"
+  ],
+  "note": null,
+  "outcome": "blocked",
+  "phases": [],
+  "run_attempt": "1",
+  "run_id": "46161130643",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/46161130643",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "worldsindex-cloud.yml",
+  "written_at": "2026-11-28T15:41:50Z"
+}
