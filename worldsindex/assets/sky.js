@@ -118,10 +118,12 @@ function hipsLayer(A, layer) {
   if (typeof make !== 'function') return layer.hips;
   try { return make(layer.hips, { name: layer.label }); } catch { return layer.hips; }
 }
+// Seen 2026-12-25 while CDS was repairing its servers: each layer waited 5 s for a mirror that no longer answers, then appeared.
+export const LAYER_WAIT = 'An image can take half a minute to appear.';
 function setLayer(A, aladin, layer, status, credit) {
   try {
     aladin.setBaseImageLayer(hipsLayer(A, layer));
-    if (credit) credit.textContent = `Background: ${layer.credit}. A blank field means the survey does not cover it.`;
+    if (credit) credit.textContent = `Background: ${layer.credit}. ${LAYER_WAIT} If the field stays blank, the survey may not cover it, or CDS may not be sending images.`;
     return true;
   } catch (error) {
     try { aladin.setBaseImageLayer(hipsLayer(A, LAYERS[0])); } catch { /* keep the current layer */ }
@@ -137,7 +139,7 @@ export function layerButtons(dec) {
 }
 function atlasToolbar(dec) {
   return `<div class="sky-tools-layers" role="group" aria-label="Background survey layer"><span>Background</span>${layerButtons(dec)}</div>` +
-    `<p class="fineprint sky-tools-credit" data-sky-credit>Background: ${esc(LAYERS[0].credit)}. Aladin Lite is CDS software (LGPL-3.0-or-later); its logo and link stay in the view.</p>`;
+    `<p class="fineprint sky-tools-credit" data-sky-credit>Background: ${esc(LAYERS[0].credit)}. Aladin Lite is CDS software (LGPL-3.0-or-later); its logo and link stay in the view. ${LAYER_WAIT}</p>`;
 }
 function bindLayerButtons(host, A, aladin, status) {
   const credit = host.querySelector('[data-sky-credit]');

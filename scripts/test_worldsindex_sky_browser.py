@@ -191,6 +191,9 @@ class SkyBrowserTests(unittest.TestCase):
         page.click("#tab-sky [data-sky-layer='ls-dr10']")
         self.assertEqual(page.evaluate("window.__aladin.layers.at(-1)"), "CDS/P/DESI-Legacy-Surveys/DR10/color")
         self.assertEqual(page.get_attribute("#tab-sky [data-sky-layer='ls-dr10']", "aria-pressed"), "true")
+        credit = page.text_content("#tab-sky [data-sky-credit]")
+        self.assertIn("can take half a minute to appear", credit)
+        self.assertNotIn("A blank field means the survey does not cover it", credit, "a slow or failed image is not a gap in the survey")
         self.assertEqual(errors, [])
         page.close()
 

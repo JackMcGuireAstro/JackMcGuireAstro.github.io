@@ -4,7 +4,7 @@ import { mountLiveSources } from './live-sources.js?v=20261226';
 import { exactMatch as exactSearchResult, findMatches as findNames, normalize, searchEntries } from './search.js?v=20261225';
 import { eccentricAnomaly } from './photometry.js?v=20261029';
 import { classifyPropertyAgreement, convertMeasurementToUnit, convertUncertaintyPair, makeExportMetadata, makePreferredValueRationale } from './science.js?v=20260831-evidence3';
-import { mountObjectSky, mountCatalogSky, refreshCatalogSky, reportProblemUrl } from './sky.js?v=20261020';
+import { mountObjectSky, mountCatalogSky, refreshCatalogSky, reportProblemUrl } from './sky.js?v=20261226';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
