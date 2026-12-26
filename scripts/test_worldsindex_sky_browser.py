@@ -382,6 +382,29 @@ class SkyBrowserTests(unittest.TestCase):
                 self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 1)
         page.close()
 
+    def test_the_first_back_after_opening_a_planet_returns_to_the_search(self):
+        page, errors = self.open("/worldsindex/")
+        view = "[document.body.dataset.activePage, new URLSearchParams(location.search).get('object'), document.title.split(' · ')[0]]"
+
+        def go(step):
+            step()
+            page.wait_for_timeout(700)
+            return page.evaluate(view)
+
+        def search(object_id):
+            page.fill("#object-search", object_id)
+            page.click(f'#search-results [data-object="{object_id}"]')
+
+        self.assertEqual(go(lambda: search("object-wasp-39-b")), ["object", "object-wasp-39-b", "WASP-39 b"])
+        self.assertEqual(go(page.go_back), ["discover", None, "WorldsIndex"], "one Back leaves the planet")
+        self.assertEqual(go(page.go_forward), ["object", "object-wasp-39-b", "WASP-39 b"])
+        go(lambda: page.click(".app-tabs [data-app-section=discover]"))
+        self.assertEqual(go(lambda: search("object-gj-436-b")), ["object", "object-gj-436-b", "GJ 436 b"])
+        self.assertEqual(go(page.go_back)[:2], ["discover", None])
+        self.assertEqual(go(page.go_back), ["object", "object-wasp-39-b", "WASP-39 b"])
+        self.assertEqual(errors, [])
+        page.close()
+
     def test_filters_do_not_hide_records_silently(self):
         objects = _catalog()["objects"]
         candidates = [o for o in objects if o["normalizedStatus"] == "CANDIDATE"]
