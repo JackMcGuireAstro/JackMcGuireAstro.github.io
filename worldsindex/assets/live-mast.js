@@ -1,6 +1,6 @@
 // Live TESS / Kepler / K2 light curves from MAST, fetched in the visitor's browser.
-// The MAST search API (/api/v0/invoke) lets web pages read it directly; the light-curve
-// FITS files do not, so they come through the site's pass-through relay (address in
+// Neither the MAST search API (/api/v0/invoke) nor the light-curve FITS files let this site's
+// pages read them directly, so both come through the site's pass-through relay (address in
 // /live-config.json). Nothing is stored by WorldsIndex.
 //
 // Lookup: the host star's TIC / KIC / EPIC number (from the catalog rows) is matched
@@ -8,6 +8,7 @@
 // identifier finds nothing, does it fall back to a 5″ cone around the catalog position.
 
 const MAST = 'https://mast.stsci.edu/api/v0/invoke';
+const SEARCH_TIMEOUT_MS = 60000;
 const DOWNLOAD = 'https://mast.stsci.edu/api/v0.1/Download/file?uri=';
 const OBSERVATION_COLUMNS = 'obsid,obs_collection,obs_id,target_name,sequence_number,t_min,t_max,provenance_name,project,t_exptime';
 const CONE_DEG = 0.0014; // ≈5″
@@ -21,13 +22,17 @@ export class LiveDataError extends Error {}
 const fail = (message) => new LiveDataError(message);
 
 async function mast(request) {
-  const body = 'request=' + encodeURIComponent(JSON.stringify({ format: 'json', pagesize: 2000, ...request }));
+  // MAST does not let this site's pages read its search API, so the search goes through the relay.
+  const relay = await relayAddress();
+  if (!relay) throw fail('The site’s relay address is not available, so MAST cannot be searched');
+  const target = MAST + '?request=' + encodeURIComponent(JSON.stringify({ format: 'json', pagesize: 2000, ...request }));
   let r;
   try {
-    r = await fetch(MAST, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    r = await fetch(relay + '/?url=' + encodeURIComponent(target), { credentials: 'omit', signal: AbortSignal.timeout(SEARCH_TIMEOUT_MS) });
   } catch {
-    throw fail('MAST’s search service could not be reached. Check your connection, or try again in a few minutes');
+    throw fail('MAST’s search service could not be reached, or did not answer in time. Check your connection, or try again in a few minutes');
   }
+  if (r.status === 400) throw fail('The site’s relay does not pass MAST searches yet (the relay needs updating)');
   if (!r.ok) throw fail(`MAST’s search service answered with an error (HTTP ${r.status}). Try again in a few minutes`);
   let json;
   try { json = await r.json(); } catch { throw fail('MAST’s search service sent an answer that is not readable'); }

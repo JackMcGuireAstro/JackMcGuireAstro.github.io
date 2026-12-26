@@ -271,3 +271,28 @@ assert.equal(matchRoute(tap("select pl_name from spectra where pl_name='x'")) &&
   globalThis.fetch = saved;
 }
 console.log("live relay: all checks passed");
+
+// MAST light-curve searches (WorldsIndex): only the three requests live-mast.js makes.
+{
+  const invoke = (request) => "https://mast.stsci.edu/api/v0/invoke?request=" + encodeURIComponent(JSON.stringify({ format: "json", pagesize: 2000, ...request }));
+  const columns = "obsid,obs_collection,obs_id,target_name,sequence_number,t_min,t_max,provenance_name,project,t_exptime";
+  const target = { paramName: "target_name", values: ["100100827", "kplr006922244"] };
+  const kind = { paramName: "dataproduct_type", values: ["timeseries"] };
+  for (const request of [
+    { service: "Mast.Caom.Filtered", params: { columns, filters: [target, kind] } },
+    { service: "Mast.Caom.Filtered.Position", params: { columns, filters: [kind], position: "24.3545, -45.6778, 0.0014" } },
+    { service: "Mast.Caom.Products", params: { obsid: "27903016,27973398" } },
+  ]) assert.ok(matchRoute(invoke(request)), "should allow " + request.service);
+  for (const request of [
+    { service: "Mast.Catalogs.Filtered.Tic", params: {} },
+    { service: "Mast.Caom.Filtered", params: { columns, filters: [kind] } },
+    { service: "Mast.Caom.Filtered", params: { columns: "*", filters: [target] } },
+    { service: "Mast.Caom.Filtered", params: { columns, filters: [target] }, extra: 1 },
+    { service: "Mast.Caom.Filtered.Position", params: { columns, filters: [kind], position: "24, -45, 5" } },
+    { service: "Mast.Caom.Products", params: { obsid: Array(51).fill("1").join(",") } },
+    { service: "Mast.Caom.Products", params: { obsid: "1;drop" } },
+    { service: "Mast.Caom.Products", params: { obsid: "1" }, pagesize: 100000 },
+  ]) assert.equal(matchRoute(invoke(request)), null, "should refuse " + JSON.stringify(request).slice(0, 80));
+  assert.equal(matchRoute("https://mast.stsci.edu/api/v0/invoke?request=notjson"), null);
+  console.log("MAST search route: checks passed");
+}

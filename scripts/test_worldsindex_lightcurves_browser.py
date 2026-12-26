@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from browser_test_net import isolate_browser  # noqa: E402  (third-party requests are blocked)
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "worldsindex" / "data" / "catalog-index.json.gz"
@@ -92,14 +92,17 @@ class LightcurveBrowserTests(unittest.TestCase):
         errors, self.mast_calls, self.relay_urls = [], [], []
         page.on("pageerror", lambda e: errors.append(str(e)))
 
-        def mast(route):
-            request = json.loads(parse_qs(route.request.post_data)["request"][0])
+        def mast(route, request):
             self.mast_calls.append(request)
             data = OBSERVATIONS if request["service"].startswith("Mast.Caom.Filtered") else PRODUCTS
             route.fulfill(status=mast_status, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"},
                           body=json.dumps({"status": "COMPLETE", "data": data}))
 
         def relay(route):
+            target = parse_qs(urlsplit(route.request.url).query).get("url", [""])[0]
+            if "/api/v0/invoke" in target:  # MAST searches go through the relay
+                mast(route, json.loads(parse_qs(urlsplit(target).query)["request"][0]))
+                return
             self.relay_urls.append(route.request.url)
             if "TAP%2Fsync" in route.request.url:  # TIC lookup in the NASA Exoplanet Archive
                 route.fulfill(status=200, headers={"Access-Control-Allow-Origin": "*"}, content_type="application/json",
@@ -111,7 +114,6 @@ class LightcurveBrowserTests(unittest.TestCase):
                           body=FITS.read_bytes() if status == 200 else "That address is not on the relay's list of public sources.\n")
 
         page.route("**/live-config.json", lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps({"relay": RELAY})))
-        page.route("https://mast.stsci.edu/api/v0/invoke", mast)
         page.route(f"{RELAY}/**", relay)
         columns = ["objectId", "name", "host", "raDeg", "decDeg", "status", "periodDays", "periodErrDays", "t0Bjd", "t0ErrDays", "durationHours",
                    "depthPpt", "hostMag", "hostMagBand", "timeSystem", "sourceId", "sourceTable", "sourceRecordId", "reference", "referenceUrl", "matchedVia"]

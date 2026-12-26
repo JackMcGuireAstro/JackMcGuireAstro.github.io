@@ -207,3 +207,23 @@ assert.match(decodeURIComponent(decodeURIComponent(tapUrl)), /select tic_id from
 assert.equal(await lookupTicByName("x' or 1=1", 'https://relay.example', async (url) => { tapUrl = url; return new Response('[]'); }), null);
 assert.match(decodeURIComponent(decodeURIComponent(tapUrl)), /pl_name = 'x'' or 1=1'/, 'quotes are escaped');
 console.log('WorldsIndex live MAST: all checks passed');
+
+// ---- searches go through the relay, and every request the client makes is on the relay's list
+{
+  const { matchRoute } = await import('../relay/worker.js');
+  const asked = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    if (String(url).endsWith('live-config.json')) return new Response(JSON.stringify({ relay: 'https://relay.example' }));
+    asked.push(new URL(url));
+    return new Response(JSON.stringify({ status: 'COMPLETE', data: asked.length === 1 ? [] : [{ obsid: 1, obs_collection: 'TESS', dataproduct_type: 'timeseries', provenance_name: 'SPOC', target_name: '25155310' }] }));
+  };
+  try { await findLightcurves({ ids: { tic: ['25155310'], kic: [], epic: [] }, ra: 24.3545, dec: -45.6778 }); }
+  finally { globalThis.fetch = real; }
+  assert.ok(asked.length >= 2, 'identifier search, then the position fallback');
+  for (const url of asked) {
+    assert.equal(url.origin, 'https://relay.example', 'nothing goes to MAST directly');
+    assert.ok(matchRoute(url.searchParams.get('url')), 'the relay allows ' + url.searchParams.get('url').slice(0, 120));
+  }
+  console.log('WorldsIndex MAST search through the relay: checks passed');
+}

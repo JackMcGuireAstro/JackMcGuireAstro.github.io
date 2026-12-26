@@ -11,7 +11,7 @@
 // address is unchanged, so its one-hour edge cache still stands between visitors and the
 // providers. The last summary per object is kept in this browser's localStorage so a later
 // visit can say what changed since the reader last looked (per-viewer convenience only).
-import {relayAddress, hostIdentifiers} from './live-mast.js?v=20261017';
+import {relayAddress, hostIdentifiers} from './live-mast.js?v=20261224';
 import {exofopTarget, adsQuery, planetNames, spectrumFileUrl, spectraPage, parseIpacTable, spectrumPoints, referenceHtml} from './live-nasa.js?v=20261017';
 
 const TAP = 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=';

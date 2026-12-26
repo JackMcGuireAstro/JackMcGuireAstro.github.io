@@ -72,6 +72,12 @@ export const ROUTES = [
     path: /^\/api\/v0\.1\/Download\/file$/,
     query: (q) => [...q.keys()].join(",") === "uri" && MAST_LIGHTCURVE.test(q.get("uri") || "") && !(q.get("uri") || "").includes(".."),
   },
+  { // MAST portal searches that find those light-curve files. MAST stopped letting other sites'
+    // pages read this API (no Access-Control-Allow-Origin for them), so the search comes here.
+    host: "mast.stsci.edu",
+    path: /^\/api\/v0\/invoke$/,
+    query: (q) => [...q.keys()].join(",") === "request" && mastSearch(q.get("request") || ""),
+  },
   { // ZTF data-release light curves from IRSA (cone search)
     host: "irsa.ipac.caltech.edu",
     path: /^\/cgi-bin\/ZTF\/nph_light_curves$/,
@@ -175,6 +181,31 @@ export function tapQuery(q, pattern, maxRadius) {
   if (!found) return false;
   const radius = found.slice(1).map(Number).find((n) => Number.isFinite(n) && n > 0 && n < 1);
   return radius === undefined || radius <= maxRadius;
+}
+
+// Only the three searches worldsindex/assets/live-mast.js makes: observations of named targets,
+// observations in a cone of at most 0.01 degrees, and the products of at most 50 observations.
+export function mastSearch(text) {
+  let body;
+  try { body = JSON.parse(text); } catch { return false; }
+  const only = (object, keys) => object !== null && typeof object === "object" && !Array.isArray(object)
+    && Object.keys(object).every((k) => keys.includes(k));
+  if (text.length > 4000 || !only(body, ["service", "format", "pagesize", "params"])) return false;
+  if (body.format !== "json" || !(Number.isInteger(body.pagesize) && body.pagesize > 0 && body.pagesize <= 2000)) return false;
+  const params = body.params;
+  if (body.service === "Mast.Caom.Products") return only(params, ["obsid"]) && /^\d{1,12}(,\d{1,12}){0,49}$/.test(params.obsid);
+  const cone = body.service === "Mast.Caom.Filtered.Position";
+  if (!cone && body.service !== "Mast.Caom.Filtered") return false;
+  if (!only(params, cone ? ["columns", "filters", "position"] : ["columns", "filters"])) return false;
+  if (!/^[a-z_]{1,30}(,[a-z_]{1,30}){0,19}$/i.test(params.columns || "") || !Array.isArray(params.filters) || params.filters.length > 4) return false;
+  const filtersOk = params.filters.every((f) => only(f, ["paramName", "values"])
+    && ["target_name", "dataproduct_type", "obs_collection"].includes(f.paramName)
+    && Array.isArray(f.values) && f.values.length > 0 && f.values.length <= 20
+    && f.values.every((v) => typeof v === "string" && /^[\w .+\-]{1,40}$/.test(v)));
+  if (!filtersOk) return false;
+  if (!cone) return params.filters.some((f) => f.paramName === "target_name");
+  const at = String(params.position || "").split(",").map((x) => x.trim()).map((x) => (x === "" ? NaN : Number(x)));
+  return at.length === 3 && at.every(Number.isFinite) && at[2] > 0 && at[2] <= 0.01;
 }
 
 export const MAST_LIGHTCURVE = new RegExp("^mast:(?:(?:TESS|Kepler|K2)/[A-Za-z0-9_\\-./]+_(?:lc|llc|slc)"

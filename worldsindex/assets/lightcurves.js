@@ -1,5 +1,5 @@
 import {finite,phase,transitFlux,transitFluxQuadratic,relativeFlux,publishedTransitParameters,foldPoints,binFolded,flattenPoints,foldedDepthPpt,inTransit,median} from './photometry.js?v=20261029';
-import {findLightcurves,loadLightcurve,relayAddress,hostIdentifiers,identifierLabel,lookupTicByName} from './live-mast.js?v=20261017';
+import {findLightcurves,loadLightcurve,relayAddress,hostIdentifiers,identifierLabel,lookupTicByName} from './live-mast.js?v=20261224';
 import {selectEphemeris,describeEphemeris,transitsBetween,propagate} from './ephemeris.js?v=20261017';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let generation=0,resizeObserver;

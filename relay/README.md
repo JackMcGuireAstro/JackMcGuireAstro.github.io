@@ -34,6 +34,7 @@ Each route is one host, one path pattern and a check on the query string (`ROUTE
 | `gsaweb.ast.cam.ac.uk/alerts/alert/<name>/lightcurve.csv` | CTAS Gaia Alerts by name | no query |
 | `gsaweb.ast.cam.ac.uk/alerts/alerts.csv` | CTAS Gaia Alerts by position (the whole public index, matched in the browser) | no query |
 | `catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/(detection|mean)` | CTAS Pan-STARRS cone | radius ≤ 0.01° |
+| `mast.stsci.edu/api/v0/invoke` | WorldsIndex light-curve search | named targets, a cone ≤ 0.01°, or products of ≤ 50 observations (`mastSearch`) |
 | `mast.stsci.edu/api/v0.1/Download/file` | WorldsIndex light curves | TESS/Kepler/K2 `_lc`/`_llc`/`_slc` FITS and TESS-SPOC light curves only |
 | `irsa.ipac.caltech.edu/cgi-bin/ZTF/nph_light_curves` | CTAS IRSA ZTF cone | `POS=CIRCLE ra dec r`, r < 1° |
 | `exofop.ipac.caltech.edu/tess/target.php` | WorldsIndex ExoFOP | `id=<TIC>` or `toi=<TOI>` with `json` |
