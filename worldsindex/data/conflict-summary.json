@@ -1,0 +1,704 @@
+{
+  "schemaName": "WorldsIndex conflict-set summary",
+  "schemaVersion": "worldsindex-conflict-summary.v1",
+  "generatedAt": "2026-12-26T08:43:10.634Z",
+  "atlasProjectionId": "sky-229dadf913e9bd9a156b",
+  "policy": {
+    "version": "worldsindex-conflict-policy.v1",
+    "sigmaThreshold": 3,
+    "relationVocabulary": [
+      "statistically-inconsistent",
+      "method-incompatible",
+      "definition-incompatible",
+      "epoch-dependent",
+      "identity-ambiguity",
+      "status-conflict",
+      "revision-or-retraction",
+      "not-yet-assessed"
+    ],
+    "selectionRule": "nasa-pscomppars-like.v1",
+    "periodMismatchFraction": 0.1,
+    "definitions": {
+      "orbital-period": "Orbital period",
+      "planet-radius": "Planet radius",
+      "mass": "True mass (reported mass, or M sin i corrected by a known inclination)",
+      "minimum-mass": "Minimum mass M sin i",
+      "mass-or-minimum-mass": "Mass as the source states it, not distinguishing mass from M sin i (OEC)",
+      "mass-radius-estimate": "Mass estimated from a mass-radius relation (a model, not a measurement)",
+      "mass-unspecified": "Mass with no stated provenance",
+      "semimajor-axis": "Orbital semi-major axis",
+      "microlensing-separation": "Star-planet separation from a microlensing solution (projected or deprojected as the paper states)",
+      "eccentricity": "Orbital eccentricity",
+      "inclination": "Orbital inclination",
+      "transit-midpoint": "Mid-transit time of one transit event",
+      "transit-duration": "Transit duration (first to fourth contact unless the source states otherwise)",
+      "transit-depth": "Transit depth",
+      "radius-ratio": "Planet-to-star radius ratio Rp/R*",
+      "impact-parameter": "Transit impact parameter",
+      "equilibrium-temperature": "Equilibrium or planet temperature as the source states it",
+      "insolation": "Insolation relative to Earth"
+    }
+  },
+  "objects": 31859,
+  "objectsWithRows": 31816,
+  "assertionRows": 677477,
+  "conflictSets": 243873,
+  "multiRowSets": 76146,
+  "setsInConflict": 4729,
+  "objectsInConflict": 3007,
+  "pairs": 2599511,
+  "pairsByRelation": {
+    "none": 1935375,
+    "not-yet-assessed": 437642,
+    "epoch-dependent": 119692,
+    "statistically-inconsistent": 77476,
+    "definition-incompatible": 18887,
+    "method-incompatible": 6733,
+    "identity-ambiguity": 3706
+  },
+  "pairsByVerdict": {
+    "consistent": 1935375,
+    "inconsistent": 77476,
+    "not-comparable": 586660
+  },
+  "setRelations": {
+    "none": 34287,
+    "not-yet-assessed": 25356,
+    "epoch-dependent": 6940,
+    "statistically-inconsistent": 4729,
+    "definition-incompatible": 2952,
+    "method-incompatible": 1689,
+    "identity-ambiguity": 193
+  },
+  "byProperty": {
+    "orbital_period": {
+      "sets": 29119,
+      "multiRowSets": 9073,
+      "inConflict": 1527,
+      "rows": 120168,
+      "byRelation": {
+        "none": 5848,
+        "not-yet-assessed": 1674,
+        "statistically-inconsistent": 1527,
+        "identity-ambiguity": 24
+      }
+    },
+    "transit_midpoint": {
+      "sets": 25944,
+      "multiRowSets": 7255,
+      "inConflict": 0,
+      "rows": 65468,
+      "byRelation": {
+        "epoch-dependent": 6940,
+        "none": 291,
+        "identity-ambiguity": 24
+      }
+    },
+    "transit_duration": {
+      "sets": 24683,
+      "multiRowSets": 5056,
+      "inConflict": 492,
+      "rows": 48526,
+      "byRelation": {
+        "statistically-inconsistent": 492,
+        "not-yet-assessed": 2838,
+        "none": 1707,
+        "identity-ambiguity": 19
+      }
+    },
+    "transit_depth": {
+      "sets": 23999,
+      "multiRowSets": 4338,
+      "inConflict": 157,
+      "rows": 42393,
+      "byRelation": {
+        "not-yet-assessed": 4135,
+        "statistically-inconsistent": 157,
+        "none": 30,
+        "identity-ambiguity": 16
+      }
+    },
+    "planet_star_radius_ratio": {
+      "sets": 5402,
+      "multiRowSets": 3903,
+      "inConflict": 614,
+      "rows": 23010,
+      "byRelation": {
+        "statistically-inconsistent": 614,
+        "none": 3021,
+        "not-yet-assessed": 251,
+        "identity-ambiguity": 17
+      }
+    },
+    "impact_parameter": {
+      "sets": 15424,
+      "multiRowSets": 5640,
+      "inConflict": 345,
+      "rows": 35162,
+      "byRelation": {
+        "none": 5078,
+        "statistically-inconsistent": 345,
+        "not-yet-assessed": 197,
+        "identity-ambiguity": 20
+      }
+    },
+    "planet_radius": {
+      "sets": 26746,
+      "multiRowSets": 7812,
+      "inConflict": 755,
+      "rows": 99581,
+      "byRelation": {
+        "none": 5729,
+        "statistically-inconsistent": 755,
+        "not-yet-assessed": 1244,
+        "method-incompatible": 60,
+        "identity-ambiguity": 24
+      }
+    },
+    "semimajor_axis": {
+      "sets": 18677,
+      "multiRowSets": 7593,
+      "inConflict": 225,
+      "rows": 52404,
+      "byRelation": {
+        "not-yet-assessed": 3756,
+        "none": 3334,
+        "statistically-inconsistent": 225,
+        "definition-incompatible": 278
+      }
+    },
+    "equilibrium_temperature": {
+      "sets": 24853,
+      "multiRowSets": 6739,
+      "inConflict": 0,
+      "rows": 50316,
+      "byRelation": {
+        "not-yet-assessed": 3850,
+        "none": 1275,
+        "method-incompatible": 1612,
+        "identity-ambiguity": 2
+      }
+    },
+    "insolation": {
+      "sets": 23075,
+      "multiRowSets": 4554,
+      "inConflict": 0,
+      "rows": 43322,
+      "byRelation": {
+        "none": 1214,
+        "not-yet-assessed": 3340
+      }
+    },
+    "inclination": {
+      "sets": 7811,
+      "multiRowSets": 4420,
+      "inConflict": 123,
+      "rows": 24230,
+      "byRelation": {
+        "not-yet-assessed": 2817,
+        "none": 1459,
+        "statistically-inconsistent": 123,
+        "identity-ambiguity": 21
+      }
+    },
+    "planet_mass": {
+      "sets": 10699,
+      "multiRowSets": 4196,
+      "inConflict": 279,
+      "rows": 24908,
+      "byRelation": {
+        "definition-incompatible": 2674,
+        "none": 1067,
+        "not-yet-assessed": 154,
+        "statistically-inconsistent": 279,
+        "identity-ambiguity": 5,
+        "method-incompatible": 17
+      }
+    },
+    "eccentricity": {
+      "sets": 7441,
+      "multiRowSets": 5567,
+      "inConflict": 212,
+      "rows": 47989,
+      "byRelation": {
+        "not-yet-assessed": 1100,
+        "none": 4234,
+        "statistically-inconsistent": 212,
+        "identity-ambiguity": 21
+      }
+    }
+  },
+  "bySource": {
+    "corot-transit-catalog": 3516,
+    "nasa-koi": 108198,
+    "exoplanet-eu": 55852,
+    "nasa-transiting-planets": 211788,
+    "gaia-planetary-transit": 428,
+    "nasa-k2": 25187,
+    "nasa-microlensing": 1705,
+    "nasa-toi": 55808,
+    "nasa-ps": 149794,
+    "nasa-pscomppars": 42243,
+    "open-exoplanet-catalogue": 22958
+  },
+  "sourcePairs": [
+    {
+      "sources": [
+        "nasa-ps",
+        "nasa-transiting-planets"
+      ],
+      "pairs": 600794,
+      "inconsistent": 21286,
+      "consistent": 537707,
+      "notComparable": 41801,
+      "byRelation": {
+        "none": 537707,
+        "not-yet-assessed": 41801,
+        "statistically-inconsistent": 21286
+      }
+    },
+    {
+      "sources": [
+        "nasa-ps",
+        "nasa-pscomppars"
+      ],
+      "pairs": 149794,
+      "inconsistent": 3413,
+      "consistent": 100879,
+      "notComparable": 45502,
+      "byRelation": {
+        "none": 100879,
+        "statistically-inconsistent": 3413,
+        "not-yet-assessed": 44766,
+        "definition-incompatible": 736
+      }
+    },
+    {
+      "sources": [
+        "exoplanet-eu",
+        "nasa-ps"
+      ],
+      "pairs": 85772,
+      "inconsistent": 2775,
+      "consistent": 64040,
+      "notComparable": 18957,
+      "byRelation": {
+        "none": 64040,
+        "not-yet-assessed": 17738,
+        "statistically-inconsistent": 2775,
+        "definition-incompatible": 1072,
+        "method-incompatible": 147
+      }
+    },
+    {
+      "sources": [
+        "nasa-pscomppars",
+        "nasa-transiting-planets"
+      ],
+      "pairs": 78470,
+      "inconsistent": 2624,
+      "consistent": 67109,
+      "notComparable": 8737,
+      "byRelation": {
+        "none": 67109,
+        "not-yet-assessed": 8737,
+        "statistically-inconsistent": 2624
+      }
+    },
+    {
+      "sources": [
+        "nasa-ps",
+        "open-exoplanet-catalogue"
+      ],
+      "pairs": 81426,
+      "inconsistent": 2495,
+      "consistent": 57238,
+      "notComparable": 21693,
+      "byRelation": {
+        "statistically-inconsistent": 2495,
+        "none": 57238,
+        "not-yet-assessed": 12872,
+        "definition-incompatible": 5096,
+        "method-incompatible": 3725
+      }
+    },
+    {
+      "sources": [
+        "exoplanet-eu",
+        "nasa-transiting-planets"
+      ],
+      "pairs": 80713,
+      "inconsistent": 2447,
+      "consistent": 59305,
+      "notComparable": 18961,
+      "byRelation": {
+        "none": 59305,
+        "statistically-inconsistent": 2447,
+        "not-yet-assessed": 9966,
+        "epoch-dependent": 8491,
+        "method-incompatible": 24,
+        "identity-ambiguity": 480
+      }
+    },
+    {
+      "sources": [
+        "nasa-transiting-planets",
+        "open-exoplanet-catalogue"
+      ],
+      "pairs": 80692,
+      "inconsistent": 2208,
+      "consistent": 53334,
+      "notComparable": 25150,
+      "byRelation": {
+        "none": 53334,
+        "not-yet-assessed": 10498,
+        "statistically-inconsistent": 2208,
+        "epoch-dependent": 14652
+      }
+    },
+    {
+      "sources": [
+        "nasa-koi",
+        "nasa-transiting-planets"
+      ],
+      "pairs": 118141,
+      "inconsistent": 2028,
+      "consistent": 71801,
+      "notComparable": 44312,
+      "byRelation": {
+        "statistically-inconsistent": 2028,
+        "none": 71801,
+        "epoch-dependent": 23296,
+        "not-yet-assessed": 21016
+      }
+    },
+    {
+      "sources": [
+        "nasa-k2",
+        "nasa-transiting-planets"
+      ],
+      "pairs": 52701,
+      "inconsistent": 1944,
+      "consistent": 31250,
+      "notComparable": 19507,
+      "byRelation": {
+        "none": 31250,
+        "not-yet-assessed": 8748,
+        "epoch-dependent": 10759,
+        "statistically-inconsistent": 1944
+      }
+    },
+    {
+      "sources": [
+        "nasa-k2",
+        "nasa-ps"
+      ],
+      "pairs": 25553,
+      "inconsistent": 1397,
+      "consistent": 19572,
+      "notComparable": 4584,
+      "byRelation": {
+        "none": 19572,
+        "not-yet-assessed": 4584,
+        "statistically-inconsistent": 1397
+      }
+    },
+    {
+      "sources": [
+        "nasa-koi",
+        "nasa-ps"
+      ],
+      "pairs": 90751,
+      "inconsistent": 1204,
+      "consistent": 58264,
+      "notComparable": 31283,
+      "byRelation": {
+        "none": 58264,
+        "not-yet-assessed": 31283,
+        "statistically-inconsistent": 1204
+      }
+    },
+    {
+      "sources": [
+        "exoplanet-eu",
+        "nasa-pscomppars"
+      ],
+      "pairs": 19593,
+      "inconsistent": 328,
+      "consistent": 16910,
+      "notComparable": 2355,
+      "byRelation": {
+        "none": 16910,
+        "definition-incompatible": 504,
+        "not-yet-assessed": 1730,
+        "method-incompatible": 121,
+        "statistically-inconsistent": 328
+      }
+    },
+    {
+      "sources": [
+        "exoplanet-eu",
+        "nasa-koi"
+      ],
+      "pairs": 17053,
+      "inconsistent": 268,
+      "consistent": 11847,
+      "notComparable": 4938,
+      "byRelation": {
+        "none": 11847,
+        "not-yet-assessed": 3023,
+        "epoch-dependent": 1911,
+        "statistically-inconsistent": 268,
+        "method-incompatible": 4
+      }
+    },
+    {
+      "sources": [
+        "exoplanet-eu",
+        "open-exoplanet-catalogue"
+      ],
+      "pairs": 16094,
+      "inconsistent": 265,
+      "consistent": 11266,
+      "notComparable": 4563,
+      "byRelation": {
+        "none": 11266,
+        "not-yet-assessed": 891,
+        "definition-incompatible": 1880,
+        "method-incompatible": 836,
+        "statistically-inconsistent": 265,
+        "epoch-dependent": 956
+      }
+    },
+    {
+      "sources": [
+        "nasa-pscomppars",
+        "open-exoplanet-catalogue"
+      ],
+      "pairs": 17575,
+      "inconsistent": 228,
+      "consistent": 11569,
+      "notComparable": 5778,
+      "byRelation": {
+        "statistically-inconsistent": 228,
+        "none": 11569,
+        "not-yet-assessed": 1864,
+        "definition-incompatible": 2370,
+        "method-incompatible": 1544
+      }
+    },
+    {
+      "sources": [
+        "exoplanet-eu",
+        "nasa-k2"
+      ],
+      "pairs": 5600,
+      "inconsistent": 214,
+      "consistent": 3510,
+      "notComparable": 1876,
+      "byRelation": {
+        "none": 3510,
+        "statistically-inconsistent": 214,
+        "epoch-dependent": 1414,
+        "not-yet-assessed": 462
+      }
+    },
+    {
+      "sources": [
+        "nasa-k2",
+        "nasa-pscomppars"
+      ],
+      "pairs": 4368,
+      "inconsistent": 204,
+      "consistent": 3717,
+      "notComparable": 447,
+      "byRelation": {
+        "none": 3717,
+        "not-yet-assessed": 447,
+        "statistically-inconsistent": 204
+      }
+    },
+    {
+      "sources": [
+        "nasa-microlensing",
+        "nasa-ps"
+      ],
+      "pairs": 6934,
+      "inconsistent": 158,
+      "consistent": 3399,
+      "notComparable": 3377,
+      "byRelation": {
+        "none": 3399,
+        "definition-incompatible": 3371,
+        "statistically-inconsistent": 158,
+        "not-yet-assessed": 6
+      }
+    },
+    {
+      "sources": [
+        "nasa-k2",
+        "open-exoplanet-catalogue"
+      ],
+      "pairs": 6295,
+      "inconsistent": 156,
+      "consistent": 4131,
+      "notComparable": 2008,
+      "byRelation": {
+        "none": 4131,
+        "epoch-dependent": 1527,
+        "statistically-inconsistent": 156,
+        "not-yet-assessed": 481
+      }
+    },
+    {
+      "sources": [
+        "nasa-koi",
+        "nasa-pscomppars"
+      ],
+      "pairs": 13476,
+      "inconsistent": 149,
+      "consistent": 8542,
+      "notComparable": 4785,
+      "byRelation": {
+        "none": 8542,
+        "not-yet-assessed": 4785,
+        "statistically-inconsistent": 149
+      }
+    },
+    {
+      "sources": [
+        "nasa-koi",
+        "open-exoplanet-catalogue"
+      ],
+      "pairs": 6851,
+      "inconsistent": 137,
+      "consistent": 4477,
+      "notComparable": 2237,
+      "byRelation": {
+        "none": 4477,
+        "not-yet-assessed": 793,
+        "epoch-dependent": 1161,
+        "method-incompatible": 283,
+        "statistically-inconsistent": 137
+      }
+    },
+    {
+      "sources": [
+        "exoplanet-eu",
+        "nasa-toi"
+      ],
+      "pairs": 929,
+      "inconsistent": 45,
+      "consistent": 494,
+      "notComparable": 390,
+      "byRelation": {
+        "none": 494,
+        "statistically-inconsistent": 45,
+        "epoch-dependent": 172,
+        "not-yet-assessed": 216,
+        "method-incompatible": 2
+      }
+    },
+    {
+      "sources": [
+        "exoplanet-eu",
+        "nasa-microlensing"
+      ],
+      "pairs": 736,
+      "inconsistent": 25,
+      "consistent": 348,
+      "notComparable": 363,
+      "byRelation": {
+        "statistically-inconsistent": 25,
+        "definition-incompatible": 358,
+        "none": 348,
+        "not-yet-assessed": 5
+      }
+    },
+    {
+      "sources": [
+        "nasa-microlensing",
+        "nasa-pscomppars"
+      ],
+      "pairs": 1578,
+      "inconsistent": 24,
+      "consistent": 775,
+      "notComparable": 779,
+      "byRelation": {
+        "none": 775,
+        "definition-incompatible": 777,
+        "statistically-inconsistent": 24,
+        "not-yet-assessed": 2
+      }
+    },
+    {
+      "sources": [
+        "nasa-toi",
+        "nasa-transiting-planets"
+      ],
+      "pairs": 481,
+      "inconsistent": 10,
+      "consistent": 299,
+      "notComparable": 172,
+      "byRelation": {
+        "not-yet-assessed": 90,
+        "none": 299,
+        "epoch-dependent": 82,
+        "statistically-inconsistent": 10
+      }
+    },
+    {
+      "sources": [
+        "nasa-microlensing",
+        "open-exoplanet-catalogue"
+      ],
+      "pairs": 732,
+      "inconsistent": 0,
+      "consistent": 0,
+      "notComparable": 732,
+      "byRelation": {
+        "definition-incompatible": 732
+      }
+    }
+  ],
+  "selections": {
+    "objects": 6488,
+    "values": 33410,
+    "byBasis": {
+      "default-solution": 23287,
+      "calculated": 6162,
+      "filled-from-publication": 3961
+    },
+    "calculatedByFormula": {
+      "teq-zero-albedo-full-redistribution.v1": 2852,
+      "insolation-stefan-boltzmann.v1": 1713,
+      "kepler-third-law.v1": 1597
+    },
+    "archiveCompositeComparisons": 32483,
+    "archiveCompositeMatches": 26287
+  },
+  "flags": {
+    "status_conflict": 239,
+    "period_mismatch": 267,
+    "fallback_merge": 330,
+    "controversial": 168
+  },
+  "statusConflicts": 239,
+  "evolution": {
+    "properties": 48709,
+    "points": 248086
+  },
+  "exceptions": {
+    "excluded-false-positive": 6825,
+    "status-conflict": 239,
+    "retracted": 113,
+    "controversial": 196,
+    "excluded-solar-system": 14
+  },
+  "identityWithheldRows": 0,
+  "solarSystemExclusion": {
+    "ruleVersion": "worldsindex-solar-system-exclusion.v1",
+    "objects": 14,
+    "note": "Counts exclude the Solar System objects left out of the atlas by the website build; the builder's own summary includes them."
+  }
+}
