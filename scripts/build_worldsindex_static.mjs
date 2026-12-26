@@ -16,6 +16,7 @@ import { buildConflictArtifacts, manifestBlock as conflictManifestBlock, INPUTS 
 import { buildDerivedArtifacts, manifestBlock as derivedManifestBlock } from './worldsindex_derived.mjs';
 import { buildObservingArtifacts } from './worldsindex_observing.mjs';
 import { excludeFromAtlas, manifestBlock as solarSystemManifestBlock } from './worldsindex_solar_system.mjs';
+import { activeNasaDirectory } from './worldsindex_nasa_snapshot.mjs';
 import { acceptGaiaDr4, gaiaDr4ManifestBlock } from './worldsindex_gaia_dr4.mjs';
 
 const siteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -203,10 +204,11 @@ function bucketFor(value) {
   return createHash('sha256').update(value).digest('hex').slice(0, 2);
 }
 
+const nasaSnapshot = `data/snapshots/nasa/${await activeNasaDirectory(sourceRoot)}`;
 const [builderAtlas, psRecords, compositeRecords, toiRecords, koiRecords, k2Records] = await Promise.all([
   loadGzipJson('public/data/sky-detections.json.gz'),
-  loadGzipJsonRecords('data/snapshots/nasa/2026-08-23-full/ps.json.gz'),
-  loadGzipJsonRecords('data/snapshots/nasa/2026-08-23-full/pscomppars.json.gz'),
+  loadGzipJsonRecords(`${nasaSnapshot}/ps.json.gz`),
+  loadGzipJsonRecords(`${nasaSnapshot}/pscomppars.json.gz`),
   loadGzipJsonRecords('data/snapshots/nasa/2026-08-23-expanded/toi.json.gz'),
   loadGzipJsonRecords('data/snapshots/nasa/2026-08-23-expanded/cumulative.json.gz'),
   loadGzipJsonRecords('data/snapshots/nasa/2026-08-23-expanded/k2pandc.json.gz'),

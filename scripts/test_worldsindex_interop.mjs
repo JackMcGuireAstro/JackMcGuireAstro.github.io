@@ -9,6 +9,9 @@ import test from 'node:test';
 import * as interop from './worldsindex_interop.mjs';
 import { atomFeed, diffReleases, feedItemsFor, jsonFeed, parseEcsv, renderChangelogMarkdown, FEED_ITEM_CAP } from './worldsindex_changelog.mjs';
 import { provenanceDocument } from './worldsindex_provenance.mjs';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 test('every registry column has a snake_case name, a supported datatype, a UCD and a description; VOUnits strings are the agreed renderings', () => {
   for (const [table, specs] of Object.entries(interop.COLUMN_REGISTRY)) {
@@ -230,4 +233,22 @@ test('PROV-JSON names the release, artifacts, atlas, sources with contract and p
   assert.ok(Object.values(document.wasGeneratedBy).some((r) => r['prov:entity'] === 'wi:release/sky-b/2026-10-19T12:00:00.000Z'));
   assert.ok(Object.values(document.used).some((r) => r['prov:entity'] === 'wi:identity-rules/identity.v3'));
   assert.deepEqual(provenanceDocument(JSON.parse(JSON.stringify({ generatedAt: '2026-10-19T12:00:00.000Z', manifest: { schemaVersion: 'v', objectCount: 1, detailRecordCount: 1 }, artifacts: {}, atlas: { projectionId: 'p', generatedAt: 'g', schemaVersion: 's', sourceSnapshots: [] }, registry: { sources: { version: 'v', entries: [] }, methods: { version: 'm' } }, sourceCoverage: null, sourceMonitor: null, identity: { rulesVersion: 'r', contract: null, pins: [] }, builder: { commit: null, version: null, name: null }, site: { commit: null, repository: null }, stateAsset: null, releaseAssets: [] }))).activity['wi:activity/static-build/2026-10-19T12:00:00.000Z'], { 'prov:type': 'wi:StaticBuild', 'prov:label': 'WorldsIndex static release build (scripts/build_worldsindex_static.mjs)', 'prov:endedAtTime': { $: '2026-10-19T12:00:00.000Z', type: 'xsd:dateTime' } }, 'absent inputs leave no keys, never placeholders');
+});
+
+test('the NASA evidence rows come from the snapshot the builder has activated, not from a fixed folder', async () => {
+  const { activeNasaDirectory, LEGACY_NASA_DIRECTORY } = await import('./worldsindex_nasa_snapshot.mjs');
+  const root = await mkdtemp(join(tmpdir(), 'wi-nasa-'));
+  try {
+    assert.equal(await activeNasaDirectory(root), LEGACY_NASA_DIRECTORY, 'a state saved before the pointer existed');
+    await mkdir(join(root, 'data/snapshots/nasa'), { recursive: true });
+    const point = (value) => writeFile(join(root, 'data/snapshots/nasa/ACTIVE.json'), JSON.stringify(value));
+    await point({ schemaVersion: 'worldsindex-active-snapshot.v1', sourceId: 'nasa', directory: '2026-12-26T0025Z-full' });
+    assert.equal(await activeNasaDirectory(root), '2026-12-26T0025Z-full');
+    await point({ schemaVersion: 'worldsindex-active-snapshot.v1', sourceId: 'nasa', directory: '../../elsewhere' });
+    await assert.rejects(activeNasaDirectory(root), /not a plain directory name/);
+    await point({ schemaVersion: 'worldsindex-active-snapshot.v1', sourceId: 'exoplanet-eu', directory: 'x' });
+    await assert.rejects(activeNasaDirectory(root), /Unsupported/);
+  } finally { await rm(root, { recursive: true, force: true }); }
+  const builder = await readFile(new URL('./build_worldsindex_static.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(builder, /snapshots\/nasa\/2026-08-23-full/, 'no fixed NASA folder in the static builder');
 });

@@ -187,6 +187,7 @@ input_fingerprint() {
   {
     for file in "$SOURCE/public/data/lightcurves/index.json" "$SOURCE/public/data/sky-detections.json.gz" "$SOURCE/public/data/sync/latest.json" \
                 "$SOURCE/public/data/conflict-summary.json" "$SOURCE/public/data/gaia-dr4.json" "$SITE/scripts/worldsindex_gaia_dr4.mjs" "$SITE/worldsindex/assets/gaia-dr4.js" "$SITE/scripts/worldsindex_conflicts.mjs" "$SITE/scripts/worldsindex_solar_system.mjs" "$SITE/scripts/worldsindex_derived.mjs" "$SITE/scripts/worldsindex_observing.mjs" "$SITE/worldsindex/assets/observe.js" "$SITE/worldsindex/assets/derived.js" "$SITE/worldsindex/assets/photometry.js" "$SITE/worldsindex/assets/compare.js" "$SITE/worldsindex/assets/status.js" "$SITE/worldsindex/status.html" \
+                "$SOURCE/data/snapshots/nasa/ACTIVE.json" "$SITE/scripts/worldsindex_nasa_snapshot.mjs" \
                 "$SOURCE/data/snapshots/exoplanet-eu/ACTIVE.json" "$SOURCE/data/atlas/release-contract.json" \
                 "$SOURCE/outputs/promotion/exoplanet-eu/latest.json" \
                 "$SITE/scripts/build_worldsindex_static.mjs" "$SITE/scripts/worldsindex_transit_ephemerides.mjs" "$SITE/worldsindex/assets/ephemeris.js" \

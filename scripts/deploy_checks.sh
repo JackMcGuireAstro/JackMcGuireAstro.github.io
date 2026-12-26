@@ -83,7 +83,7 @@ group_worldsindex_static() {
     worldsindex/assets/compare.js worldsindex/assets/derived.js worldsindex/assets/photometry.js worldsindex/assets/observe.js worldsindex/assets/gaia-dr4.js
   check worldsindex.tooling-syntax node_check scripts/build_worldsindex_static.mjs scripts/worldsindex_transit_ephemerides.mjs \
     scripts/worldsindex_interop.mjs scripts/worldsindex_changelog.mjs scripts/worldsindex_provenance.mjs scripts/worldsindex_contributions.mjs scripts/worldsindex_conflicts.mjs \
-    scripts/worldsindex_derived.mjs scripts/worldsindex_observing.mjs scripts/worldsindex_solar_system.mjs scripts/worldsindex_gaia_dr4.mjs
+    scripts/worldsindex_derived.mjs scripts/worldsindex_observing.mjs scripts/worldsindex_solar_system.mjs scripts/worldsindex_gaia_dr4.mjs scripts/worldsindex_nasa_snapshot.mjs
   check worldsindex.test_worldsindex_publisher_recovery python3 scripts/test_worldsindex_publisher_recovery.py
   check worldsindex.front.live-mast node scripts/test_worldsindex_live_mast.mjs
   check worldsindex.front.live-nasa node scripts/test_worldsindex_live_nasa.mjs
