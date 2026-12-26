@@ -16,6 +16,7 @@ from __future__ import annotations
 import contextlib
 import functools
 import gzip
+import hashlib
 import http.server
 import json
 import socket
@@ -212,6 +213,29 @@ class CompareBrowserTests(unittest.TestCase):
                 page.set_viewport_size({"width": width, "height": 800})
                 page.wait_for_timeout(250)
                 self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth"), 1)
+        page.close()
+
+    def test_the_last_planet_chosen_is_the_one_shown(self):
+        # The first planet's evidence file is slow; the second is chosen meanwhile and must stay on the page.
+        first, second = "object-kepler-11-b", "object-gj-436-b"
+        bucket = hashlib.sha256(first.encode()).hexdigest()[:2]
+        page = self.browser.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.add_init_script(f"""const real = window.fetch; window.fetch = async (...a) => {{
+            if (String(a[0]?.url || a[0]).includes('details/{bucket}.json')) await new Promise(r => setTimeout(r, 1500));
+            return real(...a); }};""")
+        page.goto(f"{self.base}/worldsindex/", wait_until="networkidle", timeout=90000)
+        for object_id in (first, second):
+            page.click(".app-tabs [data-app-section=discover]")
+            page.fill("#object-search", object_id)
+            page.click(f'#search-results [data-object="{object_id}"]')
+        page.wait_for_timeout(2500)
+        self.assertIn(f"object={second}", page.url)
+        self.assertEqual(page.text_content("#object-name"), "GJ 436 b")
+        page.click("#object-tab-provenance")
+        self.assertEqual(page.text_content("#tab-provenance strong"), second)
+        self.assertEqual(errors, [])
         page.close()
 
     def test_no_compare_tab_without_conflict_sets(self):
