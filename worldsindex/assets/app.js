@@ -1,5 +1,6 @@
 import { mountLightcurves } from './lightcurves.js?v=20261225';
 import { mountLiveSources } from './live-sources.js?v=20261224';
+import { exactMatch as exactSearchResult, findMatches as findNames, normalize, searchEntries } from './search.js?v=20261225';
 import { eccentricAnomaly } from './photometry.js?v=20261029';
 import { classifyPropertyAgreement, convertMeasurementToUnit, convertUncertaintyPair, makeExportMetadata, makePreferredValueRationale } from './science.js?v=20260831-evidence3';
 import { mountObjectSky, mountCatalogSky, refreshCatalogSky, reportProblemUrl } from './sky.js?v=20261020';
@@ -36,7 +37,6 @@ function escapeHtml(value){return String(value??'').replace(/[&<>'"]/g,(c)=>({'&
 function fmt(value,digits=6){if(value===null||value===undefined||value==='')return '—';const n=Number(value);if(!Number.isFinite(n))return escapeHtml(value);if(n===0)return '0';if(Math.abs(n)>=1e5||Math.abs(n)<1e-4)return n.toExponential(4);return n.toLocaleString(undefined,{maximumSignificantDigits:digits});}
 function fmtYear(value){if(value===null||value===undefined||value==='')return '—';const n=Number(value);return Number.isFinite(n)?String(Math.trunc(n)):'—';}
 function toast(message){const node=$('#toast');clearTimeout(toast.timer);clearTimeout(toast.clearTimer);node.textContent=message;node.removeAttribute('aria-hidden');node.classList.add('show');toast.timer=setTimeout(()=>{node.classList.remove('show');toast.clearTimer=setTimeout(()=>{node.textContent='';node.setAttribute('aria-hidden','true')},260)},2600);}
-function normalize(value){return String(value??'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
 function sourceLabel(id){return sourceNames[id]||state.registry?.sources.entries.find((entry)=>entry.id===id)?.name||id;}
 function safeHref(value){try{const url=new URL(String(value));return['https:','http:'].includes(url.protocol)?url.href:null}catch{return null}}
 function identityLabel(stateValue){return({CANONICAL:'canonical identity',RESOLVED:'resolved identity',AMBIGUOUS:'ambiguous identity',UNREVIEWED:'separate unreviewed record'})[stateValue]||String(stateValue||'identity not supplied').toLowerCase();}
@@ -151,9 +151,8 @@ function drawSky(){
 }
 function pickCanvas(event,points,canvas,maxDistance=14){const rect=canvas.getBoundingClientRect(),sx=canvas.width/rect.width,sy=canvas.height/rect.height,x=(event.clientX-rect.left)*sx,y=(event.clientY-rect.top)*sy;let best=null,bestD=Infinity;for(const point of points){const distance=Math.hypot(point.x-x,point.y-y);if(distance<bestD){best=point;bestD=distance}}return bestD<=maxDistance*Math.max(sx,sy)?best:null;}
 
-function prepareSearchIndex(){state.searchIndex=catalogObjects().map((d)=>{const name=normalize(d.name),host=normalize(d.hostName),ids=[...d.sourceObjectIds,...(d.aliases||[])].map(normalize);return{d,name,host,ids,tokens:[name,host,...ids].join(' ').split(' ')}});}
-function findMatches(rawQuery,limit=40){const query=normalize(rawQuery);if(!query)return[];const terms=query.split(' '),scored=[];for(const entry of state.searchIndex){const {d,name,host,ids,tokens}=entry;if(!(name.includes(query)||host.includes(query)||ids.some((id)=>id.includes(query))||terms.every((term)=>tokens.some((token)=>token===term||token.startsWith(term)))))continue;let score=name===query?0:ids.includes(query)?1:name.startsWith(query)?2:host===query?3:host.startsWith(query)?4:name.includes(query)?5:6;if(terms.at(-1)?.length===1&&!name.endsWith(` ${terms.at(-1)}`))score+=4;const identityRank=d.identityState==='CANONICAL'?0:d.identityState==='RESOLVED'?1:2;scored.push([score,identityRank,d])}scored.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||b[2].sourceIds.length-a[2].sourceIds.length||a[2].name.localeCompare(b[2].name));return scored.slice(0,limit).map(([, ,d])=>d);}
-function exactSearchResult(rawQuery,results){const query=normalize(rawQuery);const exact=results.filter((d)=>normalize(d.name)===query||d.sourceObjectIds.some((id)=>normalize(id)===query));return exact.length===1?exact[0]:null;}
+function prepareSearchIndex(){state.searchIndex=searchEntries(catalogObjects());}
+function findMatches(rawQuery,limit=40){return findNames(state.searchIndex,rawQuery,limit);}
 function setListboxOpen(input,box,open){box.hidden=!open;input.setAttribute('aria-expanded',String(open));if(!open)input.removeAttribute('aria-activedescendant');}
 function setActiveOption(input,box,option){box.querySelectorAll('[role="option"]').forEach((item)=>item.setAttribute('aria-selected',String(item===option)));if(option?.id)input.setAttribute('aria-activedescendant',option.id);}
 function resultButton(d,i){return`<button id="search-option-${i}" type="button" role="option" data-object="${escapeHtml(d.objectId)}" aria-selected="false"><strong>${escapeHtml(d.name)}</strong><small>${escapeHtml(d.hostName)} · ${escapeHtml(sourceLabel(d.primarySourceId))} · ${escapeHtml(identityLabel(d.identityState))}</small><span>${escapeHtml(labels[d.normalizedStatus]||d.normalizedStatus)}</span></button>`;}

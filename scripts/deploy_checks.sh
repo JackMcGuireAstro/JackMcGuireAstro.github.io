@@ -77,7 +77,7 @@ group_worldsindex_static() {
   check worldsindex.front.science node scripts/test_worldsindex_science.mjs
   check worldsindex.front.photometry node scripts/test_worldsindex_photometry.mjs
   check worldsindex.front.bls node scripts/test_worldsindex_bls.mjs
-  check worldsindex.front-syntax node_check worldsindex/assets/lightcurves.js worldsindex/assets/bls.js worldsindex/assets/bls-worker.js worldsindex/assets/transit-search.js worldsindex/assets/app.js \
+  check worldsindex.front-syntax node_check worldsindex/assets/lightcurves.js worldsindex/assets/bls.js worldsindex/assets/bls-worker.js worldsindex/assets/transit-search.js worldsindex/assets/search.js worldsindex/assets/app.js \
     worldsindex/assets/science.js worldsindex/assets/live-mast.js worldsindex/assets/live-nasa.js \
     worldsindex/assets/live-sources.js worldsindex/assets/ephemeris.js worldsindex/assets/sky.js worldsindex/assets/status.js \
     worldsindex/assets/compare.js worldsindex/assets/derived.js worldsindex/assets/photometry.js worldsindex/assets/observe.js worldsindex/assets/gaia-dr4.js
@@ -91,6 +91,7 @@ group_worldsindex_static() {
   check worldsindex.front.ephemerides node scripts/test_worldsindex_ephemerides.mjs
   check worldsindex.test_worldsindex_interop_js node --test scripts/test_worldsindex_interop.mjs
   check worldsindex.test_worldsindex_front node --test scripts/test_worldsindex_front.mjs
+  check worldsindex.front.search node --test scripts/test_worldsindex_search.mjs
   check worldsindex.test_worldsindex_compare node --test scripts/test_worldsindex_compare.mjs
   check worldsindex.test_worldsindex_derived node --test scripts/test_worldsindex_derived.mjs
   check worldsindex.test_worldsindex_observe node --test scripts/test_worldsindex_observe.mjs
