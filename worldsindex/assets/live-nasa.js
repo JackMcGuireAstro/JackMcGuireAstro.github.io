@@ -2,7 +2,7 @@
 // key on, the spectrum-file address, the IPAC table reader and readable references. The
 // live panel itself (every source, "Check all sources now", the release comparison) is
 // worldsindex/assets/live-sources.js. Nothing here is stored by WorldsIndex.
-import { escapeText } from './text.js?v=20261225a';
+import { escapeText, safeHref } from './text.js?v=20261226';
 const ARCHIVE = 'https://exoplanetarchive.ipac.caltech.edu';
 const esc = escapeText;
 
@@ -65,5 +65,5 @@ export function referenceHtml(value) {
   const label = text.replace(/<[^>]*>/g, '').trim();
   const href = /href=["']?([^"'\s>]+)/i.exec(text)?.[1] || '';
   return /^https:\/\/(ui\.adsabs\.harvard\.edu|doi\.org)\//.test(href)
-    ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
+    ? `<a href="${safeHref(href)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
 }

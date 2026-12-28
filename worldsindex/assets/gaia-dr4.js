@@ -4,7 +4,7 @@
 // data/gaia-dr4.json (scripts/worldsindex_gaia_dr4.mjs; built by the ExoNexus fail-closed adapter);
 // the browser only formats. Gaia values are shown under Gaia's column names; the only derived values
 // are the builder's unit conversions, marked "calculated". Absent data shows nothing.
-import { escapeText } from './text.js?v=20261225a';
+import { escapeText, safeHref } from './text.js?v=20261226';
 const esc = escapeText;
 const SHOWN = new Set(['AVAILABLE', 'PARTIAL']);
 const NOT_GIVEN = '<span class="muted">not given</span>';
@@ -66,7 +66,7 @@ function sourceCard(file, source, objectId) {
     parts.push(`<h4>Gaia planetary-transit candidate (<code>vari_planetary_transit</code>) <span class="consensus-badge">candidate</span></h4>${table(['<code>transit_period</code> (d)', '<code>transit_depth</code> (mmag)', '<code>transit_duration</code> (d)', '<code>transit_reference_time</code>', '<code>num_in_transit</code>'],
       [[fmt(t.transit_period, 8), fmt(t.transit_depth, 3), fmt(t.transit_duration, 3), fmt(t.transit_reference_time, 8), fmt(t.num_in_transit, 3)]])}`);
   }
-  return `<article class="gaia-dr4-source"><h4 class="gaia-dr4-designation">${esc(source.designation)} <a class="text-link" href="${esc(source.archiveQueryUrl)}" rel="noopener" target="_blank">Gaia archive row<span class="visually-hidden"> (opens in a new tab)</span> ↗</a></h4>${parts.join('')}</article>`;
+  return `<article class="gaia-dr4-source"><h4 class="gaia-dr4-designation">${esc(source.designation)} ${safeHref(source.archiveQueryUrl) ? `<a class="text-link" href="${safeHref(source.archiveQueryUrl)}" rel="noopener" target="_blank">Gaia archive row<span class="visually-hidden"> (opens in a new tab)</span> ↗</a>` : ""}</h4>${parts.join('')}</article>`;
 }
 
 /** The object's Gaia DR4 panel, or '' when the release links no DR4 source to it. */
@@ -86,7 +86,7 @@ function discoveryRow(source) {
   const hosts = source.match.hosts.length
     ? source.match.hosts.map((host) => (host.objectIds?.length ? `<button class="text-link" type="button" data-compare-open="${esc(host.objectIds[0])}">${esc(host.hostName)} ↗</button>` : esc(host.hostName))).join(', ') + (source.match.state === 'AMBIGUOUS' ? ' <span class="consensus-badge">ambiguous</span>' : '')
     : '<span class="muted">none known</span>';
-  return [`<code>${esc(source.sourceId)}</code>`, kind, period === null ? NOT_GIVEN : `${fmt(period, 6)} d${source.transit ? '' : ' <small>(orbit)</small>'}`, source.ruwe === null || source.ruwe === undefined ? NOT_GIVEN : `${fmt(source.ruwe, 3)}${source.ruweFlag ? ' ▲' : ''}`, hosts, `<a class="text-link" href="${esc(source.archiveQueryUrl)}" rel="noopener" target="_blank">row ↗</a>`];
+  return [`<code>${esc(source.sourceId)}</code>`, kind, period === null ? NOT_GIVEN : `${fmt(period, 6)} d${source.transit ? '' : ' <small>(orbit)</small>'}`, source.ruwe === null || source.ruwe === undefined ? NOT_GIVEN : `${fmt(source.ruwe, 3)}${source.ruweFlag ? ' ▲' : ''}`, hosts, `${safeHref(source.archiveQueryUrl) ? `<a class="text-link" href="${safeHref(source.archiveQueryUrl)}" rel="noopener" target="_blank">row ↗</a>` : ""}`];
 }
 
 /** The "New in Gaia DR4" list, or '' when the release has no DR4 candidates. */

@@ -1,7 +1,7 @@
 // Calculated quantities, population plots and ephemeris staleness on the planet page
 // (Framework v2, Track 3b). Everything here is read from release files built by
 // scripts/worldsindex_derived.mjs; the browser only formats and places a marker.
-import { escapeText } from './text.js?v=20261225a';
+import { escapeText, safeHref } from './text.js?v=20261226';
 const base = new URL('../data/', import.meta.url);
 const esc = escapeText;
 const shards = new Map();
@@ -72,7 +72,7 @@ function inputsCell(q, formula, block) {
 }
 function formulaCell(formula) {
   if (!formula) return '';
-  const citation = formula.citation?.url ? `<a href="${esc(formula.citation.url)}" rel="noopener">${esc(formula.citation.text)}</a>` : esc(formula.citation?.text ?? '');
+  const citation = safeHref(formula.citation?.url) ? `<a href="${safeHref(formula.citation.url)}" rel="noopener">${esc(formula.citation.text)}</a>` : esc(formula.citation?.text ?? '');
   return `<details><summary>Formula</summary><p><code>${esc(formula.formula)}</code></p><p class="fineprint">${citation} · <code>${esc(formula.id)}</code></p></details>`;
 }
 

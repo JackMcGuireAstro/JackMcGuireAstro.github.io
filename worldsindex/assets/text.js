@@ -11,6 +11,11 @@ export function plainText(value) {
     decimal ? letter(Number(decimal), whole) : hex ? letter(parseInt(hex, 16), whole) : NAMED.get(name) ?? whole));
 }
 // The same text made safe inside HTML. Decoding comes first, so a decoded "<" is escaped like any other.
+// A link address from catalogue text: only http and https, escaped for an attribute; anything else gives null
+// and the caller shows plain text (review C item 6: a javascript: address in a reference field would otherwise become a link).
+export function safeHref(value) {
+  try { const url = new URL(plainText(value)); return ['https:', 'http:'].includes(url.protocol) ? escapeText(url.href) : null; } catch { return null; }
+}
 export function escapeText(value) {
   return plainText(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }

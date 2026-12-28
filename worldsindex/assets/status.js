@@ -10,7 +10,7 @@
  * Nothing here is fetched from a provider and nothing about the reader is stored.
  */
 
-import { escapeText } from './text.js?v=20261225a';
+import { escapeText, safeHref } from './text.js?v=20261226';
 const esc = escapeText;
 const n = (value) => (value === null || value === undefined ? '—' : Number(value).toLocaleString());
 const when = (value) => {
@@ -112,7 +112,7 @@ function renderRelease(manifest, provenance, marker) {
     `<tr><td>Builder commit</td><td><code>${esc(builderCommit || '—')}</code></td></tr><tr><td>Site commit</td><td><code>${esc(siteCommit || '—')}</code></td></tr>` +
     `<tr><td>Changelog</td><td>${manifest.changelog ? `${manifest.changelog.comparable ? `compared with the previous release ${esc(manifest.changelog.previousReleaseCommit || '')}` : 'not comparable with a previous release'} · <a href="data/changelog.md">changelog.md</a> · <a href="data/changelog.json">changelog.json</a>` : 'not published'}</td></tr>` +
     `</tbody></table></div>`);
-  set('cloud-run', `<p class="table-summary">${esc(cloudRunSummary(marker))}${marker?.run_url ? ` <a href="${esc(marker.run_url)}" rel="noopener">Run log ↗</a>` : ''}</p>`);
+  set('cloud-run', `<p class="table-summary">${esc(cloudRunSummary(marker))}${safeHref(marker?.run_url) ? ` <a href="${safeHref(marker.run_url)}" rel="noopener">Run log ↗</a>` : ''}</p>`);
 }
 
 function renderSources(coverage, registry) {
@@ -152,8 +152,8 @@ function renderMachine(manifest, exportsIndex, bulk, changelog, provenance) {
   set('exports-table', `<p class="table-summary">${tables.length ? `${tables.length} export tables (ECSV 1.0 and VOTable 1.5, gzip) with ${n(tables.reduce((sum, [, table]) => sum + Number(table.rows || 0), 0))} rows in all; every column carries a datatype, UCD, VOUnits unit and description in <a href="data/exports/index.json">exports/index.json</a>.` : 'No exports index is published with this release.'}</p>` +
     (tables.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Export tables"><table><thead><tr><th>Table</th><th>Rows</th><th>Columns</th><th>ECSV</th><th>VOTable</th><th>Description</th></tr></thead><tbody>${tables.map(([name, table]) => `<tr><td><code>${esc(name)}</code></td><td>${n(table.rows)}</td><td>${n(table.columns?.length)}</td><td><a href="data/${esc(table.files?.ecsv?.path)}">${esc(table.files?.ecsv?.path?.split('/').pop())}</a><small>${n(table.files?.ecsv?.bytes)} bytes</small></td><td><a href="data/${esc(table.files?.votable?.path)}">${esc(table.files?.votable?.path?.split('/').pop())}</a><small>${n(table.files?.votable?.bytes)} bytes</small></td><td>${esc(table.description || '')}</td></tr>`).join('')}</tbody></table></div>` : ''));
   const assets = bulk?.assets || [];
-  set('bulk-table', `<p class="table-summary">${bulk ? (assets.length ? `${assets.length} VOParquet asset${assets.length === 1 ? '' : 's'} on the rolling GitHub Release <a href="${esc(bulk.releaseUrl)}" rel="noopener">${esc(bulk.releaseTag)}</a>; verify the SHA-256 after download because an asset can lag the Pages release by one cycle.` : `No VOParquet asset in this release: ${esc(bulk.unavailableReason || 'reason not stated')}.`) : 'No bulk-downloads.json is published with this release.'}</p>` +
-    (assets.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Bulk download assets"><table><thead><tr><th>Asset</th><th>Table</th><th>Rows</th><th>Bytes</th><th>SHA-256</th></tr></thead><tbody>${assets.map((asset) => `<tr><td><a href="${esc(asset.downloadUrl)}" rel="noopener">${esc(asset.name)}</a></td><td><code>${esc(asset.table)}</code></td><td>${n(asset.rows)}</td><td>${n(asset.bytes)}</td><td><code>${esc(asset.sha256)}</code></td></tr>`).join('')}</tbody></table></div>` : ''));
+  set('bulk-table', `<p class="table-summary">${bulk ? (assets.length ? `${assets.length} VOParquet asset${assets.length === 1 ? '' : 's'} on the rolling GitHub Release <a href="${safeHref(bulk.releaseUrl) || "#"}" rel="noopener">${esc(bulk.releaseTag)}</a>; verify the SHA-256 after download because an asset can lag the Pages release by one cycle.` : `No VOParquet asset in this release: ${esc(bulk.unavailableReason || 'reason not stated')}.`) : 'No bulk-downloads.json is published with this release.'}</p>` +
+    (assets.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Bulk download assets"><table><thead><tr><th>Asset</th><th>Table</th><th>Rows</th><th>Bytes</th><th>SHA-256</th></tr></thead><tbody>${assets.map((asset) => `<tr><td>${safeHref(asset.downloadUrl) ? `<a href="${safeHref(asset.downloadUrl)}" rel="noopener">${esc(asset.name)}</a>` : esc(asset.name)}</td><td><code>${esc(asset.table)}</code></td><td>${n(asset.rows)}</td><td>${n(asset.bytes)}</td><td><code>${esc(asset.sha256)}</code></td></tr>`).join('')}</tbody></table></div>` : ''));
   const summary = changelog?.summary || manifest?.changelog?.summary || null;
   set('changelog-summary', `<p class="table-summary">${changelog ? (changelog.comparable ? `Compared with the previous published release${changelog.previousRelease?.generatedAt ? ` of ${esc(changelog.previousRelease.generatedAt)}` : ''}: ${esc(Object.entries(summary || {}).filter(([, value]) => typeof value === 'number' && value > 0).map(([key, value]) => `${n(value)} ${key.replace(/([A-Z])/g, ' $1').toLowerCase()}`).join(', ') || 'no counted change')}.` : `Not comparable with a previous release${changelog.reason ? `: ${esc(changelog.reason)}` : ''}.`) : 'No changelog is published with this release.'} <a href="data/changelog.md">Read the changelog</a> · <a href="data/feed.json">JSON Feed</a> · <a href="data/feed.xml">Atom</a>.</p>`);
   const artifactCount = provenance?.entity ? Object.keys(provenance.entity).length : null;

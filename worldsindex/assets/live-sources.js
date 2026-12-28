@@ -11,7 +11,7 @@
 // address is unchanged, so its one-hour edge cache still stands between visitors and the
 // providers. The last summary per object is kept in this browser's localStorage so a later
 // visit can say what changed since the reader last looked (per-viewer convenience only).
-import { escapeText } from './text.js?v=20261225a';
+import { escapeText, safeHref } from './text.js?v=20261226';
 import {relayAddress, hostIdentifiers} from './live-mast.js?v=20261224';
 import {exofopTarget, adsQuery, planetNames, spectrumFileUrl, spectraPage, parseIpacTable, spectrumPoints, referenceHtml} from './live-nasa.js?v=20261017';
 
@@ -389,7 +389,7 @@ export function rowHtml(spec, result, base, seen) {
   else if (result.status === 'pending') body = '<span class="live-state">checking…</span>';
   else {
     const cmp = result.comparison || {state: 'unknown', text: ''}, changed = changeSinceSeen(result, seen);
-    const link = result.link === '?' ? '<button type="button" class="text-link" data-live-goto="lightcurves">open the Light curves tab</button>' : result.link ? `<a href="${esc(result.link)}" target="_blank" rel="noopener">open at source ↗</a>` : '';
+    const link = result.link === '?' ? '<button type="button" class="text-link" data-live-goto="lightcurves">open the Light curves tab</button>' : safeHref(result.link) ? `<a href="${safeHref(result.link)}" target="_blank" rel="noopener">open at source ↗</a>` : '';
     body = `<span class="live-state">${esc(summaryText(result))}</span>${result.how ? ` <small>(${esc(result.how)})</small>` : ''} ${link}` +
       (cmp.state === 'new' ? ` <mark class="live-new">New since the release: ${esc(cmp.text)}</mark>` : cmp.text ? ` <small class="live-same">${esc(cmp.text)}</small>` : '') +
       (changed ? ` <mark class="live-changed">${esc(changed)}</mark>` : '') +
@@ -433,7 +433,7 @@ export function extrasHtml(result) {
   const ml = by['nasa-ml'];
   if (ml?.status === 'ok') html += '<h4>Microlensing solutions (NASA Exoplanet Archive)</h4>' + table(ml.rows.slice(0, 12), Object.keys(ml.rows[0]).filter(k => !/^(rowupdate|pl_pubdate|releasedate|htmlparam)/.test(k)).slice(0, 18));
   const fop = by.exofop;
-  if (fop?.status === 'ok' || fop?.status === 'none') html += `<h4>ExoFOP-TESS</h4><p>${esc(fop.star || '')}${fop.items?.length ? ` <span class="muted">${esc(fop.items.join(' · '))}</span>` : ''} <a href="${esc(fop.link)}" target="_blank" rel="noopener">Open the full ExoFOP page ↗</a></p>`;
+  if (fop?.status === 'ok' || fop?.status === 'none') html += `<h4>ExoFOP-TESS</h4><p>${esc(fop.star || '')}${fop.items?.length ? ` <span class="muted">${esc(fop.items.join(' · '))}</span>` : ''} ${safeHref(fop.link) ? `<a href="${safeHref(fop.link)}" target="_blank" rel="noopener">Open the full ExoFOP page ↗</a>` : ""}</p>`;
   const ads = by.ads;
   if (ads?.status === 'ok') html += `<h4>Papers (NASA ADS)</h4><ol class="live-papers">${ads.rows.map(d => `<li><a href="https://ui.adsabs.harvard.edu/abs/${encodeURIComponent(d.bibcode)}/abstract" target="_blank" rel="noopener">${esc((d.title || [d.bibcode])[0])}</a> <small class="muted">${esc([(d.author || []).slice(0, 3).join('; ') + ((d.author || []).length > 3 ? ' et al.' : ''), d.pubdate, d.doctype].filter(Boolean).join(' · '))}</small></li>`).join('')}</ol><p class="fineprint">ADS full-text search for ${esc(ads.query)}; a match means the name appears in the paper.</p>`;
   if (!result.relay) html += '<p class="muted">The NASA Exoplanet Archive tables, ExoFOP, VizieR and ADS need the site’s live-data relay, which is not configured yet; SIMBAD was asked directly.</p>';

@@ -25,7 +25,7 @@
  * Objects without coordinates (nine in the 2026-10 releases) get no panel: the tab stays hidden.
  */
 
-import { escapeText } from './text.js?v=20261225a';
+import { escapeText } from './text.js?v=20261226';
 export const ALADIN_VERSION = '3.6.1';
 const ALADIN_CDN = 'https://aladin.cds.unistra.fr/AladinLite/api/v3/';
 export const ALADIN_URL = `${ALADIN_CDN}${ALADIN_VERSION}/aladin.js`;

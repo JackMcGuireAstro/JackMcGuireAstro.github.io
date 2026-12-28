@@ -15,7 +15,7 @@
  * with its table. Nothing here is fetched from a provider, and nothing about the visitor is kept.
  */
 
-import { escapeText, plainText } from './text.js?v=20261225a';
+import { escapeText, plainText, safeHref } from './text.js?v=20261226';
 export const EXPORT_SCHEMA_VERSION = 'worldsindex-compare-export.v1';
 export const SELECTION_LABEL = 'selection, not a measurement';
 
@@ -141,7 +141,7 @@ function epochText(block, row) {
 function sourceCell(product, row) {
   const record = recordOf(product, row);
   const ref = referenceOf(product, record);
-  const refHtml = ref ? (ref.url ? `<a href="${esc(ref.url)}" rel="noopener" target="_blank">${esc(ref.bibcode || ref.label)}</a>${ref.bibcode && ref.label && ref.label !== ref.bibcode ? ` <span class="muted">${esc(ref.label)}</span>` : ''}` : esc(ref.label)) : '<span class="muted">no reference stated</span>';
+  const refHtml = ref ? (safeHref(ref.url) ? `<a href="${safeHref(ref.url)}" rel="noopener" target="_blank">${esc(ref.bibcode || ref.label)}</a>${ref.bibcode && ref.label && ref.label !== ref.bibcode ? ` <span class="muted">${esc(ref.label)}</span>` : ''}` : esc(ref.label)) : '<span class="muted">no reference stated</span>';
   return `<strong>${esc(sourceName(record.sourceId))}</strong><br>${refHtml}${record.published ? ` · published ${esc(record.published)}` : ''}<br><code>${esc(record.sourceRecordId)}</code> <span class="muted">${esc(row.field)}</span>`;
 }
 export function originalText(row) {
@@ -232,7 +232,7 @@ function evolutionHtml(product, block, units) {
     const unit = points[0].unit;
     const what = block.code === 'planet_mass' ? `${block.label.replace(' (all mass definitions)', '')}: ${DEFINITION_WORDS[evolution.definitionCode] || evolution.definitionCode}` : block.label;
     const label = `${what} by publication date, ${points.length} publications from ${points[0].date} to ${points[points.length - 1].date}${unit ? `, in ${unit}` : ''}. Circles are measurements with error bars; downward triangles are upper limits, upward triangles lower limits.`;
-    const rows = points.map((p) => `<tr><td>${esc(p.date)}</td><td>${p.limit === 'UPPER_LIMIT' ? '≤ ' : p.limit === 'LOWER_LIMIT' ? '≥ ' : ''}${esc(fmt(p.value))}${unit ? ` ${esc(unit)}` : ''}${p.limit !== 'NONE' ? ` (${esc(p.limit.replace('_', ' ').toLowerCase())})` : ''}</td><td>${p.errPlus === null && p.errMinus === null ? '—' : `+${esc(fmt(p.errPlus, 3))} / −${esc(fmt(p.errMinus, 3))}`}</td><td>${p.reference?.url ? `<a href="${esc(p.reference.url)}" rel="noopener" target="_blank">${esc(p.reference.bibcode || p.reference.label)}</a>` : esc(p.reference?.label || '—')}</td><td>${esc(sourceName(p.sourceId))}</td></tr>`).join('');
+    const rows = points.map((p) => `<tr><td>${esc(p.date)}</td><td>${p.limit === 'UPPER_LIMIT' ? '≤ ' : p.limit === 'LOWER_LIMIT' ? '≥ ' : ''}${esc(fmt(p.value))}${unit ? ` ${esc(unit)}` : ''}${p.limit !== 'NONE' ? ` (${esc(p.limit.replace('_', ' ').toLowerCase())})` : ''}</td><td>${p.errPlus === null && p.errMinus === null ? '—' : `+${esc(fmt(p.errPlus, 3))} / −${esc(fmt(p.errMinus, 3))}`}</td><td>${safeHref(p.reference?.url) ? `<a href="${safeHref(p.reference.url)}" rel="noopener" target="_blank">${esc(p.reference.bibcode || p.reference.label)}</a>` : esc(p.reference?.label || '—')}</td><td>${esc(sourceName(p.sourceId))}</td></tr>`).join('');
     return `<figure class="evolution" data-evolution="${esc(block.code)}:${esc(evolution.definitionCode)}"><figcaption>Time evolution: ${esc(what)}</figcaption>${evolutionSvg(points, label)}<details class="plot-table-fallback"><summary>Time-evolution table (${points.length} publications)</summary><div class="table-wrap" tabindex="0" role="region" aria-label="${esc(what)} by publication date"><table><caption class="visually-hidden">${esc(what)} by publication date</caption><thead><tr><th scope="col">Published</th><th scope="col">Value</th><th scope="col">Uncertainty</th><th scope="col">Reference</th><th scope="col">Source</th></tr></thead><tbody>${rows}</tbody></table></div></details></figure>`;
   }).join('');
 }

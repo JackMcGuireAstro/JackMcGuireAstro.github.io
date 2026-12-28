@@ -1,4 +1,4 @@
-import { escapeText, plainText } from './text.js?v=20261225a';
+import { escapeText, plainText } from './text.js?v=20261226';
 import { mountLightcurves } from './lightcurves.js?v=20261225';
 import { mountLiveSources } from './live-sources.js?v=20261226';
 import { exactMatch as exactSearchResult, findMatches as findNames, normalize, searchEntries } from './search.js?v=20261225';
@@ -39,7 +39,7 @@ function fmt(value,digits=6){if(value===null||value===undefined||value==='')retu
 function fmtYear(value){if(value===null||value===undefined||value==='')return '—';const n=Number(value);return Number.isFinite(n)?String(Math.trunc(n)):'—';}
 function toast(message){const node=$('#toast');clearTimeout(toast.timer);clearTimeout(toast.clearTimer);node.textContent=message;node.removeAttribute('aria-hidden');node.classList.add('show');toast.timer=setTimeout(()=>{node.classList.remove('show');toast.clearTimer=setTimeout(()=>{node.textContent='';node.setAttribute('aria-hidden','true')},260)},2600);}
 function sourceLabel(id){return sourceNames[id]||state.registry?.sources.entries.find((entry)=>entry.id===id)?.name||id;}
-function safeHref(value){try{const url=new URL(String(value));return['https:','http:'].includes(url.protocol)?url.href:null}catch{return null}}
+function safeHref(value){try{const url=new URL(plainText(value));return['https:','http:'].includes(url.protocol)?url.href:null}catch{return null}}
 function identityLabel(stateValue){return({CANONICAL:'canonical identity',RESOLVED:'resolved identity',AMBIGUOUS:'ambiguous identity',UNREVIEWED:'separate unreviewed record'})[stateValue]||String(stateValue||'identity not supplied').toLowerCase();}
 function normalizedLimitType(value){const normalized=String(value??'NONE').trim().toUpperCase().replaceAll('-','_').replaceAll(' ','_');if(['LOWER','LOWER_LIMIT'].includes(normalized))return'LOWER_LIMIT';if(['UPPER','UPPER_LIMIT'].includes(normalized))return'UPPER_LIMIT';if(['NONE','MEASUREMENT','NOT_A_LIMIT',''].includes(normalized))return'NONE';return'UNKNOWN_LIMIT';}
 function limitPrefix(value){return normalizedLimitType(value?.limitType)==='LOWER_LIMIT'?'≥ ':normalizedLimitType(value?.limitType)==='UPPER_LIMIT'?'≤ ':normalizedLimitType(value?.limitType)==='UNKNOWN_LIMIT'?'limit ':'';}

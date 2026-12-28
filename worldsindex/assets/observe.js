@@ -4,7 +4,7 @@
 // ephemeris uncertainty; iCal and CSV export. The same functions build the release's
 // precomputed 30-night list for WIRO and Red Buttes (scripts/worldsindex_observing.mjs).
 // No DOM below the "page" section, no network: it runs the same in Node and in the browser.
-import { escapeText } from './text.js?v=20261225a';
+import { escapeText, safeHref } from './text.js?v=20261226';
 import { julianDate, sunPosition, moonPosition, moonIllumination, separationDeg, altitudeDeg, airmass,
   utcMsToBjdTdb, bjdTdbToUtcMs, localSiderealDeg } from '../../tonight/astro.js?v=20261004';
 import { transitsBetween } from './ephemeris.js?v=20261017';
@@ -203,7 +203,7 @@ export async function mountObserve(panel, object) {
     `<label>Baseline (min) <input name="pad" type="number" min="0" max="240" step="5" value="30"></label>` +
     `<label>+ k × σ <select name="k"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>` +
     `<label class="observe-check"><input name="phases" type="checkbox"> secondary eclipse and quadratures</label></form>` +
-    `<div data-observe-result role="status" aria-live="polite"></div><p class="fineprint">${esc(RULE)} Links: ${externalLinks(eph).map((l) => `<a href="${esc(l.href)}" rel="noopener">${esc(l.label)}</a>`).join(' · ')}.</p>`;
+    `<div data-observe-result role="status" aria-live="polite"></div><p class="fineprint">${esc(RULE)} Links: ${externalLinks(eph).map((l) => (safeHref(l.href) ? `<a href="${safeHref(l.href)}" rel="noopener">${esc(l.label)}</a>` : esc(l.label))).join(' · ')}.</p>`;
   const form = section.querySelector('[data-observe-form]'), out = section.querySelector('[data-observe-result]');
   const draw = () => {
     const f = new FormData(form), site = sites.find((s) => s.id === f.get('site')) || sites[0];

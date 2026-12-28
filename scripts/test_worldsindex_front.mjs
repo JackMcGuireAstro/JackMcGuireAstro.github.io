@@ -8,7 +8,7 @@ import test from 'node:test';
 
 import * as sky from '../worldsindex/assets/sky.js';
 import * as status from '../worldsindex/assets/status.js';
-import { escapeText, plainText } from '../worldsindex/assets/text.js';
+import { escapeText, plainText, safeHref } from '../worldsindex/assets/text.js';
 import { acceptSourceContributions, CONTRIBUTIONS_SCHEMA_VERSIONS, describeSourceContributions } from './worldsindex_contributions.mjs';
 
 const hd = { objectId: 'object-hd-209458-b', name: 'HD 209458 b', hostName: 'HD 209458', raDeg: 330.7950219, decDeg: 18.8842419, normalizedStatus: 'CONFIRMED', methodCode: 'primary-transit-photometry', discoveryYear: 1999,
@@ -165,4 +165,19 @@ test('source contributions: v1 and v2 are accepted for the matching projection, 
   assert.deepEqual(acceptSourceContributions(v2, 'sky-other'), { contributions: null, reason: 'built for atlas projection sky-4beebdb335a3be47a24e, this release is sky-other' });
   assert.deepEqual(acceptSourceContributions({ schemaVersion: 'worldsindex-source-contributions.v2', atlasProjectionId: 'p' }, 'p'), { contributions: null, reason: 'objects or sources block missing' });
   assert.deepEqual(acceptSourceContributions(null, 'p'), { contributions: null, reason: null });
+});
+
+test('a link address from catalogue text becomes a link only when it is http or https; no page builds a link from a raw catalogue address', async () => {
+  assert.equal(safeHref('https://ui.adsabs.harvard.edu/abs/2017A&A...602A.107B/abstract'), 'https://ui.adsabs.harvard.edu/abs/2017A&amp;A...602A.107B/abstract');
+  assert.equal(safeHref('http://x.example/a'), 'http://x.example/a');
+  for (const bad of ['javascript:alert(1)', 'JavaScript:alert(1)', 'data:text/html,hi', 'vbscript:x', '', null, undefined, 'not a url', 'file:///etc/passwd']) assert.equal(safeHref(bad), null, String(bad));
+  assert.equal(safeHref('https://x.example/?a=1"onmouseover="alert(1)'), 'https://x.example/?a=1%22onmouseover=%22alert(1)', 'quotes cannot close the attribute');
+  assert.equal(safeHref('https://x.example/&amp;'), 'https://x.example/&amp;', 'a catalogue address written with codes is decoded once, then escaped once');
+  const { readFile, readdir } = await import('node:fs/promises');
+  const dir = new URL('../worldsindex/assets/', import.meta.url);
+  for (const name of (await readdir(dir)).filter((f) => f.endsWith('.js'))) {
+    const code = await readFile(new URL(name, dir), 'utf8');
+    // every href built from a value named url or link (catalogue text) goes through safeHref
+    for (const m of code.matchAll(/href="\$\{esc(?:apeText)?\(([^)]*)\)\}/g)) assert.ok(!/(url|link)\b/i.test(m[1]) || /(votable|fallback)Href|ObjectURL/.test(m[1]), `${name}: href built from ${m[1]} without safeHref`); // a blob or release address the page made itself is not catalogue text
+  }
 });
