@@ -39,3 +39,21 @@ export function smoothVariation(data, peak, divisors = [2, 3]) {
   for (const d of divisors) { const v = waveVariance(t, y, w, peak.period / d); if (v > wave) { wave = v; divisor = d; } }
   return { smooth: wave > box, divisor, wave, box };
 }
+
+// Seen in R0010 (TIC 161687211, sector 78): one drop to 55% brightness beat a real 2.5% dip in every
+// box it fitted. A repeating dip should be carried by several events of similar depth. For the strongest
+// peak, the mean drop of each transit event is measured; if one event holds most of the box's signal
+// (its share of the summed drop is above `share`) the peak is called a single event, not a repeat.
+export function singleEvent(data, peak, { share = 0.6 } = {}) {
+  const { t, y, w, start } = data, middle = peak.epoch - start, half = peak.durationDays / 2;
+  const events = new Map();
+  for (let i = 0; i < t.length; i++) {
+    const k = Math.round((t[i] - middle) / peak.period);
+    if (Math.abs(t[i] - middle - k * peak.period) > half) continue;
+    const e = events.get(k) || { drop: 0, weight: 0, n: 0 }; e.drop += -y[i] * w[i]; e.weight += w[i]; e.n += 1; events.set(k, e);
+  }
+  const drops = [...events.values()].filter((e) => e.n > 0).map((e) => Math.max(0, e.drop)).sort((a, b) => b - a);
+  const total = drops.reduce((a, b) => a + b, 0);
+  const top = total > 0 ? drops[0] / total : 0;
+  return { single: drops.length < 2 || top > share, events: drops.length, topShare: top };
+}

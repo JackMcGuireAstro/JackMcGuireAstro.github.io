@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { searchBls, periodGrid, prepare, MAX_PERIODS } from '../worldsindex/assets/bls.js';
-import { searchable, smoothVariation } from '../worldsindex/assets/transit-search.js';
+import { searchable, smoothVariation, singleEvent } from '../worldsindex/assets/transit-search.js';
 
 // Deterministic Gaussian noise (mulberry32 + Box-Muller).
 const random = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
@@ -55,3 +55,19 @@ for (const divisor of [2, 3]) {
   assert.deepEqual([verdict.smooth, verdict.divisor], [true, divisor]);
 }
 console.log('WorldsIndex box least squares: all checks passed');
+
+// One deep drop is told from a repeating dip (R0010, item 10: a 45% drop in one sector beat a 2.5% transit).
+{
+  const repeat = series({ period: 3.217, epoch: 2459001.3, duration: 0.12, depth: 0.004 });
+  const r1 = searchBls(repeat); const v1 = singleEvent(prepare(repeat), r1.peaks[0]);
+  assert.equal(v1.single, false, `a real repeating dip is not a single event (${v1.events} events, top share ${v1.topShare.toFixed(2)})`);
+  assert.ok(v1.events >= 7);
+  const glitch = series({ period: 3, epoch: 0, duration: 0.1, depth: 0 }).map(([t, f, e]) => [t, t > 2459010 && t < 2459010.08 ? f - 0.45 : f, e]);
+  const r2 = searchBls(glitch); const v2 = singleEvent(prepare(glitch), r2.peaks[0]);
+  assert.equal(v2.single, true, `one deep drop is called a single event (top share ${v2.topShare.toFixed(2)})`);
+  const both = repeat.map(([t, f, e]) => [t, t > 2459010 && t < 2459010.08 ? f - 0.45 : f, e]);
+  const r3 = searchBls(both); const v3 = singleEvent(prepare(both), r3.peaks[0]);
+  assert.ok(!(Math.abs(r3.peaks[0].period / 3.217 - 1) < 0.01) || !v3.single, 'if the search still finds the true period it is not flagged');
+  if (Math.abs(r3.peaks[0].period / 3.217 - 1) >= 0.01) assert.equal(v3.single, true, 'when the glitch wins, the page says so');
+}
+console.log('single event: checks passed');

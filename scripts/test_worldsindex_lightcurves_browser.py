@@ -169,7 +169,7 @@ class LightcurveBrowserTests(unittest.TestCase):
             page, errors = self.open()
             answer = {"result": {"state": "SEARCHED", "trialPeriods": 10, "minPeriod": 0.5, "maxPeriod": 12, "n": 532, "peaks": [
                 {"period": 0.8, "sde": 7.5, "depth": 0.01, "durationDays": 0.1, "epoch": 2458843.0, "harmonicOf": None}]},
-                "smooth": {"smooth": smooth, "divisor": 2}}
+                "smooth": {"smooth": smooth, "divisor": 2}, "single": {"single": not smooth, "events": 3, "topShare": 0.81}}
             page.route("**/bls-worker.js*", lambda route: route.fulfill(status=200, content_type="text/javascript",
                        body=f"self.onmessage = () => self.postMessage({json.dumps(answer)});"))
             self.load_first(page)
@@ -177,6 +177,10 @@ class LightcurveBrowserTests(unittest.TestCase):
             page.wait_for_selector("#lc-search-caution", timeout=20000)
             self.assertIn("more often a variable star or an eclipsing binary than a planet", page.text_content("#lc-search-caution"))
             self.assertEqual(page.locator("#lc-search-smooth").count(), int(smooth))
+            self.assertIn("What noise alone gives: on 103 TESS stars", page.text_content("#lc-search-noise"))
+            self.assertEqual(page.locator("#lc-search-single").count(), int(not smooth))
+            if not smooth:
+                self.assertIn("One of its 3 transit windows holds 81% of the drop", page.text_content("#lc-search-single"))
             if smooth:
                 self.assertIn("A wave at half its period (0.40000 d)", page.text_content("#lc-search-smooth"))
             self.assertEqual(errors, [])
