@@ -16,6 +16,7 @@
 // All three inputs are optional: without them the release has no conflict block, no Compare tab and
 // no new tables (the manifest's `conflictSets` is null), exactly as before Track 2a.
 
+import { readerProduct } from './worldsindex_text.mjs';
 import { createHash } from 'node:crypto';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
@@ -151,12 +152,12 @@ export async function buildConflictArtifacts({ sourceRoot, outputRoot, atlas, de
       if (reason) { lines.close(); for (const shard of shards.values()) shard.gzip.destroy(); return { artifacts: null, reason }; }
       continue;
     }
-    const product = JSON.parse(line);
+    const raw = JSON.parse(line), product = readerProduct(raw);
     if (excludedIds.has(product.objectId)) { excludedProducts.push(product); continue; }
     const detection = detectionsById.get(product.objectId);
     if (!detection) throw new Error(`conflict sets name an object absent from the atlas: ${product.objectId}`);
     const shard = open(bucketFor(product.objectId));
-    await write(shard, `${shard.count ? ',' : '{'}${JSON.stringify(product.objectId)}:${line}`);
+    await write(shard, `${shard.count ? ',' : '{'}${JSON.stringify(product.objectId)}:${product === raw ? line : JSON.stringify(product)}`);
     shard.count += 1;
     objects += 1;
     let inConflict = Boolean(product.status?.conflict);

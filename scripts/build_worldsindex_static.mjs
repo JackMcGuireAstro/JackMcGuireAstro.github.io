@@ -16,6 +16,7 @@ import { buildConflictArtifacts, manifestBlock as conflictManifestBlock, INPUTS 
 import { buildDerivedArtifacts, manifestBlock as derivedManifestBlock } from './worldsindex_derived.mjs';
 import { buildObservingArtifacts } from './worldsindex_observing.mjs';
 import { excludeFromAtlas, manifestBlock as solarSystemManifestBlock } from './worldsindex_solar_system.mjs';
+import { readerObject, readerRecord } from './worldsindex_text.mjs';
 import { activeNasaDirectory } from './worldsindex_nasa_snapshot.mjs';
 import { acceptGaiaDr4, gaiaDr4ManifestBlock } from './worldsindex_gaia_dr4.mjs';
 
@@ -216,9 +217,13 @@ const [builderAtlas, psRecords, compositeRecords, toiRecords, koiRecords, k2Reco
 // Solar System bodies and interstellar objects (host "Sun") are not exoplanets: left out of the
 // atlas and of everything built from it, listed in the exceptions list with their source rows
 // (scripts/worldsindex_solar_system.mjs). Applied here, not in the builder state.
-const { atlas, excluded: solarSystemObjects } = excludeFromAtlas(builderAtlas);
+const { atlas: withoutSolarSystem, excluded: solarSystemObjects } = excludeFromAtlas(builderAtlas);
+// Host names written with letter codes are published with the letters (scripts/worldsindex_text.mjs).
+const readerDetections = withoutSolarSystem.detections.map(readerObject);
+const lettersChanged = readerDetections.some((detection, i) => detection !== withoutSolarSystem.detections[i]);
+const atlas = lettersChanged ? { ...withoutSolarSystem, detections: readerDetections } : withoutSolarSystem;
 const solarSystemIds = new Set(solarSystemObjects.map((detection) => detection.objectId));
-if (solarSystemObjects.length) {
+if (solarSystemObjects.length || lettersChanged) {
   await writeFile(join(outputRoot, 'sky-detections.json.gz'), gzipSync(JSON.stringify(atlas), { level: 9 }));
   console.log(`Solar System exclusion: ${solarSystemObjects.length} objects left out (${solarSystemObjects.map((d) => d.name).sort().join(', ')})`);
 } else {
@@ -346,7 +351,8 @@ for (const [objectId, contribution] of Object.entries(contributions?.objects ?? 
 const buckets = new Map(Array.from({ length: 256 }, (_, index) => [index.toString(16).padStart(2, '0'), {}]));
 for (const [objectId, detail] of details) {
   const bucket = bucketFor(objectId);
-  buckets.get(bucket)[objectId] = detail;
+  // Published with letters in the labels; the records kept in memory stay as received, so the derived rules below see the same text as before.
+  buckets.get(bucket)[objectId] = { ...detail, records: detail.records.map(readerRecord) };
 }
 for (const [bucket, payload] of buckets) {
   await writeFile(join(detailRoot, `${bucket}.json.gz`), gzipSync(JSON.stringify(payload), { level: 9 }));

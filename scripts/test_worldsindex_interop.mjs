@@ -252,3 +252,23 @@ test('the NASA evidence rows come from the snapshot the builder has activated, n
   const builder = await readFile(new URL('./build_worldsindex_static.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(builder, /snapshots\/nasa\/2026-08-23-full/, 'no fixed NASA folder in the static builder');
 });
+
+test('labels are published with letters; provider values, web addresses and unchanged records are left alone', async () => {
+  const { readerObject, readerProduct, readerRecord } = await import('./worldsindex_text.mjs');
+  const url = 'https://ui.adsabs.harvard.edu/abs/2020A&A...1&copy;x';
+  const record = { reference: { label: 'Gajdo&scaron; et al. 2017', href: url }, references: { pl_rade: { label: 'Bord&eacute; et al. 2020', href: url }, pl_eqt: null }, documents: [{ title: 'A &amp; B' }, { title: 'plain' }], values: { ml_magisstr: '19.6&plusmn;0.1' } };
+  const before = JSON.stringify(record), read = readerRecord(record);
+  assert.deepEqual([read.reference.label, read.references.pl_rade.label, read.documents[0].title], ['Gajdoš et al. 2017', 'Bordé et al. 2020', 'A & B']);
+  assert.equal(read.reference.href, url); assert.equal(read.values.ml_magisstr, '19.6&plusmn;0.1', 'a provider value is as received');
+  assert.equal(JSON.stringify(record), before, 'the input is not changed');
+  const plain = { reference: { label: 'Bakos et al. 2010, A&A' }, references: null, values: {} };
+  assert.equal(readerRecord(plain), plain, 'no code: the very same record');
+  assert.equal(readerRecord(read), read, 'a second pass changes nothing here');
+  assert.equal(readerObject({ hostName: '24 Bo&ouml;' }).hostName, '24 Boö');
+  const product = { hostName: 'x', references: [{ label: '&Ouml;zt&uuml;rk', url }], properties: [{ rows: [], selections: [{ rationale: 'from &Ouml;', reason: 'ok', calculated: { inputs: [{ reference: 'Doll&oacute;' }] } }] }, { rows: [] }] };
+  const shown = readerProduct(product);
+  assert.deepEqual([shown.references[0].label, shown.references[0].url, shown.properties[0].selections[0].rationale, shown.properties[0].selections[0].calculated.inputs[0].reference], ['Öztürk', url, 'from Ö', 'Dolló']);
+  assert.equal(shown.properties[1], product.properties[1]);
+  const clean = { hostName: 'x', references: [{ label: 'y' }], properties: [{ rows: [], selections: [{ rationale: 'z' }] }] };
+  assert.equal(readerProduct(clean), clean);
+});
