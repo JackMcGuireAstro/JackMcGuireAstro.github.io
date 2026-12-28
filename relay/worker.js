@@ -234,6 +234,11 @@ export function findRoute(target) {
   let url;
   try { url = new URL(target); } catch { return null; }
   if (url.protocol !== "https:" || url.username || url.password || url.port) return null;
+  // Review C item 5 (2026-12-26): a parameter given twice passes the checks on its first value while
+  // the source sees both; an encoded slash or backslash in the path can read as a folder step upstream.
+  const keys = [...url.searchParams.keys()];
+  if (new Set(keys).size !== keys.length) return null;
+  if (/%2f|%5c/i.test(url.pathname)) return null;
   const route = ROUTES.find((r) => r.host === url.hostname && r.path.test(url.pathname) && r.query(url.searchParams));
   return route ? { url, route } : null;
 }
@@ -339,7 +344,9 @@ export default {
       if (!key) return reply(503, "This source needs an access key that has not been added to the relay yet.", origin);
       headers0.Authorization = route.auth.scheme + " " + key;
     }
-    let init = { method: "GET", headers: headers0, redirect: "follow", cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true } };
+    // A keyed request never follows a redirect: the key would travel to wherever the source pointed
+    // (Cloudflare strips Authorization on cross-site redirects only from compatibility date 2025-09-01).
+    let init = { method: "GET", headers: headers0, redirect: route.auth ? "manual" : "follow", cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true } };
     let address = upstream.toString();
     if (route.postForm) {
       address = upstream.origin + upstream.pathname;
@@ -368,6 +375,7 @@ export default {
     } catch (error) {
       return reply(502, "The source could not be reached: " + String(error && error.message || error).slice(0, 200), origin);
     }
+    if (route.auth && response.status >= 300 && response.status < 400) return reply(502, "The source answered with a redirect, which the relay does not follow for a keyed source.", origin);
     // Redirects are followed: the request itself was allow-listed, and archives such as
     // MAST hand file downloads to their own storage hosts.
     const limit = route.maxBytes || MAX_BYTES;

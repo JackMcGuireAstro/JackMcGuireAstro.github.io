@@ -270,6 +270,27 @@ assert.equal(matchRoute(tap("select pl_name from spectra where pl_name='x'")) &&
   assert.equal(response.status, 413, "a stamp larger than 1 MB is refused");
   globalThis.fetch = saved;
 }
+// Review C item 5: keyed routes do not follow redirects; repeated parameters and encoded slashes are refused
+{
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { upstreamCalls.push({ url, init }); return new Response("", { status: 302, headers: { Location: "https://elsewhere.example/steal" } }); };
+  r = await withKey(ads, { ADS_TOKEN: "ads-secret" });
+  assert.equal(upstreamCalls.at(-1).init.redirect, "manual", "a keyed request is sent with redirect: manual");
+  assert.equal(r.status, 502, "a redirect from a keyed source is refused, not followed");
+  assert.ok(!upstreamCalls.some((c) => String(c.url).includes("elsewhere.example")), "the key never travels to the redirect target");
+  r = await withKey(lasair, { LASAIR_TOKEN: "lasair-secret" });
+  assert.equal(upstreamCalls.at(-1).init.redirect, "manual");
+  globalThis.fetch = realFetch;
+  r = await call(allowed[2]);
+  assert.equal(upstreamCalls.at(-1).init.redirect, "follow", "sources without a key still follow redirects (MAST hands files to its storage hosts)");
+  assert.equal(matchRoute(lasair + "&radius=36000"), null, "a repeated parameter is refused (second value would reach the source)");
+  assert.equal(matchRoute(ads + "&q=other"), null);
+  assert.equal(matchRoute("https://www.wiserep.org/search/spectra?name=2026abht&public=yes&public=all&format=tsv"), null);
+  assert.equal(matchRoute(tap("select pl_name from spectra where pl_name='x'") + "&query=select+1"), null);
+  assert.equal(matchRoute("https://www.wis-tns.org/system/files/uploaded/..%2F..%2F..%2Fuser%2Flogin"), null, "encoded slashes in a path are refused");
+  assert.equal(matchRoute("https://www.wis-tns.org/system/files/uploaded/a%5Cb.dat"), null);
+  assert.ok(matchRoute(allowed[0]) && matchRoute(ads) && matchRoute(lasair), "allowed addresses still match");
+}
 console.log("live relay: all checks passed");
 
 // MAST light-curve searches (WorldsIndex): only the three requests live-mast.js makes.
