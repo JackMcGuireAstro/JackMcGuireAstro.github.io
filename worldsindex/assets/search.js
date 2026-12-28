@@ -29,7 +29,9 @@ export function findMatches(entries, raw, limit = 40) {
   const forms = [...new Set([query, archiveSpelling(raw)].filter(Boolean))].map((form) => [form, form.split(' ')]), same = sameName(raw), scored = [];
   for (const entry of entries) {
     const { d, name, host, ids, tokens } = entry;
-    let best = same(entry) ? 0.5 : Infinity;
+    // The same name in another spelling counts as an exact match; the resolved page then comes before an unreviewed record
+    // spelled as typed (seen in the 2026-12-28 release: 'HD 115404 Ac' is an unreviewed record, 'HD 115404 A c' the page).
+    let best = same(entry) ? 0 : Infinity;
     for (const [form, terms] of forms) {
       if (!(name.includes(form) || host.includes(form) || ids.some((id) => id.includes(form)) || terms.every((term) => tokens.some((token) => token.startsWith(term))))) continue;
       let score = name === form ? 0 : ids.includes(form) ? 1 : name.startsWith(form) ? 2 : host === form ? 3 : host.startsWith(form) ? 4 : name.includes(form) ? 5 : 6;

@@ -44,3 +44,12 @@ test('the release: planets typed without the space before the letter are found f
   const wrong = sample.filter((d) => findMatches(index, d.name.replace(/ ([b-z])$/, '$1'))[0] !== d);
   assert.ok(sample.length > 100 && wrong.length <= sample.length * 0.01, `${wrong.length} of ${sample.length}: ${wrong.slice(0, 5).map((d) => d.name)}`);
 });
+
+test('a resolved page comes before an unreviewed record that is spelled exactly as typed', () => {
+  const page = { objectId: 'object-hd-115404-a-c', sourceObjectIds: ['object-hd-115404-a-c'], name: 'HD 115404 A c', hostName: 'HD 115404 A', identityState: 'CANONICAL', sourceIds: ['nasa-ps', 'exoplanet-eu'] };
+  const record = { objectId: 'object-eu-1', sourceObjectIds: ['object-eu-1'], name: 'HD 115404 Ac', hostName: 'HD 115404', identityState: 'UNREVIEWED', sourceIds: ['exoplanet-eu'] };
+  const index = searchEntries([record, page]);
+  assert.equal(findMatches(index, 'HD 115404 Ac')[0], page);
+  assert.equal(findMatches(index, 'HD 115404 A c')[0], page);
+  assert.equal(findMatches(index, 'hd115404ac')[0], page);
+});
