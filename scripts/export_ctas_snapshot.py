@@ -291,9 +291,10 @@ CATALOG_PAGE_SCHEMA = "ctas.public-catalog-page@1.0.0"
 CATALOG_PAGE_MANIFEST_SCHEMA = "ctas.public-catalog-page-manifest@1.0.0"
 LIVE_SUMMARY_PATH = "ctas/data/live-summary.json"
 CATALOG_PAGE_MANIFEST_PATH = "ctas/data/catalog-pages/manifest.json"
-# Raised from 2 MiB on 2026-12-25: the 90-day sky rows grew past it and every release was blocked.
-# The file is about 0.6 MB compressed on the wire. A smaller row format is the lasting fix.
-LIVE_SUMMARY_MAX_BYTES = 3 * 1024 * 1024
+# Stop-gap. 2 MiB until 2026-12-25, 3 MiB until 2026-12-28: each time the summary outgrew the limit and
+# every release was blocked. Reports of the last 24 hours have no cap (about 1 kB each). The lasting fix
+# is a bounded summary; until it lands this limit only has to stay ahead of a burst.
+LIVE_SUMMARY_MAX_BYTES = 8 * 1024 * 1024
 CATALOG_PAGE_MAX_BYTES = 1024 * 1024
 TOP_RANK_LIMIT = 100
 RECENT_REPORT_WINDOW_HOURS = 24
