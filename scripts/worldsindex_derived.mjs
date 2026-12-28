@@ -27,6 +27,7 @@
 // Command line (computes and summarises from a built release directory):
 //   node scripts/worldsindex_derived.mjs worldsindex/data [--write]
 
+import { readerProduct } from './worldsindex_text.mjs';
 import { createHash } from 'node:crypto';
 import { createReadStream, readFileSync, readdirSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -662,7 +663,7 @@ async function* productsFromNdjson(path) {
   for await (const line of lines) {
     if (!line.trim()) continue;
     if (header === null) { header = JSON.parse(line); continue; }
-    yield JSON.parse(line);
+    yield readerProduct(JSON.parse(line));
   }
 }
 
@@ -767,7 +768,7 @@ export function manifestBlock(artifacts) {
 async function* productsFromShards(dir) {
   for (const file of readdirSync(join(dir, 'conflicts')).filter((f) => /^[0-9a-f]{2}\.json\.gz$/.test(f)).sort()) {
     const shard = JSON.parse(gunzipSync(readFileSync(join(dir, 'conflicts', file))).toString('utf8'));
-    for (const id of Object.keys(shard).sort()) yield shard[id];
+    for (const id of Object.keys(shard).sort()) yield readerProduct(shard[id]);
   }
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
