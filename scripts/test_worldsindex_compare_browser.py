@@ -306,6 +306,39 @@ class CompareBrowserTests(unittest.TestCase):
         self.assertEqual(errors, [])
         page.close()
 
+    def test_a_link_with_more_than_four_worlds_says_what_it_left_out(self):
+        """R0013 point 3: the tab holds four; a link naming more, or naming a world this release
+        does not have, used to drop the rest without a word."""
+        with gzip.open(CATALOG, "rt", encoding="utf-8") as stream:
+            ids = [o["objectId"] for o in json.load(stream)["objects"] if o.get("identityState") in ("CANONICAL", "RESOLVED")][:6]
+        page = self.browser.new_page(viewport={"width": 1280, "height": 900})
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        requested = ids + ["object-not-in-this-release-b"]
+        page.goto(f"{self.base}/worldsindex/?section=compare&compare=" + ",".join(requested), wait_until="networkidle", timeout=90000)
+        page.wait_for_selector("#compare-note:not([hidden])", timeout=60000)
+        note = page.inner_text("#compare-note")
+        self.assertIn("2 more worlds were left out", note)
+        self.assertIn("the comparison holds 4", note)
+        self.assertIn("1 name is not in this release", note)
+        self.assertIn("Showing 4 of 7", note)
+        self.assertEqual(page.locator("[data-remove-compare]").count(), 4)
+        # removing one clears the note rather than leaving a stale count
+        page.click("[data-remove-compare]")
+        page.wait_for_timeout(500)
+        self.assertTrue(page.eval_on_selector("#compare-note", "e => e.hidden"))
+        self.assertEqual(errors, [])
+        page.close()
+
+    def test_four_worlds_in_a_link_say_nothing(self):
+        with gzip.open(CATALOG, "rt", encoding="utf-8") as stream:
+            ids = [o["objectId"] for o in json.load(stream)["objects"] if o.get("identityState") in ("CANONICAL", "RESOLVED")][:4]
+        page = self.browser.new_page(viewport={"width": 1280, "height": 900})
+        page.goto(f"{self.base}/worldsindex/?section=compare&compare=" + ",".join(ids), wait_until="networkidle", timeout=90000)
+        page.wait_for_selector("[data-remove-compare]", timeout=60000)
+        self.assertTrue(page.eval_on_selector("#compare-note", "e => e.hidden"))
+        page.close()
+
     def test_no_compare_tab_without_conflict_sets(self):
         page, errors, requests = self.open_object(strip_conflicts=True)
         self.assertTrue(page.eval_on_selector("#object-tab-compare", "e => e.hidden"), "no data block, no tab")
