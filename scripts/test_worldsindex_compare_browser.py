@@ -31,6 +31,7 @@ from browser_test_net import isolate_browser, is_third_party_load_failure  # noq
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "worldsindex" / "data"
 MANIFEST = DATA / "manifest.json"
+CATALOG = DATA / "catalog-index.json.gz"
 PREFERRED = ("object-hd-209458-b", "object-hd-189733-b", "object-wasp-12-b")
 
 
@@ -61,6 +62,22 @@ def _conflict_object():
         if object_id in inconsistent:
             return object_id
     return sorted(inconsistent)[0]
+
+
+def _cold_object():
+    """A resolved planet whose displayed equilibrium temperature is under the page's 20 K floor
+    (the display values live in the detail shards, so this reads them)."""
+    cold = []
+    for shard in sorted(DATA.glob("details/*.json.gz")):
+        with gzip.open(shard, "rt", encoding="utf-8") as stream:
+            for object_id, detail in json.load(stream).items():
+                record = detail.get("atlasRecord") or {}
+                value = (record.get("population") or {}).get("equilibriumTemperatureK") or {}
+                if record.get("identityState") in ("CANONICAL", "RESOLVED") and value.get("value") is not None and float(value["value"]) < 20:
+                    cold.append(object_id)
+        if cold:
+            break
+    return sorted(cold)[0] if cold else None
 
 
 @unittest.skipUnless(MANIFEST.exists() and json.loads(MANIFEST.read_text()).get("conflictSets"), "this checkout has no built release with conflict sets")
@@ -255,6 +272,37 @@ class CompareBrowserTests(unittest.TestCase):
         self.assertEqual(page.text_content("#object-name"), "GJ 436 b")
         page.click("#object-tab-provenance")
         self.assertEqual(page.text_content("#tab-provenance strong"), second)
+        self.assertEqual(errors, [])
+        page.close()
+
+    def test_a_formal_temperature_is_not_printed_as_a_temperature(self):
+        """R0013 point 1 (HQ answer to Q29): under 20 K the equilibrium temperature of a wide
+        companion is what the formula gives, not a temperature of the object, so the Overview card
+        and the Compare card show a sentence in its place while the source rows keep the value."""
+        object_id = _cold_object()
+        if not object_id:
+            self.skipTest("no resolved planet in this release has a displayed equilibrium temperature under 20 K")
+        page = self.browser.new_page(viewport={"width": 1280, "height": 900})
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(f"{self.base}/worldsindex/?object={object_id}&section=object", wait_until="networkidle", timeout=90000)
+        page.wait_for_selector("[data-formal-only='equilibriumTemperatureK']", timeout=60000)
+        card = page.locator("[data-formal-only='equilibriumTemperatureK']").inner_text()
+        self.assertIn("Not shown", card)
+        self.assertIn("below 20 K", card)
+        self.assertIn("not a temperature of the object", card)
+        self.assertNotRegex(card, r"\d+(\.\d+)?\s*K(?! ,)(?<!20 K)")
+        # the catalogue's own value stays in the source rows under Measurements
+        page.click("#object-tab-measurements")
+        page.wait_for_timeout(1500)
+        measurements = page.locator("#tab-measurements").inner_text()
+        self.assertIn("Equilibrium temperature", measurements)
+        self.assertRegex(measurements, r"Equilibrium temperature[\s\S]{0,400}?\d")
+        # and the same sentence stands in for the value on the Compare page
+        page.goto(f"{self.base}/worldsindex/?section=compare&compare={object_id},{self.object_id}", wait_until="networkidle", timeout=90000)
+        page.wait_for_function("document.querySelector('#comparison-cards') && !document.querySelector('#comparison-cards').hidden && document.querySelector('#comparison-cards').innerText.length > 200", timeout=60000)
+        cards = page.locator("#comparison-cards").inner_text()
+        self.assertIn("not a temperature of the object", cards)
         self.assertEqual(errors, [])
         page.close()
 

@@ -8,6 +8,9 @@ import {
   convertUncertaintyPair,
   makeExportMetadata,
   makePreferredValueRationale,
+  isFormalOnlyTemperature,
+  FORMAL_TEMPERATURE_FLOOR_K,
+  FORMAL_TEMPERATURE_NOTE,
 } from '../worldsindex/assets/science.js';
 
 assert.ok(Math.abs(JUPITER_MASS_IN_EARTH_MASSES - 317.8284065946748) < 1e-12);
@@ -197,5 +200,24 @@ assert.equal(plot.filterMethodBasis, 'claims');
 assert.equal(plot.filterIdentity, 'resolved');
 assert.equal(plot.plotXLog, true);
 assert.equal(plot.plotYLog, false);
+
+// An equilibrium temperature below the floor is a formal number for a wide companion, not a
+// temperature of the object; the page shows the sentence in its place (R0013, HQ answer to Q29).
+assert.equal(FORMAL_TEMPERATURE_FLOOR_K, 20);
+assert.equal(isFormalOnlyTemperature('equilibriumTemperatureK', { value: 1.48 }), true);
+assert.equal(isFormalOnlyTemperature('equilibriumTemperatureK', { value: 17.6 }), true);
+assert.equal(isFormalOnlyTemperature('equilibriumTemperatureK', { value: 19.999 }), true);
+assert.equal(isFormalOnlyTemperature('equilibriumTemperatureK', { value: 20 }), false);
+assert.equal(isFormalOnlyTemperature('equilibriumTemperatureK', { value: 24 }), false);
+assert.equal(isFormalOnlyTemperature('equilibriumTemperatureK', { value: 1642 }), false);
+assert.equal(isFormalOnlyTemperature('equilibriumTemperatureK', 1.48), true);
+assert.equal(isFormalOnlyTemperature('equilibriumTemperatureK', { value: null }), false);
+assert.equal(isFormalOnlyTemperature('equilibriumTemperatureK', null), false);
+// no other axis is touched, however small the value
+assert.equal(isFormalOnlyTemperature('radiusEarth', { value: 0.3 }), false);
+assert.equal(isFormalOnlyTemperature('insolationEarth', { value: 0.0004 }), false);
+assert.equal(isFormalOnlyTemperature('eccentricity', { value: 0 }), false);
+assert.match(FORMAL_TEMPERATURE_NOTE, /below 20 K/);
+assert.match(FORMAL_TEMPERATURE_NOTE, /source rows and in every download/);
 
 console.log('WorldsIndex scientific UI logic passed: unit-safe values, conservative agreement states, selection rationale, and reproducible export metadata.');

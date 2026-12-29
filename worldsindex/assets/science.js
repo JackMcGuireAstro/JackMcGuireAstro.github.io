@@ -309,3 +309,22 @@ export function makeExportMetadata({ manifest, atlas, scope, filters, plot = nul
     plotYLog: plot?.yLog ?? '',
   };
 }
+
+// An equilibrium temperature is the star's heating alone. For a companion hundreds of au from its
+// star the catalogues still publish one, and the number is a formal result of the formula, not a
+// temperature of the object: three of today's values are below the 2.7 K of the sky itself. Below
+// this floor the page shows the sentence instead of the number (R0013; HQ answer to Q29).
+// The source rows, the downloads and the exports keep every value as the catalogue states it.
+export const FORMAL_TEMPERATURE_FLOOR_K = 20;
+export const FORMAL_TEMPERATURE_NOTE = 'Not shown: the catalogue\u2019s equilibrium temperature for this object is below '
+  + FORMAL_TEMPERATURE_FLOOR_K + ' K, which is what the formula gives for a companion this far from its star, not a temperature of the object. '
+  + 'The value is in the source rows and in every download.';
+
+/** True when a display value is an equilibrium temperature the page should not print as a temperature. */
+export function isFormalOnlyTemperature(axisKey, value) {
+  if (axisKey !== 'equilibriumTemperatureK') return false;
+  const raw = value && typeof value === 'object' ? value.value : value;
+  if (raw === null || raw === undefined || raw === '') return false;
+  const number = Number(raw);
+  return Number.isFinite(number) && number < FORMAL_TEMPERATURE_FLOOR_K;
+}
