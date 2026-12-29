@@ -328,3 +328,16 @@ export function isFormalOnlyTemperature(axisKey, value) {
   const number = Number(raw);
   return Number.isFinite(number) && number < FORMAL_TEMPERATURE_FLOOR_K;
 }
+
+// When a filter combination matches nothing, the atlas used to show "0 resolved worlds" and no
+// reason (queue item 45: 3,425 of the 4,900 combinations of status, method, source and identity are
+// empty with nothing said). Given, for each filter the reader has set, how many records would come
+// back if that one filter were cleared, say which one to clear (R0013).
+export function emptyFilterAdvice(ifCleared = {}) {
+  const useful = Object.entries(ifCleared).filter(([, count]) => Number(count) > 0).sort((a, b) => b[1] - a[1]);
+  if (!useful.length) return 'Nothing matches this combination, and clearing any one filter on its own still matches nothing. Clear them all to start again.';
+  const say = ([label, count]) => `clear ${label} for ${count.toLocaleString()} ${count === 1 ? 'record' : 'records'}`;
+  const [first, ...rest] = useful;
+  const tail = rest.slice(0, 2).map(say).join(', ');
+  return `Nothing matches. ${say(first).replace(/^c/, 'C')}${tail ? `; or ${tail}` : ''}.`;
+}

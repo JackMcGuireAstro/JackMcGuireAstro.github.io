@@ -8,6 +8,7 @@ import {
   convertUncertaintyPair,
   makeExportMetadata,
   makePreferredValueRationale,
+  emptyFilterAdvice,
   isFormalOnlyTemperature,
   FORMAL_TEMPERATURE_FLOOR_K,
   FORMAL_TEMPERATURE_NOTE,
@@ -219,5 +220,12 @@ assert.equal(isFormalOnlyTemperature('insolationEarth', { value: 0.0004 }), fals
 assert.equal(isFormalOnlyTemperature('eccentricity', { value: 0 }), false);
 assert.match(FORMAL_TEMPERATURE_NOTE, /below 20 K/);
 assert.match(FORMAL_TEMPERATURE_NOTE, /source rows and in every download/);
+
+// A filter combination that matches nothing says which filter to clear (R0013, queue item 45).
+assert.equal(emptyFilterAdvice({ 'the method filter': 1286, 'the source filter': 594 }),
+  'Nothing matches. Clear the method filter for 1,286 records; or clear the source filter for 594 records.');
+assert.equal(emptyFilterAdvice({ 'the source filter': 1 }), 'Nothing matches. Clear the source filter for 1 record.');
+assert.match(emptyFilterAdvice({ 'the method filter': 0, 'the source filter': 0 }), /clearing any one filter on its own still matches nothing/);
+assert.match(emptyFilterAdvice({}), /clearing any one filter on its own still matches nothing/);
 
 console.log('WorldsIndex scientific UI logic passed: unit-safe values, conservative agreement states, selection rationale, and reproducible export metadata.');

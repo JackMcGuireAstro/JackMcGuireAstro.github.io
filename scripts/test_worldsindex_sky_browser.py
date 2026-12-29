@@ -197,6 +197,18 @@ class SkyBrowserTests(unittest.TestCase):
         self.assertEqual(errors, [])
         page.close()
 
+    def test_an_empty_filter_combination_says_which_filter_to_clear(self):
+        """R0013, queue item 45: the atlas used to show "0 resolved worlds" and nothing else."""
+        page, errors = self.open("/worldsindex/?section=sky&method=transit-timing-variations&source=corot-transit-catalog")
+        page.wait_for_function("document.querySelector('#atlas-count') && document.querySelector('#atlas-count').textContent.trim().startsWith('0 ')", timeout=60000)
+        note = page.locator("#atlas-note")
+        self.assertFalse(page.eval_on_selector("#atlas-note", "e => e.hidden"), "the note is hidden on an empty result")
+        text = note.inner_text()
+        self.assertIn("Nothing matches", text)
+        self.assertRegex(text, r"[Cc]lear the (method|source) filter for [\d,]+ record")
+        self.assertEqual(errors, [])
+        page.close()
+
     def test_atlas_failure_is_plain_words(self):
         page, errors = self.open_object(self.with_coords["objectId"], aladin_status=404)
         page.click("#object-tab-sky")
