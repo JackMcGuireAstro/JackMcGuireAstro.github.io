@@ -27,7 +27,7 @@
 // Command line (computes and summarises from a built release directory):
 //   node scripts/worldsindex_derived.mjs worldsindex/data [--write]
 
-import { readerProduct } from './worldsindex_text.mjs';
+import { readerProduct, readerRecord } from './worldsindex_text.mjs';
 import { createHash } from 'node:crypto';
 import { createReadStream, readFileSync, readdirSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -348,7 +348,13 @@ export function massClass(massEarth) {
  * row (or null). Returns null when nothing about the object can be used.
  */
 export function deriveObject(product, detail, euMags = null) {
-  const records = detail?.records ?? [];
+  // The product's labels are decoded on the way in (readerProduct). The detail's are not: the
+  // publisher hands this builder the raw details map and decodes only the copy it writes into the
+  // shards, so a star row read here would carry 'Ba&scaron;t&uuml;rk et al. 2025' while the
+  // product carries 'Baştürk et al. 2025'. The two then never match and the object keeps another
+  // paper's star values (17 planets on the release of 29 December). Decode here, so the result
+  // does not depend on which copy the caller passes (R0015).
+  const records = (detail?.records ?? []).map(readerRecord);
   const planet = {};
   for (const block of product?.properties ?? []) {
     const name = PLANET_PROPERTIES[block.code];

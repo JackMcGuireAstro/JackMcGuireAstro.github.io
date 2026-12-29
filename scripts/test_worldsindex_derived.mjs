@@ -121,6 +121,25 @@ test('stellar inputs follow the stated rule: same reference first, then most com
   assert.equal(block.inputs.distance.source, 'exoplanet-eu');
 });
 
+test('a star row whose label is still coded matches the same publication (R0015)', () => {
+  // The publisher hands this builder the raw details map and decodes only the copy it writes into
+  // the shards, so the star rows arrive with '&' entities while the product's labels are decoded.
+  // Before the fix the two never matched and the object kept another paper's star values.
+  const planet = hotJupiter();
+  planet.properties.find((b) => b.code === 'orbital_period').selections[0].reference = { label: 'Ba\u0161t\u00fcrk et al. 2025' };
+  const records = [
+    { sourceId: 'nasa-stellar-hosts', sourceRecordId: 'sh-coded', reference: { label: 'Ba&scaron;t&uuml;rk et al. 2025' }, values: { st_teff: 5800, st_rad: 0.9, st_mass: 0.95 } },
+    { sourceId: 'nasa-stellar-hosts', sourceRecordId: 'sh-other', reference: { label: 'Other 2019' }, values: { st_teff: 5000, st_rad: 0.8, st_mass: 0.8, sy_dist: 40 } },
+  ];
+  const block = deriveObject(planet, { records });
+  assert.equal(block.inputs.stellar_teff.value, 5800, 'the coded label is read as the same publication');
+  assert.equal(block.inputs.stellar_mass.value, 0.95);
+  assert.equal(block.inputs.stellar_teff.reference, 'Ba\u0161t\u00fcrk et al. 2025', 'and the label is published as letters');
+  // a detail copy that is already decoded gives the same answer, so the caller cannot change it
+  const decoded = [{ ...records[0], reference: { label: 'Ba\u0161t\u00fcrk et al. 2025' } }, records[1]];
+  assert.deepEqual(deriveObject(planet, { records: decoded }).inputs.stellar_teff, block.inputs.stellar_teff);
+});
+
 test('transit geometry comes only from the same publication as the selected period', () => {
   const rows = { inclination: [{ record: 1, field: 'pl_orbincl', limit: 'NONE', normalized: { value: 86.7 }, original: { value: '86.7' } }] };
   const p = product({ ...Object.fromEntries(hotJupiter().properties.map((b) => [b.code, b.selections[0]])), inclination: null }, rows);
