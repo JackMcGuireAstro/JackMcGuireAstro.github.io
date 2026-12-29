@@ -53,6 +53,7 @@ Subcommands (nothing here talks to the network):
     blocking   --id ID   exit 0 when the check can block at all (not advisory), else 1
     checksums  --product ctas|worldsindex --root DIR    (the always_block checksum self-consistency check)
     count-drop --product ctas|worldsindex --current FILE --previous FILE [--max-drop 0.2]
+    source-rows --current COVERAGE --previous COVERAGE --monitor SOURCE_MONITOR
     summary    --results R.jsonl   Markdown for a job summary
 """
 from __future__ import annotations
@@ -790,6 +791,80 @@ def count_drop_problem(product: str, current: dict | None, previous: dict | None
     return None, text
 
 
+# Rows by source (review C, point 3): a renamed provider column empties one source's rows while the
+# object count hardly moves, so the 20% object check above cannot see it. Per source, the rows and
+# the attached objects may fall only by what that source's promotion gate recorded as removed, and
+# only in the release that took that promotion (the active snapshot changed to the gate's).
+GATE_SOURCES = {"nasa": ("nasa-ps", "nasa-pscomppars")}
+
+
+def gate_removed(outcome: dict | None) -> dict[str, int]:
+    """What a gate's latest outcome lets fall: objects (planets) and rows, from its detail text."""
+    detail = str((outcome or {}).get("detail") or "")
+    planets = re.search(r"(\d+) removed", detail)
+    rows = re.search(r"publication rows added, (\d+) removed", detail)
+    objects = int(planets.group(1)) if planets else 0
+    return {"objects": objects, "rows": int(rows.group(1)) if rows else objects}
+
+
+def gate_allowance(source_id: str, current: dict, previous: dict, monitor: dict | None) -> dict[str, int]:
+    """The removed counts of the gate that produced this source's active snapshot, or zero."""
+    outcomes = ((monitor or {}).get("datasetPromotion") or {}).get("latestOutcomes") or {}
+    for gate, outcome in outcomes.items():
+        covers = GATE_SOURCES.get(gate, (gate,))
+        if source_id not in covers or not isinstance(outcome, dict) or outcome.get("outcome") != "PROMOTED":
+            continue
+        active = outcome.get("activeSnapshotId")
+        if active and current.get("snapshotId") == active and previous.get("snapshotId") != active:
+            return gate_removed(outcome)
+    return {"objects": 0, "rows": 0}
+
+
+def source_rows_problems(current: dict | None, previous: dict | None, monitor: dict | None) -> tuple[list[str], list[str]]:
+    """(problems, lines): per source, rows and attached objects against the previous release's source-coverage.
+    A source's own rows may fall by its gate's removed rows. Its attached objects may fall by its gate's
+    removed objects, or, for a source attached to others' objects (frozen tables, ADS), by the objects
+    every gate that promoted in this release removed, since those attachments ride on the promoted identities."""
+    now = (current or {}).get("sources")
+    before = (previous or {}).get("sources")
+    if not isinstance(now, dict) or not now:
+        return ["the new release states no source coverage"], []
+    if not isinstance(before, dict) or not before:
+        return [], [f"{len(now)} sources; no previous coverage to compare with"]
+    problems, lines = [], []
+    promoted_objects, seen = 0, set()
+    for source_id, old in before.items():
+        new = now.get(source_id)
+        gate = next((g for g, covers in GATE_SOURCES.items() if source_id in covers), source_id)
+        if isinstance(old, dict) and isinstance(new, dict) and gate not in seen:
+            removed = gate_allowance(source_id, new, old, monitor)["objects"]
+            if removed:
+                seen.add(gate)
+                promoted_objects += removed
+    for source_id, old in sorted(before.items()):
+        if not isinstance(old, dict):
+            continue
+        new = now.get(source_id)
+        if not isinstance(new, dict):
+            if (old.get("rows") or 0) or (old.get("attached") or 0):
+                problems.append(f"{source_id}: gone from the release ({old.get('rows') or 0} rows before)")
+            continue
+        allowed = gate_allowance(source_id, new, old, monitor)
+        own_gate = allowed["objects"] or allowed["rows"]
+        attached_limit = allowed["objects"] if own_gate else promoted_objects
+        for key, noun, limit in (("rows", "rows", allowed["rows"]), ("attached", "attached objects", attached_limit)):
+            was, is_ = old.get(key), new.get(key)
+            if not isinstance(was, int) or not isinstance(is_, int) or was <= 0:
+                continue
+            drop = was - is_
+            if drop > limit:
+                problems.append(f"{source_id}: {noun} fell from {was} to {is_} (gate allows {limit} removed)")
+            elif drop > 0:
+                lines.append(f"{source_id}: {noun} {was} -> {is_}, within the gate's {limit} removed")
+    lines.insert(0, f"{len(now)} sources against {len(before)}; {len(problems)} fell by more than their gate allows")
+    return problems, lines
+
+
 # ----------------------------------------------------------------------------- CLI
 def _now(args) -> dt.datetime:
     return parse_time(args.now) if getattr(args, "now", None) else now_utc()
@@ -957,6 +1032,23 @@ def cmd_count_drop(args) -> int:
     return 0
 
 
+def cmd_source_rows(args) -> int:
+    def load(path):
+        try:
+            return json.loads(Path(path).read_text(encoding="utf-8")) if path and Path(path).is_file() else None
+        except (OSError, ValueError):
+            return None
+    problems, lines = source_rows_problems(load(args.current), load(args.previous), load(args.monitor))
+    for line in lines:
+        print(f"      {line}")
+    for problem in problems:
+        print(f"FAIL  rows by source: {problem}")
+    if problems:
+        return 1
+    print("ok    rows by source: no source fell by more than its gate allows")
+    return 0
+
+
 def cmd_summary(args) -> int:
     sys.stdout.write(summary_markdown(read_results(args.results), args.title))
     return 0
@@ -1037,6 +1129,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--previous")
     p.add_argument("--max-drop", type=float, default=0.2)
     p.set_defaults(func=cmd_count_drop)
+
+    p = sub.add_parser("source-rows")
+    p.add_argument("--current", required=True)
+    p.add_argument("--previous")
+    p.add_argument("--monitor")
+    p.set_defaults(func=cmd_source_rows)
 
     p = sub.add_parser("summary")
     common(p)

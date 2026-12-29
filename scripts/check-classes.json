@@ -1090,6 +1090,14 @@
    "what": "catastrophic data loss: the object count may not drop by more than 20% against the previous release (scripts/release_checks.py count-drop)",
    "notes": "New with Track R (2026-10-22): starts in watch mode like every new check."
   },
+  "worldsindex.source-rows": {
+   "class": "integrity",
+   "scopes": [
+    "worldsindex-publish"
+   ],
+   "what": "rows by source: no source's rows or attached objects may fall by more than its promotion gate recorded as removed, against the previous release's source-coverage.json (scripts/release_checks.py source-rows)",
+   "notes": "Review C point 3 (2026-12-28): a renamed provider column empties one source while the object count holds. Starts in watch mode like every new check."
+  },
   "worldsindex.credential-scan": {
    "class": "always_block",
    "scopes": [

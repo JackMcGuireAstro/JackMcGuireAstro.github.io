@@ -117,7 +117,7 @@ class ClassesFileTests(unittest.TestCase):
         new = sorted(cid for cid, entry in CLASSES["checks"].items() if not entry.get("baseline"))
         for cid in ("ctas.schemas", "worldsindex.schemas", "ctas.test_ctas_interop", "worldsindex.test_worldsindex_schemas",
                     "ctas.gate.interoperability-exports-round-trip", "ctas.count-drop", "worldsindex.count-drop",
-                    "ctas.checksums", "worldsindex.checksums"):
+                    "worldsindex.source-rows", "ctas.checksums", "worldsindex.checksums"):
             self.assertIn(cid, new)
         for cid in ("ctas.test_ctas_static", "ctas.export", "worldsindex.test_worldsindex_static", "ctas.gate.catalog-population"):
             self.assertTrue(CLASSES["checks"][cid].get("baseline"), cid)
@@ -132,7 +132,7 @@ class ClassesFileTests(unittest.TestCase):
         for name in ("tonight", "tools", "research", "worldsindex_lightcurves", "worldsindex_live_sources", "worldsindex_sky"):
             self.assertEqual(checks[f"browser.{name}"]["class"], "advisory")
         for cid in ("ctas.test_ctas_static", "ctas.gate.catalog-population", "ctas.count-drop", "worldsindex.count-drop",
-                    "ctas.gate.source-and-survey-closure", "ctas.test_ctas_ingest_provenance"):
+                    "worldsindex.source-rows", "ctas.gate.source-and-survey-closure", "ctas.test_ctas_ingest_provenance"):
             self.assertEqual(checks[cid]["class"], "integrity", cid)
         self.assertIs(checks["worldsindex.restore"]["fallback"], False)
         self.assertIs(checks["worldsindex.exonexus"]["fallback"], False)
@@ -327,6 +327,9 @@ class WiringTests(unittest.TestCase):
         self.assertIn('CHECK_TREE="$SITE"', worlds)
         self.assertIn("check worldsindex.checksums in_site python3 scripts/release_checks.py checksums --product worldsindex", worlds)
         self.assertIn("check worldsindex.count-drop", worlds)
+        self.assertIn("check worldsindex.source-rows python3 \"$SITE/scripts/release_checks.py\" source-rows", worlds)
+        self.assertIn('show "$DATA_TIP:worldsindex/data/source-coverage.json"', worlds)
+        self.assertLess(worlds.index("check worldsindex.count-drop"), worlds.index("check worldsindex.source-rows"))
         self.assertLess(worlds.index("# ---- Generic artifact guard"), worlds.index("PUBLIC_FILES+=(worldsindex/data/check-history.json)"))
         self.assertLess(worlds.index("release_checks.py\" history"), worlds.index('if [ "$DRY" -eq 1 ]; then'))
         for runner, product in (("ctas_cloud_run.sh", "ctas"), ("worldsindex_cloud_run.sh", "worldsindex")):
@@ -769,6 +772,36 @@ class DataCheckTests(unittest.TestCase):
                                   "--root", str(root)], capture_output=True, text=True)
             self.assertEqual(cli.returncode, 1)
             self.assertIn("FAIL", cli.stdout)
+
+    def test_source_rows_fall_only_by_what_the_gate_removed(self):
+        # review C point 3: a renamed NASA column empties nasa-ps while the object count holds
+        cov = lambda rows, attached, snap="s1": {"sources": {"nasa-ps": {"rows": rows, "attached": attached, "snapshotId": snap},
+                                                               "ads": {"rows": 10, "attached": 20, "snapshotId": "ads-1"}}}
+        monitor = {"datasetPromotion": {"latestOutcomes": {"nasa": {"outcome": "PROMOTED", "activeSnapshotId": "s2",
+                   "detail": "138 planets added, 181 changed, 4 removed; 362 publication rows added, 43 removed; 2 migrations"}}}}
+        self.assertEqual(rc.source_rows_problems(cov(100, 50), cov(100, 50), monitor)[0], [])
+        self.assertEqual(rc.source_rows_problems(cov(0, 0), cov(100, 50), monitor)[0],
+                         ["nasa-ps: rows fell from 100 to 0 (gate allows 0 removed)", "nasa-ps: attached objects fell from 50 to 0 (gate allows 0 removed)"])
+        # the release that took the promotion may lose what the gate recorded, and no more
+        self.assertEqual(rc.source_rows_problems(cov(57, 46, "s2"), cov(100, 50), monitor)[0], [])
+        self.assertEqual(rc.source_rows_problems(cov(56, 46, "s2"), cov(100, 50), monitor)[0], ["nasa-ps: rows fell from 100 to 56 (gate allows 43 removed)"])
+        self.assertEqual(rc.source_rows_problems(cov(57, 45, "s2"), cov(100, 50), monitor)[0], ["nasa-ps: attached objects fell from 50 to 45 (gate allows 4 removed)"])
+        # the same snapshot again: the old allowance does not carry over
+        self.assertEqual(len(rc.source_rows_problems(cov(57, 46, "s2"), cov(100, 50, "s2"), monitor)[0]), 2)
+        # a source attached to others' objects may lose the objects the promoted gates removed
+        current = cov(57, 46, "s2"); current["sources"]["ads"]["attached"] = 16
+        self.assertEqual(rc.source_rows_problems(current, cov(100, 50), monitor)[0], [])
+        current["sources"]["ads"]["attached"] = 15
+        self.assertEqual(rc.source_rows_problems(current, cov(100, 50), monitor)[0], ["ads: attached objects fell from 20 to 15 (gate allows 4 removed)"])
+        current["sources"]["ads"]["rows"] = 9
+        self.assertIn("ads: rows fell from 10 to 9 (gate allows 0 removed)", rc.source_rows_problems(current, cov(100, 50), monitor)[0])
+        # a source gone from the release; no previous coverage; no coverage at all
+        gone = cov(100, 50); del gone["sources"]["ads"]
+        self.assertEqual(rc.source_rows_problems(gone, cov(100, 50), monitor)[0], ["ads: gone from the release (10 rows before)"])
+        self.assertEqual(rc.source_rows_problems(cov(100, 50), None, monitor), ([], ["2 sources; no previous coverage to compare with"]))
+        self.assertEqual(rc.source_rows_problems({}, cov(100, 50), monitor)[0], ["the new release states no source coverage"])
+        self.assertEqual(rc.gate_removed({"detail": "0 added, 7 changed, 0 removed; 92 ambiguous identities withheld"}), {"objects": 0, "rows": 0})
+        self.assertEqual(rc.gate_removed({"detail": "3 added, 7 changed, 2 removed; 17 migrations"}), {"objects": 2, "rows": 2})
 
     def test_count_drop(self):
         self.assertIsNone(rc.count_drop_problem("ctas", {"candidate_count": 8000}, {"candidate_count": 10000})[0])   # -20%

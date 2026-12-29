@@ -431,6 +431,14 @@ git --git-dir="$DATA_STORE" show "$DATA_TIP:worldsindex/data/manifest.json" >"$C
 check worldsindex.count-drop python3 "$SITE/scripts/release_checks.py" count-drop --product worldsindex \
   --current "$SITE/worldsindex/data/manifest.json" --previous "$CHECK_DIR/previous-manifest.json" \
   || block "the object count dropped by more than 20% against the published release; nothing published"
+# Rows by source (review C, point 3): no source's rows or attached objects may fall by more than its
+# promotion gate recorded as removed, so a renamed provider column cannot pass behind a steady object count.
+git --git-dir="$DATA_STORE" show "$DATA_TIP:worldsindex/data/source-coverage.json" >"$CHECK_DIR/previous-source-coverage.json" 2>/dev/null \
+  || rm -f -- "$CHECK_DIR/previous-source-coverage.json"
+check worldsindex.source-rows python3 "$SITE/scripts/release_checks.py" source-rows \
+  --current "$SITE/worldsindex/data/source-coverage.json" --previous "$CHECK_DIR/previous-source-coverage.json" \
+  --monitor "$SITE/worldsindex/data/source-monitor.json" \
+  || block "a source's rows fell by more than its gate removed; nothing published"
 
 EXPECTED=$(python3 -c 'import json,sys;print(len(json.load(open(sys.argv[1])).get("detailShards",[])))' "$SITE/worldsindex/data/manifest.json" 2>/dev/null || echo 0)
 check worldsindex.shard-count test "$EXPECTED" = "256" \
