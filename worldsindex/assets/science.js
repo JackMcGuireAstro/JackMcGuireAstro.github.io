@@ -319,10 +319,19 @@ export const FORMAL_TEMPERATURE_FLOOR_K = 20;
 export const FORMAL_TEMPERATURE_NOTE = 'Not shown: the catalogue\u2019s equilibrium temperature for this object is below '
   + FORMAL_TEMPERATURE_FLOOR_K + ' K, which is what the formula gives for a companion this far from its star, not a temperature of the object. '
   + 'The value is in the source rows and in every download.';
+export const FORMAL_TEMPERATURE_CALCULATED_NOTE = 'Not shown as a temperature: this release\u2019s own value is below '
+  + FORMAL_TEMPERATURE_FLOOR_K + ' K, which is what the formula gives for a companion this far from its star, not a '
+  + 'temperature of the object. The number, its inputs and its formula are in the downloaded table.';
+
+// The page prints two equilibrium temperatures: the catalogue's own (axis 'equilibriumTemperatureK')
+// and the one this release calculates itself ('equilibrium_temperature' in the calculated-quantities
+// table). The floor is a statement about the quantity, not about who worked it out, so it holds for
+// both: WD 0806-661 b's calculated 1.143 K is as little a temperature as the catalogue's (R0015).
+const FORMAL_TEMPERATURE_KEYS = new Set(['equilibriumTemperatureK', 'equilibrium_temperature']);
 
 /** True when a display value is an equilibrium temperature the page should not print as a temperature. */
 export function isFormalOnlyTemperature(axisKey, value) {
-  if (axisKey !== 'equilibriumTemperatureK') return false;
+  if (!FORMAL_TEMPERATURE_KEYS.has(axisKey)) return false;
   const raw = value && typeof value === 'object' ? value.value : value;
   if (raw === null || raw === undefined || raw === '') return false;
   const number = Number(raw);

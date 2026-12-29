@@ -2,6 +2,7 @@
 // (Framework v2, Track 3b). Everything here is read from release files built by
 // scripts/worldsindex_derived.mjs; the browser only formats and places a marker.
 import { escapeText, safeHref } from './text.js?v=20261226';
+import { isFormalOnlyTemperature, FORMAL_TEMPERATURE_CALCULATED_NOTE } from './science.js?v=20261226';
 const base = new URL('../data/', import.meta.url);
 const esc = escapeText;
 const shards = new Map();
@@ -123,6 +124,12 @@ export async function mountDerived(container, object) {
   const rows = block.quantities.map((q) => {
     const formula = formulas.get(q.code);
     const label = esc(formula?.label ?? q.code);
+    // A calculated equilibrium temperature under the floor is a formal result of the formula, not a
+    // temperature: say so in the same words the rest of the page uses, and keep the number in the
+    // downloaded table (R0015, following the floor of the catalogue's own value).
+    if (q.state === 'calculated' && isFormalOnlyTemperature(q.code, q)) {
+      return `<tr data-state="not-shown" data-code="${esc(q.code)}"><th scope="row">${label} <span class="consensus-badge" data-consensus="non-comparable">not shown</span></th><td colspan="2">${esc(FORMAL_TEMPERATURE_CALCULATED_NOTE)}</td><td>${formulaCell(formula)}</td></tr>`;
+    }
     if (q.state !== 'calculated') return `<tr data-state="not-computed"><th scope="row">${label}</th><td colspan="2"><span class="consensus-badge" data-consensus="non-comparable">not computed</span> ${esc(q.reason?.text ?? '')}</td><td>${formulaCell(formula)}</td></tr>`;
     const archive = q.archive ? `<br><small>Archive value: ${fmt(q.archive.value)} ${esc(UNIT_LABEL[q.archive.unit] ?? q.archive.unit ?? '')}</small>` : '';
     const tag = q.label === 'estimate' ? 'estimate' : q.label === 'estimated' ? 'estimated' : 'calculated';

@@ -240,6 +240,33 @@ class LightcurveBrowserTests(unittest.TestCase):
             self.assertEqual(errors, [])
             page.close()
 
+    def test_a_calculated_temperature_below_the_floor_is_not_printed(self):
+        # 24b (R0015): the floor on equilibrium temperature holds for the value this release
+        # calculates itself, not only for the catalogue's. WD 0806-661 b's 1.143 K is what the
+        # formula gives for a companion 2,500 au from a white dwarf, not a temperature of the
+        # object; 43 of the 5,509 calculated values in this release are under 20 K, 8 under the
+        # 2.7 K of the sky itself. The number stays in the downloaded table.
+        manifest = json.loads((ROOT / "worldsindex" / "data" / "manifest.json").read_text())
+        if not manifest.get("derivedQuantities"):
+            self.skipTest("this release has no calculated quantities")
+        page, errors = self.open(object_id="object-wd-0806-661-b")
+        page.click("#object-tab-system")
+        page.wait_for_selector("#derived-section .derived-table tbody tr", timeout=30000)
+        row = page.locator('#derived-section tr[data-code="equilibrium_temperature"]')
+        if row.count() == 0:
+            page.close()
+            self.skipTest("this release calculates no equilibrium temperature for this object")
+        self.assertEqual(row.get_attribute("data-state"), "not-shown")
+        text = page.text_content('#derived-section tr[data-code="equilibrium_temperature"]')
+        self.assertIn("not shown", text.lower())
+        self.assertIn("below 20 K", text)
+        self.assertNotIn("1.143", text, "the number itself is not printed as a temperature")
+        self.assertIn("Equilibrium temperature", text, "the quantity and its formula stay in the table")
+        csv = page.get_attribute("#derived-csv", "href")
+        self.assertIn("equilibrium_temperature", csv, "the download keeps the value")
+        self.assertEqual(errors, [])
+        page.close()
+
     def test_observe_this_planet_windows_and_ical(self):
         # Track 4: the System & orbit tab's transit planner lists windows at WIRO over the next
         # nights from the release ephemeris, switches site, and downloads an iCal file.

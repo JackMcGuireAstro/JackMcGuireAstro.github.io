@@ -12,6 +12,7 @@ import {
   isFormalOnlyTemperature,
   FORMAL_TEMPERATURE_FLOOR_K,
   FORMAL_TEMPERATURE_NOTE,
+  FORMAL_TEMPERATURE_CALCULATED_NOTE,
 } from '../worldsindex/assets/science.js';
 
 assert.ok(Math.abs(JUPITER_MASS_IN_EARTH_MASSES - 317.8284065946748) < 1e-12);
@@ -220,6 +221,19 @@ assert.equal(isFormalOnlyTemperature('insolationEarth', { value: 0.0004 }), fals
 assert.equal(isFormalOnlyTemperature('eccentricity', { value: 0 }), false);
 assert.match(FORMAL_TEMPERATURE_NOTE, /below 20 K/);
 assert.match(FORMAL_TEMPERATURE_NOTE, /source rows and in every download/);
+
+// 24b: the release's own calculated value follows the same floor (R0015).
+assert.equal(isFormalOnlyTemperature('equilibrium_temperature', { value: 1.143 }), true, 'WD 0806-661 b');
+assert.equal(isFormalOnlyTemperature('equilibrium_temperature', { value: 2.7 }), true);
+assert.equal(isFormalOnlyTemperature('equilibrium_temperature', { value: 19.999 }), true);
+assert.equal(isFormalOnlyTemperature('equilibrium_temperature', { value: 20 }), false);
+assert.equal(isFormalOnlyTemperature('equilibrium_temperature', { value: 1448 }), false);
+assert.equal(isFormalOnlyTemperature('equilibrium_temperature', { value: null }), false);
+assert.equal(isFormalOnlyTemperature('equilibrium_temperature', { state: 'not-computed' }), false);
+assert.equal(isFormalOnlyTemperature('density', { value: 0.001 }), false, 'only the temperature has a floor');
+assert.equal(isFormalOnlyTemperature('insolation', { value: 0.0004 }), false);
+assert.match(FORMAL_TEMPERATURE_CALCULATED_NOTE, /below 20 K/);
+assert.match(FORMAL_TEMPERATURE_CALCULATED_NOTE, /downloaded table/);
 
 // A filter combination that matches nothing says which filter to clear (R0013, queue item 45).
 assert.equal(emptyFilterAdvice({ 'the method filter': 1286, 'the source filter': 594 }),
