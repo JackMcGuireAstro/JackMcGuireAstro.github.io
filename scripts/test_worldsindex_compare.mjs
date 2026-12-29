@@ -206,3 +206,16 @@ test('changelog: new and resolved conflicts between releases; not comparable wit
   assert.equal(diffConflicts(now, null).comparable, false);
   assert.equal(diffConflicts(null, before), null);
 });
+
+test('a property code never ends the id attribute it is written into (queue item 49)', () => {
+  // The id and the aria-labelledby that points at it are attribute values. A code carrying a quote
+  // used to close the attribute, and everything after it became markup the browser then ran.
+  const hostile = { ...product, properties: [{ ...product.properties[0], code: 'orbital_period"><img src=x onerror="boom()">', label: 'Orbital period' }] };
+  const html = compare.compareHtml(hostile, defaultView());
+  const section = html.slice(html.indexOf('<section class="compare-property"'));
+  assert.equal(/<img/.test(section), false, 'no element comes out of a property code');
+  const id = (html.match(/<section class="compare-property" aria-labelledby="([^"]*)"/) || [])[1];
+  assert.ok(id && /^compare-[A-Za-z0-9_-]+$/.test(id), `the id is a token, got ${id}`);
+  assert.ok(html.includes(`<h3 id="${id}">`), 'the heading keeps the id the section points at');
+  assert.match(html, /data-compare-property="orbital_period&quot;&gt;&lt;img/, 'the code itself is still carried, escaped');
+});

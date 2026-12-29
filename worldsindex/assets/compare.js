@@ -389,7 +389,10 @@ function propertySection(product, block, view) {
   const visible = block.rows.map((row, index) => ({ row, index })).filter(({ row }) => isVisible(product, block, row, view));
   const hiddenCandidates = !view.showCandidates && !block.set?.conflict ? block.rows.filter((row) => recordOf(product, row).candidate).length : 0;
   const selections = (block.selections || []).filter((item) => item.basis !== 'not-available');
-  const id = `compare-${block.code}`;
+  // The id and the aria-labelledby that points at it are attribute values, so the code becomes a
+  // token here: anything but letters, digits, dash and underscore would end the attribute and the
+  // rest of the text would be read as markup (queue item 49, 2026-12-28).
+  const id = `compare-${String(block.code ?? '').replace(/[^A-Za-z0-9_-]+/g, '-')}`;
   return `<section class="compare-property" aria-labelledby="${id}" data-compare-property="${esc(block.code)}"${block.set?.conflict ? ' data-conflict="true"' : ''}>`
     + `<h3 id="${id}">${esc(block.label)} <span class="muted">· ${visible.length} of ${block.rows.length} rows shown</span></h3>${setSummary(block)}`
     + (hiddenCandidates ? `<p class="fineprint">${hiddenCandidates} candidate solution${hiddenCandidates === 1 ? ' is' : 's are'} hidden; use “Show candidate solutions”.</p>` : '')
