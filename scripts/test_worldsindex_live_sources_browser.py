@@ -194,6 +194,34 @@ class LiveSourcesBrowserTests(unittest.TestCase):
         self.assertEqual([e for e in errors if "simbad" not in e.lower()], [])
         page.close()
 
+    def test_the_page_says_when_the_relay_is_down(self):
+        # item 38 (R0012): every relayed source fails at once while SIMBAD (direct) answers: the relay is down,
+        # the rows say so, the archives are not blamed, and no CDS notice is raised for the relayed CDS sources.
+        for status, reason in ((None, "the archive could not be reached"), (530, "HTTP 530")):
+            page, errors = self.open()
+
+            def down(route, _request=None, status=status):
+                if status is None:
+                    route.abort()
+                else:
+                    route.fulfill(status=status, content_type="text/plain", body="error code: 1033", headers={"Access-Control-Allow-Origin": "*"})
+
+            page.route(f"{RELAY}/**", down)
+            page.click("[data-live-check]")
+            page.wait_for_function("document.querySelector('[data-live-progress]').textContent.startsWith('Checked all')", timeout=60000)
+            for key in ("nasa-ps", "gaia-dr3", "ads"):
+                row = page.locator(f"[data-live-row='{key}']").inner_text()
+                self.assertIn("The site’s live-data relay is not answering", row)
+                self.assertIn(reason, row)
+                self.assertNotIn("the archive could not be reached)", row.replace(reason, ""))
+            self.assertNotIn("relay", page.locator("[data-live-row='simbad']").inner_text())
+            notice = page.locator("[data-live-outage='relay']")
+            self.assertIn("The site’s live-data relay is not answering", notice.inner_text())
+            self.assertIn("the archives themselves may be fine", notice.inner_text())
+            self.assertEqual(page.locator("[data-live-outage='down'], [data-live-outage='part']").count(), 0)
+            self.assertEqual(errors, [])
+            page.close()
+
     def test_axe_reports_no_wcag_violation(self):
         axe = next((p for p in (ROOT / "node_modules" / "axe-core" / "axe.min.js",
                                 ROOT.parent / "node_modules" / "axe-core" / "axe.min.js") if p.exists()), None)

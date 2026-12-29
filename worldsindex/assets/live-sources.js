@@ -308,6 +308,26 @@ export function cdsOutageHtml(outage, at) {
   if (!outage.online) return `<p class="plain-language-summary" data-live-outage="unknown" role="status"><strong>No archive answered${when}.</strong> Check your connection first. If other sites work, the CDS services may be down: ${link}</p>`;
   return `<p class="plain-language-summary" data-live-outage="part" role="status"><strong>Part of CDS did not answer${when}:</strong> ${names}. Its other services here did. ${link}</p>`;
 }
+// The relay carries eleven of these sources. When every relayed source is silent at once (no connection,
+// a 5xx, or a Cloudflare 52x/530) while a direct source answered, the relay is down, not the archives:
+// say so once, and do not blame each archive in its row. Returns null when any relayed source answered.
+export function relayOutage(results, relay) {
+  if (!relay) return null;
+  const relayed = (r) => Boolean(SOURCES.find(s => s.key === r.key)?.relay);
+  const answered = (r) => r.status === 'ok' || r.status === 'none';
+  const asked = results.filter(r => relayed(r) && (answered(r) || r.status === 'unavailable'));
+  const silent = asked.filter(r => r.silent);
+  if (!asked.length || silent.length !== asked.length) return null;
+  const online = results.some(r => !relayed(r) && answered(r));
+  if (online) for (const r of silent) r.note = `The site’s live-data relay is not answering (${r.reason}); the archive itself may be fine`;
+  return {down: online, online, asked: asked.length, silent: silent.map(r => r.source), reason: silent[0].reason};
+}
+export function relayOutageHtml(outage, at) {
+  if (!outage) return '';
+  const when = at ? ` at ${esc(at.slice(0, 10))} ${esc(clock(at))}` : '';
+  if (outage.down) return `<p class="plain-language-summary" data-live-outage="relay" role="status"><strong>The site’s live-data relay is not answering${when}</strong> (${esc(outage.reason)}). ${outage.asked} sources reach their archives through it, so none of them could be asked; the archives themselves may be fine. The sources this page reads directly did answer. The release values above are unaffected.</p>`;
+  return `<p class="plain-language-summary" data-live-outage="unknown" role="status"><strong>No archive answered${when}.</strong> Check your connection first; if other sites work, the site’s live-data relay may be down.</p>`;
+}
 export async function runSource(spec, ids, ctx, object) {
   const started = Date.now();
   const finish = (r) => ({...r, key: spec.key, source: spec.label, kind: spec.kind, unit: spec.unit || ['row', 'rows'], fetchedAt: new Date().toISOString(), ms: Date.now() - started});
@@ -340,8 +360,9 @@ export async function load(object, records = [], options = {}) {
     result.comparison = compareWithRelease(SOURCES[index], result, base);
     if (options.onRow) options.onRow(result, index);
   });
-  const outage = cdsOutage(results);
-  return {fetchedAt: new Date().toISOString(), relay, fresh: Boolean(options.fresh), results, ids, baseline: base, object, outage};
+  const relayDown = relayOutage(results, relay);
+  const outage = relayDown ? null : cdsOutage(results);
+  return {fetchedAt: new Date().toISOString(), relay, fresh: Boolean(options.fresh), results, ids, baseline: base, object, outage, relayOutage: relayDown};
 }
 
 // ------------------------------------------------------------------ memory (this browser only)
@@ -419,7 +440,7 @@ function spectrumSvg(points, label) {
 // The detail tables under the rows, drawn once everything has answered.
 export function extrasHtml(result) {
   const by = Object.fromEntries(result.results.map(r => [r.key, r])), object = result.object;
-  let html = cdsOutageHtml(result.outage, result.fetchedAt);
+  let html = relayOutageHtml(result.relayOutage, result.fetchedAt) + cdsOutageHtml(result.outage, result.fetchedAt);
   const spec = by['nasa-spectra'];
   if (spec?.status === 'ok') {
     const rows = spec.rows;
@@ -467,7 +488,7 @@ export function mountLiveSources(container, object, records = [], options = {}) 
         li.dataset.liveStatus = result.status; li.innerHTML = rowHtml(spec, result, base, seen);
         progress.textContent = `Checked ${done} of ${SOURCES.length} sources${news ? ` · ${news} with something new since the release` : ''}`;
       }});
-      if (last.outage?.down) for (const result of last.results) if (result.silent) row(result.key).innerHTML = rowHtml(SOURCES.find(s => s.key === result.key), result, base, seen);
+      if (last.outage?.down || last.relayOutage?.down) for (const result of last.results) if (result.silent) row(result.key).innerHTML = rowHtml(SOURCES.find(s => s.key === result.key), result, base, seen);
       out.innerHTML = extrasHtml(last);
       progress.textContent = `Checked all ${SOURCES.length} sources at ${clock(last.fetchedAt)}${news ? ` · ${news} with something new since the release` : ' · nothing newer than the release was found'}`;
       writeSeen(object.objectId, last);
