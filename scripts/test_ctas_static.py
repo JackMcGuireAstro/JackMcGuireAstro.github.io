@@ -1203,6 +1203,52 @@ def _check_replay_timeline(candidate):
             CHECK.assertIsNone(row.get("public_available_at"))
 
 
+class FirstScreenBoundTests(unittest.TestCase):
+    COLUMNS = ("event_id", "ra_deg", "dec_deg", "discovery_magnitude", "discovery_time")
+    NOW = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
+
+    def rows(self, ages):
+        return [[str(i), 1.123456789, -2.987654321, 19.123456, (self.NOW - timedelta(days=a)).isoformat()]
+                for i, a in enumerate(ages)]
+
+    def test_sky_rows_keep_the_longest_window_that_fits(self):
+        rows = self.rows([0.5] * 3 + [20] * 3 + [60] * 3)
+        for budget, days, count in ((10**6, 90, 9), (400, 30, 6), (160, 7, 3)):
+            kept, window = EXPORTER.bounded_sky_rows(rows, self.COLUMNS, self.NOW, [90, 30, 7, 1], budget)
+            self.assertEqual((window, len(kept)), (days, count))
+        self.assertEqual(kept[0][1:], [1.12346, -2.98765, 19.12, "2026-12-25T00:00:00Z"])
+
+    def test_the_seven_day_floor_is_cut_to_the_newest_rows_that_fit(self):
+        # About 3,000 reports a day would put 7 days of sky rows over the budget by themselves.
+        rows = self.rows([0.2, 0.4, 1.5, 2.5, 3.5, 6.5] + [20] * 3)
+        rounded, _ = EXPORTER.bounded_sky_rows(rows, self.COLUMNS, self.NOW, [90], 10**6)
+        budget = len(json.dumps(rounded[:4], separators=(",", ":")).encode())   # room for the newest four only
+        kept, window = EXPORTER.bounded_sky_rows(rows, self.COLUMNS, self.NOW, [90, 30, 7, 1], budget)
+        self.assertEqual([r[0] for r in kept], ["0", "1", "2", "3"])          # the newest four
+        self.assertEqual(window, 2)                                            # whole days they cover
+        self.assertLessEqual(len(json.dumps(kept, separators=(",", ":")).encode()), budget)
+        kept, window = EXPORTER.bounded_sky_rows(rows, self.COLUMNS, self.NOW, [90, 30, 7, 1], 10**6)
+        self.assertEqual((window, len(kept)), (90, 9))
+
+    def test_recent_rows_are_capped_by_score_and_keep_the_newest(self):
+        newest = [{"event_id": str(i)} for i in range(EXPORTER.RECENT_ROWS_MAX + 50)]
+        ids = EXPORTER.carried_recent_ids(newest, list(reversed(newest)))
+        self.assertEqual(len(ids), EXPORTER.RECENT_ROWS_MAX + EXPORTER.NEWEST_REPORT_COUNT)
+        self.assertEqual(ids[:3], ["0", "1", "2"])
+        self.assertEqual(ids, sorted(ids, key=int))
+
+
+class SizeHeadroomTests(unittest.TestCase):
+    def test_warns_at_80_percent(self):
+        script = ROOT / "scripts/check_size_headroom.py"
+        maximum = EXPORTER.LIVE_SUMMARY_MAX_BYTES
+        for share, code in ((0.79, 0), (0.81, 1)):
+            with tempfile.TemporaryDirectory() as folder:
+                Path(folder, "live-summary.json").write_text("{}".ljust(int(maximum * share)))
+                result = subprocess.run([sys.executable, str(script), "--data-dir", folder], capture_output=True, text=True)
+                self.assertEqual(result.returncode, code, result.stdout + result.stderr)
+
+
 class CertificateAndArtifactTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -1534,7 +1580,6 @@ class CertificateAndArtifactTests(unittest.TestCase):
     def test_first_screen_loads_a_summary_not_the_complete_catalog(self):
         """The page must be usable without downloading every retained record."""
         self.assertEqual(self.summary["schema"], EXPORTER.LIVE_SUMMARY_SCHEMA)
-        self.assertLessEqual(len(self.summary_raw), EXPORTER.LIVE_SUMMARY_MAX_BYTES)
         self.assertFalse((self.data_dir / "catalog-bootstrap.json").exists(),
                          "the duplicated bootstrap bytes must not be republished")
         self.assertEqual(
@@ -1545,6 +1590,10 @@ class CertificateAndArtifactTests(unittest.TestCase):
         # first-screen records.
         self.assertEqual(self.summary["candidate_count"], self.index["candidate_count"])
         self.assertLess(len(self.summary["candidate_rows"]), self.summary["candidate_count"])
+        # The one blocking size line: a summary over the 8 MiB limit itself never publishes.
+        # The 80% headroom warning (ctas.size-headroom) and the advisory budget test come first.
+        self.assertLessEqual(len(self.summary_raw), EXPORTER.LIVE_SUMMARY_MAX_BYTES,
+                             "the first-screen summary is over LIVE_SUMMARY_MAX_BYTES: blocking")
         self.assertEqual(self.summary["candidate_columns"], list(EXPORTER.CATALOG_CANDIDATE_COLUMNS))
         summary_ids = {
             row[EXPORTER.CATALOG_CANDIDATE_COLUMNS.index("event_id")]
@@ -1561,6 +1610,18 @@ class CertificateAndArtifactTests(unittest.TestCase):
             len(self.summary["recent_reports"]["newest_event_ids"]),
             min(EXPORTER.NEWEST_REPORT_COUNT, self.summary["recent_reports"]["count"]),
         )
+
+    def test_first_screen_summary_is_within_its_byte_budget(self):
+        """The 80% headroom line, advisory in check-classes.json; the 8 MiB line itself blocks
+        in test_first_screen_loads_a_summary_not_the_complete_catalog."""
+        self.assertLessEqual(len(self.summary_raw), int(EXPORTER.LIVE_SUMMARY_MAX_BYTES * 0.8))
+
+    def test_first_screen_lists_are_bounded(self):
+        recent = self.summary["recent_reports"]
+        self.assertLessEqual(len(recent["event_ids"]), EXPORTER.RECENT_ROWS_MAX + EXPORTER.NEWEST_REPORT_COUNT)
+        self.assertEqual(recent["event_ids_complete"], len(recent["event_ids"]) == recent["count"])
+        self.assertIn(self.summary["sky"]["rows_window_days"], (*range(0, 8), 30, 90))
+        self.assertLessEqual(len(json.dumps(self.summary["sky"]["rows"], separators=(",", ":")).encode()), EXPORTER.SKY_ROWS_MAX_BYTES)
 
     def test_default_leaderboard_excludes_non_target_records(self):
         """A terrestrial flash or a retraction is searchable, never a target."""
@@ -1646,6 +1707,17 @@ class CertificateAndArtifactTests(unittest.TestCase):
                 self.certificate["files"][relative]["sha256"],
                 hashlib.sha256((ROOT / relative).read_bytes()).hexdigest(),
             )
+
+    def test_front_page_counts_every_recent_report_not_the_carried_rows(self):
+        # Review C, item 1: with RECENT_ROWS_MAX rows carried, "Latest 3 of N" must still say the
+        # count of the whole 24-hour window, which the summary keeps in recent_reports.count.
+        app = (ROOT / "ctas/app.js").read_text()
+        self.assertIn('"Latest 3 of " + recentReportCount(stream.length).toLocaleString()', app)
+        self.assertNotIn('"Latest 3 of " + stream.length.toLocaleString()', app)
+        self.assertIn("Math.max(carried, Number(recent.count) || 0)", app)
+        # other readers of the shortened list
+        self.assertIn("ctas/data/catalog-index.json", (ROOT / "tools/lib/run-cart-items.js").read_text())
+        self.assertNotIn("ctas/data/live-summary.json", (ROOT / "tools/lib/run-cart-items.js").read_text())
 
     def test_uuid_routes_and_alias_routes_remain_distinct(self):
         app = (ROOT / "ctas/app.js").read_text()

@@ -294,8 +294,10 @@ const page = { building: 0, source: null, noteEditing: false, ctasIndex: null, e
 
 async function loadCtasIndex() {
   if (page.ctasIndex) return page.ctasIndex;
-  const r = await fetch("../ctas/data/live-summary.json", { cache: "no-cache" });
-  if (!r.ok) throw Error(`CTAS summary unavailable (${r.status})`);
+  // The complete catalog index: the first-screen summary carries full rows for at most 200 of
+  // the day's reports, and the planner must see every follow-up target. Same columns.
+  const r = await fetch("../ctas/data/catalog-index.json", { cache: "no-cache" });
+  if (!r.ok) throw Error(`CTAS catalog index unavailable (${r.status})`);
   const summary = await r.json();
   page.ctasIndex = { summary, index: ctasIndex(summary) };
   return page.ctasIndex;

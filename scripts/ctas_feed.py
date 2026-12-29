@@ -4,10 +4,10 @@
 Two products, both deterministic and without any network:
 
 1. ctas/data/feed.xml (unchanged since 2026-09): strong new follow-up targets from the
-   release's first-screen summary (ctas/data/live-summary.json), discovered in the last
+   release's complete catalog index (ctas/data/catalog-index.json), discovered in the last
    FEED_DAYS days relative to the newest discovery, CTAS score >= FEED_MIN_SCORE.
 
-       ctas_feed.py [--summary ctas/data/live-summary.json] [--output ctas/data/feed.xml]
+       ctas_feed.py [--rows ctas/data/catalog-index.json] [--output ctas/data/feed.xml]
 
 2. ctas/data/feeds/ (Framework v2 Track 1, 2026-10-19), written by the exporter from the
    complete compact index and indexed by ctas/data/feeds/index.json:
@@ -480,7 +480,8 @@ def write_feeds(index: dict[str, Any], site_root: Path, *, generated_at: str | N
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--summary", default="ctas/data/live-summary.json")
+    parser.add_argument("--rows", "--summary", dest="rows", default="ctas/data/catalog-index.json",
+                        help="candidate_columns and candidate_rows to select from: the complete catalog index, not the bounded summary")
     parser.add_argument("--output", default="ctas/data/feed.xml")
     parser.add_argument("--catalog-index", default=None, help="write the per-category and per-region feeds from this compact index")
     parser.add_argument("--feeds-dir", default=FEEDS_DIR, help=f"where the feeds go, relative to the site root (default {FEEDS_DIR})")
@@ -492,7 +493,7 @@ def main(argv: list[str] | None = None) -> int:
         document = write_feeds(json.loads(Path(args.catalog_index).read_text(encoding="utf-8")), Path(args.site_root))
         print(f"feeds: {document['feed_count']} feeds (Atom and JSON Feed) -> {args.site_root}/{FEEDS_DIR}")
         return 0
-    text = render(json.loads(Path(args.summary).read_text(encoding="utf-8")))
+    text = render(json.loads(Path(args.rows).read_text(encoding="utf-8")))
     output = Path(args.output)
     temporary = output.with_suffix(".xml.tmp")
     temporary.write_text(text, encoding="utf-8")

@@ -69,6 +69,27 @@ class FeedTests(unittest.TestCase):
         self.assertGreater(len(root.findall(f"{ATOM}entry")), 0)
 
 
+class BoundedSummaryTests(unittest.TestCase):
+    """The first screen carries full rows for the best-scored reports of the last 24 hours only
+    (review C, item 1): the feed must come from the complete catalog index."""
+
+    def test_feed_is_built_from_the_complete_index_not_the_bounded_summary(self):
+        import tempfile
+        strong_but_uncarried = ["e9", "AT 2026new", "follow-up-target-candidate", "2026-10-01T04:00:00Z", 63.5, None, 18.9, "Rubin", 1, 2, None]
+        capped_summary = summary(ROWS)
+        complete_index = summary(ROWS + [strong_but_uncarried])
+        with tempfile.TemporaryDirectory() as folder:
+            index_path, out = Path(folder) / "catalog-index.json", Path(folder) / "feed.xml"
+            index_path.write_text(json.dumps(complete_index))
+            self.assertEqual(ctas_feed.main(["--rows", str(index_path), "--output", str(out)]), 0)
+            ids = [e.findtext(f"{ATOM}id") for e in ET.fromstring(out.read_text()).findall(f"{ATOM}entry")]
+        self.assertTrue(any(i.endswith("e9") for i in ids), ids)
+        self.assertNotIn("e9", [r["event_id"] for r in ctas_feed.select_targets(capped_summary)])
+        publish = (Path(__file__).resolve().parent / "publish_ctas.sh").read_text()
+        self.assertIn("ctas_feed.py --rows ctas/data/catalog-index.json --output ctas/data/feed.xml", publish)
+        self.assertNotIn("ctas_feed.py --summary ctas/data/live-summary.json", publish)
+
+
 INDEX_COLUMNS = ["event_id", "name", "event_type", "primary_messenger", "ranking_channel", "record_role", "status", "classification",
                  "ra_deg", "dec_deg", "ctas_score", "discovery_time", "discovery_survey", "discovery_magnitude",
                  "latest_classification_at", "latest_spectrum_at", "latest_messenger_at", "latest_retraction_at", "detail_chunk"]

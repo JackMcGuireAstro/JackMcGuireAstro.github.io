@@ -221,8 +221,10 @@ async function loadObservingWindows() {
 
 async function loadCtas() {
   if (state.ctas) return state.ctas;
-  const r = await fetch("../ctas/data/live-summary.json", { cache: "no-cache" });
-  if (!r.ok) throw Error(`CTAS summary unavailable (${r.status})`);
+  // The complete catalog index: the first-screen summary carries full rows for at most 200 of
+  // the day's reports, and the planner must see every follow-up target. Same columns.
+  const r = await fetch("../ctas/data/catalog-index.json", { cache: "no-cache" });
+  if (!r.ok) throw Error(`CTAS catalog index unavailable (${r.status})`);
   state.ctas = ctasTargets(await r.json());
   return state.ctas;
 }

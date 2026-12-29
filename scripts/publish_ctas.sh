@@ -451,8 +451,9 @@ phase_done link-check
 check ctas.rebind-link-health python3 scripts/export_ctas_snapshot.py --rebind-link-health --output-dir ctas/data \
   || block "verification-report link-health binding failed; nothing committed"
 phase_done bind-link-health
-# Atom feed of strong new follow-up targets, from the final first-screen summary.
-check ctas.feed-build python3 scripts/ctas_feed.py --summary ctas/data/live-summary.json --output ctas/data/feed.xml \
+# Atom feed of strong new follow-up targets, from the complete catalog index (the first-screen
+# summary carries full rows for at most RECENT_ROWS_MAX reports of the last 24 hours).
+check ctas.feed-build python3 scripts/ctas_feed.py --rows ctas/data/catalog-index.json --output ctas/data/feed.xml \
   || block "new-target feed failed; nothing committed"
 
 # The manifests' file sets below are one integrity check (data-branch layout): a `die`
@@ -746,6 +747,8 @@ done
 # Every published JSON file against its JSON Schema (ctas/schemas, named by
 # ctas/openapi.yaml); the sampling rule for the 4,096 chunk roots is printed by the
 # validator and stated in its docstring.
+check ctas.size-headroom python3 scripts/check_size_headroom.py --data-dir ctas/data \
+  || block "size-headroom check failed to classify"
 check ctas.schemas python3 scripts/validate_ctas_schemas.py \
   || block "published JSON does not validate against ctas/schemas; nothing committed"
 phase_done validate_ctas_schemas.py

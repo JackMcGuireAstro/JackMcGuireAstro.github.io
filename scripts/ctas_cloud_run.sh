@@ -103,6 +103,44 @@ push_report() {  # push_report <failed|fallback|blocked>
     || echo "WARN  could not push the run report"
 }
 
+# Public per-run record (scripts/ctas_run_record.py): peak memory of each publish step and
+# the status of every TNS request. A failure here is a WARN and never stops the cycle.
+RUN_STARTED=$(date +%s)
+MEM_PID=""
+stop_mem_record() {
+  [ -n "$MEM_PID" ] || return 0
+  kill "$MEM_PID" 2>/dev/null
+  wait "$MEM_PID" 2>/dev/null
+  MEM_PID=""
+}
+record_run() {
+  [ "$DRY_RUN" != "1" ] && [ -f "${DATA:-}/soc.db" ] || return 0
+  timeout --foreground 120 python3 "$SITE/scripts/ctas_run_record.py" push --repo-dir "$SITE" \
+    --db "$DATA/soc.db" --since "$RUN_STARTED" --request "$WORK/gap-download.json" --samples "$WORK/mem-fine.tsv" \
+    --log "$LOGS/publish/publish.log" --log "$LOGS/publish-fallback/publish.log" \
+    --secret-env "$SECRET_ENV" --secret-file "$BACKEND/.env" >/dev/null 2>&1 \
+    || say "WARN  could not push the run record"
+}
+
+# One-time gap fill (backend: supernova_watch.tns_gap_fill): one request for the TNS full file.
+# Off unless the person starting the workflow chose it; "count" writes nothing. Chained and
+# scheduled runs have no input, so it never repeats by itself. A failure never stops the cycle.
+gap_fill() {
+  local args=()
+  case "${CTAS_GAP_FILL:-off}" in
+    off) return 0 ;;
+    count) ;;
+    apply) args=(--apply) ;;
+    *) say "WARN  unknown CTAS_GAP_FILL value; gap fill not run"; return 0 ;;
+  esac
+  ( cd "$BACKEND" && timeout --foreground 600 python3 -m supernova_watch.tns_gap_fill "$WORK/tns-full.zip" \
+      --download --record "$WORK/gap-download.json" --since "${CTAS_GAP_SINCE:-2026-12-01}" \
+      --max-seconds 300 ${args[@]+"${args[@]}"} ) >"$LOGS/gap-fill.log" 2>&1 \
+    || say "WARN  the gap fill did not finish (see the lines below)"
+  grep -v '^ *$' "$LOGS/gap-fill.log" | tail -15 | sed 's/^/gap fill: /' | tee -a "$LOGS/runner.log"
+  rm -f -- "$WORK/tns-full.zip"
+}
+
 COLLECTOR_PID=""
 stop_collector() {
   [ -n "$COLLECTOR_PID" ] || return 0
@@ -397,7 +435,9 @@ on_exit() {
   stop_collector
   rm -f -- "$FROZEN"
   stop_sampler
+  stop_mem_record
   resource_summary
+  record_run
   if [ "$status" -ne 0 ]; then
     [ -s "$DECISION" ] || printf '{"action": "block", "reason": "run-failed", "explanation": "the run failed (exit %s) before or outside the release checks", "main_commit": "%s", "blocking": []}\n' "$status" "$MAIN_COMMIT" >"$DECISION"
     sync_issues
@@ -481,6 +521,11 @@ say "collected for $COLLECT_MINUTES minutes"
 # The collector stops first: its memory plus the exporter's peak no longer fits the runner.
 stop_collector
 set_phase publish
+gap_fill      # off unless a person started this run with gap_fill=count or apply
+record_run    # the TNS outcomes now, so a run that dies while publishing still leaves them
+rm -f -- "$WORK/mem-fine.tsv"
+python3 "$SITE/scripts/ctas_run_record.py" sample --out "$WORK/mem-fine.tsv" >/dev/null 2>&1 &
+MEM_PID=$!
 PUBLISH_ARGS=()
 [ "$DRY_RUN" = "1" ] && PUBLISH_ARGS=(--dry-run)
 # CTAS_SNAPSHOT_METHOD is left unset: "auto" already takes a full backup on Linux (no

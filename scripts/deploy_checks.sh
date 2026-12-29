@@ -155,6 +155,7 @@ group_ctas_static() {
   check ctas.test_ctas_interop python3 scripts/test_ctas_interop.py
   check ctas.test_ctas_changelog python3 scripts/test_ctas_changelog.py
   check ctas.front.sky node scripts/test_ctas_sky.js
+  check ctas.front.status node scripts/test_ctas_status.js
   check ctas.test_ctas_screens python3 scripts/test_ctas_screens.py
   check ctas.front.screens node scripts/test_ctas_screens.js
   check ctas.test_ctas_comparison python3 scripts/test_ctas_comparison.py

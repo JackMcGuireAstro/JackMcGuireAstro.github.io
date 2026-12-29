@@ -117,7 +117,7 @@
    "scopes": [
     "ctas-publish"
    ],
-   "what": "scripts/ctas_feed.py writes feed.xml from the final live summary",
+   "what": "scripts/ctas_feed.py writes feed.xml from the complete catalog index",
    "baseline": true,
    "prerequisite": true
   },
@@ -177,6 +177,14 @@
    "what": "ctas/sky.js pure parts (front-end unit tests)",
    "baseline": true
   },
+  "ctas.front.status": {
+   "class": "advisory",
+   "scopes": [
+    "deploy"
+   ],
+   "what": "ctas/status.js link-address check (front-end unit test)",
+   "baseline": true
+  },
   "ctas.front.spectrum-ascii": {
    "class": "advisory",
    "scopes": [
@@ -201,6 +209,14 @@
    "what": "certificate gate alias-index-integrity",
    "baseline": true
   },
+ "ctas.size-headroom": {
+  "class": "advisory",
+  "scopes": [
+   "ctas-publish"
+  ],
+  "what": "early warning: a published file has passed 80% of a size limit",
+  "baseline": true
+ },
   "ctas.gate.bootstrap-performance-budget": {
    "class": "advisory",
    "scopes": [
@@ -806,6 +822,10 @@
      "advisory"
     ],
     [
+     "^CertificateAndArtifactTests\\.test_first_screen_summary_is_within_its_byte_budget$",
+     "advisory"
+    ],
+    [
      "^CertificateAndArtifactTests\\.test_public_workspace_defaults_are_calm_without_removing_features$",
      "advisory"
     ],
@@ -818,7 +838,7 @@
      "advisory"
     ]
    ],
-   "notes": "Four tests are advisory: one pins real regression events by name (renames and retirements are legitimate), three read page copy. The test that compares the certificate's bound code with this tree (step 12 in the deploy) stays integrity."
+   "notes": "Five tests are advisory: one is the first-screen byte budget, one pins real regression events by name (renames and retirements are legitimate), three read page copy. The test that compares the certificate's bound code with this tree (step 12 in the deploy) stays integrity."
   },
   "ctas.test_ctas_required_keys": {
    "class": "integrity",

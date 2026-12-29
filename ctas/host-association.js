@@ -38,6 +38,8 @@
     });
   }
   function finite(value) { return typeof value === "number" && isFinite(value); }
+  // A link address from a release file is used only when it is http(s); anything else is shown as text.
+  function httpUrl(value) { return typeof value === "string" && /^https?:\/\/[^\s"'<>]+$/.test(value) ? value : null; }
   function fixed(value, digits) { return finite(value) ? value.toFixed(digits) : "—"; }
 
   function block(candidate) {
@@ -72,7 +74,7 @@
     if (!complete(row)) return "<p><strong>Host posterior</strong>: not computed — " + esc(row.notComputedReason) + "</p>";
     var r = row.result;
     var rows = (r.candidates || []).slice(0, 8).map(function (c) {
-      var name = c.sourceUrl ? '<a href="' + esc(c.sourceUrl) + '" rel="noopener" target="_blank">' + esc(c.name) + "</a>" : esc(c.name);
+      var name = httpUrl(c.sourceUrl) ? '<a href="' + esc(c.sourceUrl) + '" rel="noopener" target="_blank">' + esc(c.name) + "</a>" : esc(c.name);
       return "<tr><td>" + esc(c.rank) + '</td><th scope="row">' + name + " <small>" + esc((c.types || []).join(", ")) + "</small></th><td>" +
         esc((c.catalogs || []).join(", ")) + "</td><td>" + fixed(c.separationArcsec, 2) + "″</td><td>" + fixed(c.fractionalOffset, 2) +
         " <small>(" + esc(BASIS[c.offsetBasis] || c.offsetBasis) + ")</small></td><td>" + redshiftText(c.redshifts) + "</td><td>" + fixed(c.posterior, 3) + "</td></tr>";
@@ -167,7 +169,7 @@
       parts.push(extinctionSection(run(value, "extinction-and-point-source")));
       parts.push(stellarSection(run(value, "stellar-counterpart")));
       (value.externalLinks || []).forEach(function (link) {
-        parts.push('<p><a href="' + esc(link.url) + '" rel="noopener" target="_blank">' + esc(link.label) + "</a> <small>" + esc(link.note || "") + "</small></p>");
+        parts.push("<p>" + (httpUrl(link.url) ? '<a href="' + esc(link.url) + '" rel="noopener" target="_blank">' + esc(link.label) + "</a>" : esc(link.label)) + " <small>" + esc(link.note || "") + "</small></p>");
       });
     }
     var claim = value ? '<p class="ctas-claim-boundary">' + esc((run(value, "host-posterior") || value.runs[0]).claimBoundary) + "</p>" : "";
@@ -250,5 +252,5 @@
     });
   }
 
-  return {panel: panel, populationHtml: populationHtml, stampUrls: stampUrls, ztfObject: ztfObject, install: install};
+  return {panel: panel, populationHtml: populationHtml, stampUrls: stampUrls, ztfObject: ztfObject, install: install, httpUrl: httpUrl};
 }));

@@ -47,7 +47,7 @@
     "ctas/observer.js?v=20261104",
     "ctas/followup.js?v=20261029",
     "ctas/workbench.js?v=20261019",
-    "ctas/sky.js?v=20261030",
+    "ctas/sky.js?v=20261226",
     "ctas/changelog.js?v=20261019",
     "ctas/lightcurve-summary.js?v=20261004",
     "ctas/spectrum-ascii.js?v=20261011",
@@ -1576,7 +1576,7 @@
       return Number.isFinite(discovery) && discovery >= cutoff;
     }).sort(function (a, b) { return Date.parse(b.discovery_time) - Date.parse(a.discovery_time); });
     var title = document.getElementById("ctas-stream-title");
-    if (title) title.textContent = "Latest 3 of " + stream.length.toLocaleString() + " reported in the last 24 hours";
+    if (title) title.textContent = "Latest 3 of " + recentReportCount(stream.length).toLocaleString() + " reported in the last 24 hours";
     el.stream.innerHTML = stream.slice(0, 3).map(function (candidate, index) {
       var counts = candidate.follow_up_counts || {};
       var evidence = [counts.observations ? counts.observations + " obs" : "", counts.spectra ? counts.spectra + " spectra" : "",
@@ -1800,6 +1800,7 @@
       (rows.length > top.length ? '<a href="#ranked-candidates" data-search-show-all>Show all ' + rows.length.toLocaleString() + " in the table</a>" : "");
   }
   function renderTable() {
+    if (tableNeedsCompleteCatalog() && !state.completeCatalogLoaded) loadCompleteCatalog().catch(function () {});
     renderFollowupExamples();
     var rows = visible(), shown = rows.slice(0, state.shown);
     renderSearchAnswer(rows);
@@ -1852,8 +1853,27 @@
     repaintCandidateLinks(false);
   }
 
+  function recentReportCount(carried) {
+    // The summary carries full rows for the best-scored reports only; its count covers them all.
+    var recent = (state.snapshot || {}).recent_reports || {};
+    if (state.completeCatalogLoaded || recent.event_ids_complete !== false || !filtersAreDefault()) return carried;
+    return Math.max(carried, Number(recent.count) || 0);
+  }
+  function filtersAreDefault() {
+    return !(state.q || state.cls || state.msg || state.stat || state.survey || state.from || state.to || state.spectrum || state.conflict ||
+      state.lcfit || state.broker || state.host || state.prior || state.unusual || state.richness || state.magMin !== null && state.magMin !== undefined ||
+      state.magMax !== null && state.magMax !== undefined || state.scoreMin !== null && state.scoreMin !== undefined || state.scoreMax !== null && state.scoreMax !== undefined ||
+      state.coneRadius !== null && state.coneRadius !== undefined);
+  }
+  function skyRowsDays() {
+    var days = Number((((state.snapshot || {}).sky) || {}).rows_window_days);
+    return Number.isFinite(days) ? days : 90;
+  }
+  function tableNeedsCompleteCatalog() {
+    return state.preset === "today" && ((state.snapshot || {}).recent_reports || {}).event_ids_complete === false;
+  }
   function skyNeedsCompleteCatalog() {
-    return state.skyDays > 90 || Boolean(state.q || state.msg || state.stat || state.survey || state.spectrum || state.conflict || state.lcfit || state.broker || state.host || state.prior || state.unusual || state.richness ||
+    return state.skyDays > skyRowsDays() || Boolean(state.q || state.msg || state.stat || state.survey || state.spectrum || state.conflict || state.lcfit || state.broker || state.host || state.prior || state.unusual || state.richness ||
       ["all", "priority", "today", "newest", "bright", "unclassified"].indexOf(state.preset) === -1);
   }
   function skyRows() {
@@ -1975,7 +1995,7 @@
           var active = item === button; item.classList.toggle("is-active", active); item.setAttribute("aria-pressed", active ? "true" : "false");
         });
         drawSky(); syncFilterRoute();
-        if (state.skyDays > 90 && !state.completeCatalogLoaded) loadCompleteCatalog().catch(function () {});
+        if (state.skyDays > skyRowsDays() && !state.completeCatalogLoaded) loadCompleteCatalog().catch(function () {});
       });
     });
     if (!el.sky) return;
@@ -2713,6 +2733,7 @@
     if (el.toolbar) el.toolbar.hidden = !state.candidates.length;
     populateFilters(); restoreFiltersFromRoute();
     renderStatus(); renderOverview(); renderCatalogDownloads(); renderSourceUniverse(); renderReleaseHistory(); renderTable(); drawSky();
+    if ((skyNeedsCompleteCatalog() || tableNeedsCompleteCatalog()) && !state.completeCatalogLoaded) loadCompleteCatalog().catch(function () {});
     window.dispatchEvent(new CustomEvent("ctas:snapshot", {detail: {snapshot: state.snapshot, status: state.status,
       candidates: state.candidates, sourceUniverse: state.sourceUniverse, releaseHistory: state.releaseHistory,
       catalogManifest: state.catalogManifest, cached: state.cachedSnapshot}}));

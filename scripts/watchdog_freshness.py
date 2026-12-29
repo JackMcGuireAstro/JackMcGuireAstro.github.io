@@ -331,6 +331,23 @@ def lost_runner(run_jobs):
                for text in messages or [])
 
 
+def blocked_cause(report):
+    """One line from a publisher's newest run report (reports/<workflow>/latest.json on the
+    run-reports branch) when a release check blocked it: the check and its blocking_detail,
+    so the alert names the cause and not only the failed step. None otherwise."""
+    if not isinstance(report, dict) or report.get("outcome") != "blocked":
+        return None
+    decision = report.get("decision") if isinstance(report.get("decision"), dict) else {}
+    checks = decision.get("blocking") or report.get("failing_checks") or []
+    detail = str(decision.get("blocking_detail") or report.get("failing_check") or "")[:200]
+    text = "blocked by " + (", ".join(str(c) for c in checks) or "a release check")
+    if detail:
+        text += f" ({detail})"
+    if report.get("written_at"):
+        text += f" at {report['written_at']}"
+    return text
+
+
 def describe_runs(runs, run_jobs, now, window_hours):
     """Reduce `gh run list --json conclusion,status,createdAt,url,databaseId` output for one
     cloud workflow (newest first) to the facts the run-result check uses.
@@ -482,7 +499,7 @@ def render_early_markdown(report, site_url, mention=""):
 def evaluate(ctas_status, ctas_error, worldsindex_manifest, worldsindex_error, deploy, now=None,
              ctas_runs=None, worldsindex_runs=None, run_jobs=None,
              ctas_marker=None, ctas_marker_error=None, worldsindex_marker=None, worldsindex_marker_error=None,
-             ctas_branch=None, worldsindex_branch=None, deploy_jobs=None,
+             ctas_branch=None, worldsindex_branch=None, deploy_jobs=None, run_reports=None,
              **thresholds):
     """Return the full report. Pure function: everything it needs is passed in."""
     now = now or dt.datetime.now(UTC)
@@ -569,6 +586,10 @@ def evaluate(ctas_status, ctas_error, worldsindex_manifest, worldsindex_error, d
             continue
         step = f" in step '{summary['failed_step']}'" if summary.get("failed_step") else ""
         newest = f" (newest: {summary['newest_failed_url']})" if summary.get("newest_failed_url") else ""
+        cause = blocked_cause((run_reports or {}).get(name))
+        if cause:
+            summary["blocking_detail"] = cause
+            newest += f"; its run report says: {cause}"
         component = ctas if name == "ctas" else worlds
         last_update = parse_utc(component.get("last_update"))
         since = parse_utc(failing_since)
@@ -912,6 +933,12 @@ def main(argv=None):
     deploy = optional_json(args.deploy_json, "deploy status")
     ctas_branch, worlds_branch = read_branches(args, optional_json)
     deploy_jobs = optional_json(args.deploy_jobs_json, "failed deploy run")
+    run_reports = {}
+    for name, relative in (("ctas", "reports/ctas-cloud/latest.json"), ("worldsindex", "reports/worldsindex-release/latest.json")):
+        if args.raw_base:  # one small fetch each; the alert then names the blocking check
+            document, error = fetch_json(f"{args.raw_base.rstrip('/')}/run-reports/{relative}", attempts=1)
+            if document is not None:
+                run_reports[name] = document
     ctas_runs = optional_json(args.ctas_runs_json, "CTAS run list")
     worlds_runs = optional_json(args.worldsindex_runs_json, "WorldsIndex run list")
     run_jobs = {}
@@ -927,6 +954,7 @@ def main(argv=None):
                       ctas_marker=ctas_marker, ctas_marker_error=ctas_marker_error,
                       worldsindex_marker=worlds_marker, worldsindex_marker_error=worlds_marker_error,
                       ctas_branch=ctas_branch, worldsindex_branch=worlds_branch, deploy_jobs=deploy_jobs,
+                      run_reports=run_reports,
                       **{key: getattr(args, key) for key in DEFAULT_THRESHOLDS})
     markdown = render_markdown(report, base, args.mention)
     if args.report:

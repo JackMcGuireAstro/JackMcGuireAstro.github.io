@@ -35,6 +35,8 @@
     "check-history"];
 
   function text(value) { return value === null || value === undefined ? "" : String(value); }
+  // A link address from a release file or a live reply is used only when it is http(s).
+  function httpUrl(value) { return typeof value === "string" && /^https?:\/\/[^\s"'<>]+$/.test(value) ? value : null; }
   function esc(value) {
     return text(value).replace(/[&<>"']/g, function (character) {
       return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[character];
@@ -101,7 +103,7 @@
       ["Cadence", esc(status.cadence || "unavailable"), ""]
     ];
     var markerRows = marker ? [
-      ["Built by run", marker.run_url ? '<a href="' + esc(marker.run_url) + '" target="_blank" rel="noopener">' + esc(marker.workflow) + " #" + esc(marker.run_id || "?") + '<span class="sr-only"> (opens in a new tab)</span></a>' : esc(marker.workflow), esc(relative(marker.generated_at))],
+      ["Built by run", httpUrl(marker.run_url) ? '<a href="' + esc(marker.run_url) + '" target="_blank" rel="noopener">' + esc(marker.workflow) + " #" + esc(marker.run_id || "?") + '<span class="sr-only"> (opens in a new tab)</span></a>' : esc(marker.workflow), esc(relative(marker.generated_at))],
       ["Working state restored", esc(marker.state_asset || "unavailable"), esc(marker.state_restored_at ? relative(marker.state_restored_at) : "")],
       ["That state was saved", esc(absolute(marker.state_saved_at)), esc(relative(marker.state_saved_at))],
       ["State key", esc(marker.token_status || "not probed") + (marker.token_expires_at ? ", expires " + esc(absolute(marker.token_expires_at)) : ""), esc(marker.token_checked_at ? "checked " + relative(marker.token_checked_at) : "")]
@@ -128,7 +130,8 @@
     }).then(function (issues) {
       if (!Array.isArray(issues) || !issues.length) { status.textContent = "Live: no open freshness-watchdog issue right now (" + absolute(new Date().toISOString()) + ")."; return; }
       status.innerHTML = "Live: " + issues.length + " open watchdog issue" + (issues.length === 1 ? "" : "s") + ": " + issues.map(function (issue) {
-        return '<a href="' + esc(issue.html_url) + '" target="_blank" rel="noopener">' + esc(issue.title) + '<span class="sr-only"> (opens in a new tab)</span></a> (updated ' + esc(relative(issue.updated_at)) + ')';
+        var label = esc(issue.title) + '<span class="sr-only"> (opens in a new tab)</span>';
+        return (httpUrl(issue.html_url) ? '<a href="' + esc(issue.html_url) + '" target="_blank" rel="noopener">' + label + "</a>" : label) + ' (updated ' + esc(relative(issue.updated_at)) + ')';
       }).join("; ") + ".";
     }).catch(function (error) { status.textContent = "The live check did not complete (" + error.message + "); the issue list link above still works."; })
       .then(function () { button.disabled = false; });
@@ -207,7 +210,7 @@
     var host = document.getElementById("ctas-status-machine"); if (!host) return;
     var assets = (bulk && bulk.assets) || [];
     var assetRows = assets.map(function (asset) {
-      return ['<a href="' + esc(asset.download_url || asset.url || "#") + '">' + esc(asset.name || asset.asset || "asset") + '</a>', number(asset.rows || asset.row_count), (Number(asset.bytes || 0) / 1048576).toFixed(1) + " MiB", '<code>' + esc(text(asset.sha256).slice(0, 16)) + '…</code>'];
+      return ['<a href="' + esc(httpUrl(asset.download_url) || httpUrl(asset.url) || "#") + '">' + esc(asset.name || asset.asset || "asset") + '</a>', number(asset.rows || asset.row_count), (Number(asset.bytes || 0) / 1048576).toFixed(1) + " MiB", '<code>' + esc(text(asset.sha256).slice(0, 16)) + '…</code>'];
     });
     var links = [
       ["OpenAPI 3.1 description of every static endpoint", "openapi.yaml"],
@@ -270,5 +273,5 @@
   });
   document.documentElement.classList.remove("no-js");
   boot();
-  window.CTASStatusPage = {WATCHDOG_LIMITS: WATCHDOG_LIMITS, SCHEMA_NAMES: SCHEMA_NAMES, dataPath: dataPath};
+  window.CTASStatusPage = {WATCHDOG_LIMITS: WATCHDOG_LIMITS, SCHEMA_NAMES: SCHEMA_NAMES, dataPath: dataPath, httpUrl: httpUrl};
 }());

@@ -70,4 +70,15 @@ test("stamp addresses match the relay's routes and the latest ALeRCE alert is us
   assert.match(panels.panel({event_id: "e9", follow_up: {observations: [{provider_observation_id: "alerce:ZTF26abxwrmm:2222222222", detection: 1, mjd: 1}]}}), /Alert stamps/);
 });
 
+test("a link address from the block is used only when it is http(s) (review C item 7)", () => {
+  const poisoned = JSON.parse(JSON.stringify(block));
+  poisoned.runs[0].result.candidates[0].sourceUrl = "javascript:alert(1)";
+  poisoned.externalLinks[0].url = "javascript:alert(2)";
+  const html = panels.panel({event_id: "e1", name: "SN2026abc", host_association: poisoned});
+  assert.ok(!/javascript:/.test(html), "no javascript: address in the panel");
+  assert.match(html, /NGC 1/); assert.match(html, /Blast host SED/);
+  assert.equal(panels.httpUrl("https://ned.ipac.caltech.edu/x"), "https://ned.ipac.caltech.edu/x");
+  for (const bad of ["javascript:alert(1)", "data:text/html,x", "ftp://x", "//evil", "https://a b", 7, null]) assert.equal(panels.httpUrl(bad), null, String(bad));
+});
+
 console.log(`host association panels: ${passed} checks passed`);

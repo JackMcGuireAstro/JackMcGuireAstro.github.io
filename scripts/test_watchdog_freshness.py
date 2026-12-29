@@ -185,6 +185,24 @@ class EvaluateTests(unittest.TestCase):
         self.assertTrue(watchdog.evaluate(*fresh, running, now=now)["ok"])
         self.assertTrue(watchdog.evaluate(*fresh, [], now=now)["ok"])
 
+    def test_the_alert_names_the_blocking_check_from_the_run_report(self):
+        # 25 December 2026: 17 runs blocked by one static test; the alert named only the step.
+        now = at("2026-12-25T21:00:00Z")
+        stale = (ctas_status("2026-12-25T05:18:00Z"), None, worlds_manifest("2026-12-25T20:00:00Z"), None)
+        failing = runs("failure", "failure", "failure", "failure", "success", start="2026-12-25T20:00:00Z")
+        report_doc = {"outcome": "blocked", "written_at": "2026-12-25T20:58:00Z", "failing_checks": ["ctas.test_ctas_static"],
+                      "decision": {"blocking": ["ctas.test_ctas_static"],
+                                   "blocking_detail": "CertificateAndArtifactTests.test_first_screen_loads_a_summary_not_the_complete_catalog"}}
+        report = watchdog.evaluate(*stale, deploy(), now=now, ctas_runs=failing, run_jobs={"1000": jobs("Collect, publish and save")},
+                                   run_reports={"ctas": report_doc})
+        message = next(row["message"] for row in report["alerts"] if row["code"] == "ctas-runs-failing")
+        self.assertIn("in step 'Collect, publish and save'", message)
+        self.assertIn("blocked by ctas.test_ctas_static (CertificateAndArtifactTests.test_first_screen_loads_a_summary_not_the_complete_catalog) at 2026-12-25T20:58:00Z", message)
+        self.assertIsNone(watchdog.blocked_cause({"outcome": "published"}))
+        self.assertIsNone(watchdog.blocked_cause(None))
+        without = watchdog.evaluate(*stale, deploy(), now=now, ctas_runs=failing, run_jobs={"1000": jobs("Collect, publish and save")})
+        self.assertNotIn("blocked by", next(row["message"] for row in without["alerts"] if row["code"] == "ctas-runs-failing"))
+
     def test_consecutive_failed_runs_alert_even_while_the_data_is_fresh(self):
         # 2026-10-14: every WorldsIndex run published, then failed saving its state.
         now = at("2026-10-16T13:00:00Z")

@@ -323,4 +323,19 @@ test("run sheet: query parsing, target choice and the finder survey", () => {
   assert.match(html, /<th scope="row">WIRO <small>\(placeholder values\)<\/small><\/th>/);
   assert.match(html, /<svg viewBox/);
 });
+
+test("planner and run sheet read the complete catalog index, not the bounded summary", () => {
+  // The summary carries at most 200 full rows of the day's reports (review C batch 03, point 1:
+  // 811 of 1,011 targets would be missing from Tonight). Both pages must read catalog-index.json.
+  for (const file of ["tonight/planner.js", "tonight/runsheet.js"]) {
+    const source = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
+    assert.match(source, /fetch\("\.\.\/ctas\/data\/catalog-index\.json"/, `${file} reads the catalog index`);
+    assert.doesNotMatch(source, /ctas\/data\/live-summary\.json/, `${file} does not read the bounded summary`);
+  }
+  // Every follow-up target with a position becomes a planner target, however many there are.
+  const columns = ["event_id", "name", "ra_deg", "dec_deg", "classification", "discovery_survey", "discovery_magnitude", "discovery_time", "ctas_score", "record_role", "status"];
+  const rows = Array.from({ length: 1011 }, (_, i) => [`e${i}`, `AT2026x${i}`, (i * 0.3) % 360, -30 + (i % 60), "SN Ia", "Rubin", 19, "2026-12-27T00:00:00Z", 50 + (i % 30), "follow-up-target-candidate", "candidate"]);
+  assert.equal(ctasTargets({ candidate_columns: columns, candidate_rows: rows }).length, 1011);
+});
+
 console.log(`${passed} planner checks passed`);

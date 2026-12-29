@@ -292,9 +292,14 @@ CATALOG_PAGE_MANIFEST_SCHEMA = "ctas.public-catalog-page-manifest@1.0.0"
 LIVE_SUMMARY_PATH = "ctas/data/live-summary.json"
 CATALOG_PAGE_MANIFEST_PATH = "ctas/data/catalog-pages/manifest.json"
 # Stop-gap. 2 MiB until 2026-12-25, 3 MiB until 2026-12-28: each time the summary outgrew the limit and
-# every release was blocked. Reports of the last 24 hours have no cap (about 1 kB each). The lasting fix
-# is a bounded summary; until it lands this limit only has to stay ahead of a burst.
+# every release was blocked. The constants below keep the summary inside the budget by construction.
 LIVE_SUMMARY_MAX_BYTES = 8 * 1024 * 1024
+# Full rows for reports of the last 24 hours are carried for the highest-scored RECENT_ROWS_MAX
+# only, and the sky rows cover the longest window that fits SKY_ROWS_MAX_BYTES. Seven days (the
+# map's default view) is always carried in full.
+RECENT_ROWS_MAX = 200
+SKY_ROWS_MAX_BYTES = 1536 * 1024  # the 7-day floor is cut to the newest rows that fit; rows_window_days then says what they cover
+SKY_ROUNDING = {"ra_deg": 5, "dec_deg": 5, "discovery_magnitude": 2}
 CATALOG_PAGE_MAX_BYTES = 1024 * 1024
 TOP_RANK_LIMIT = 100
 RECENT_REPORT_WINDOW_HOURS = 24
@@ -5037,6 +5042,56 @@ def write_output_artifact(output_dir: Path, public_path: str, raw: bytes) -> Pat
     return target
 
 
+def carried_recent_ids(newest_first: list[dict[str, Any]], best_first: list[dict[str, Any]]) -> list[str]:
+    """Newest-first ids of the last 24 hours whose full rows the first screen carries."""
+
+    kept = {str(c["event_id"]) for c in best_first[:RECENT_ROWS_MAX]}
+    kept.update(str(c["event_id"]) for c in newest_first[:NEWEST_REPORT_COUNT])
+    return [str(c["event_id"]) for c in newest_first if str(c["event_id"]) in kept]
+
+
+def bounded_sky_rows(
+    rows: list[list[Any]], columns: tuple[str, ...], generated: datetime, windows: list[int],
+    max_bytes: int = SKY_ROWS_MAX_BYTES,
+) -> tuple[list[list[Any]], int]:
+    """Round the sky rows and keep the longest window that fits ``max_bytes``.
+
+    ``windows`` is longest first. The 7-day window (and anything shorter) is never cut.
+    """
+
+    position = {name: index for index, name in enumerate(columns)}
+    rounded = []
+    for row in rows:
+        row = list(row)
+        for name, digits in SKY_ROUNDING.items():
+            if isinstance(row[position[name]], float):
+                row[position[name]] = round(row[position[name]], digits)
+        found = parse_utc(row[position["discovery_time"]])
+        if found is not None:
+            row[position["discovery_time"]] = found.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        rounded.append(row)
+    size = lambda rows_: len(json.dumps(rows_, separators=(",", ":")).encode())
+    for days in windows:
+        cutoff = generated - timedelta(days=days)
+        kept = [r for r in rounded if (parse_utc(r[position["discovery_time"]]) or cutoff) >= cutoff]
+        if size(kept) <= max_bytes:
+            return kept, days
+        if days <= 7:
+            # The floor itself is over the budget (about 3,000 reports a day): keep the newest
+            # rows that fit and say how many whole days they cover, so the page loads the
+            # complete catalog for anything longer. Never more than max_bytes, never nothing.
+            kept.sort(key=lambda r: parse_utc(r[position["discovery_time"]]) or cutoff, reverse=True)
+            lo, hi = 0, len(kept)
+            while lo < hi:
+                mid = (lo + hi + 1) // 2
+                if size(kept[:mid]) <= max_bytes: lo = mid
+                else: hi = mid - 1
+            kept = kept[:lo]
+            oldest = min((parse_utc(r[position["discovery_time"]]) or generated for r in kept), default=generated)
+            return kept, max(0, min(days, int((generated - oldest).total_seconds() // 86400)))
+    return rounded, windows[0]
+
+
 def advisory_gate_ids(classes_path: Path | None = None) -> frozenset[str]:
     """Gate ids classed ``advisory`` in scripts/check-classes.json (``ctas.gate.<id>``): byte
     budgets, page copy, derived-export round trips. Their failure never blocks a release
@@ -7036,10 +7091,12 @@ def main() -> int:
         for channel in channels
     }
 
+    recent_ids = carried_recent_ids(recent_candidates, by_score(recent_candidates))
+
     summary_ids: list[str] = []
     for group in (
         [str(candidate["event_id"]) for candidate in leaderboard],
-        [str(candidate["event_id"]) for candidate in recent_candidates],
+        recent_ids,
         *channel_top.values(),
     ):
         for event_id in group:
@@ -7064,6 +7121,8 @@ def main() -> int:
                 sky_rows.append([candidate.get(name) for name in sky_column_names])
             else:
                 unlocalized += 1
+    sky_rows, sky_rows_window_days = bounded_sky_rows(
+        sky_rows, sky_column_names, generated_dt, sorted(sky_windows.values(), reverse=True))
     for label, days in sky_windows.items():
         cutoff = generated_dt - timedelta(days=days)
         plotted = 0
@@ -7186,7 +7245,10 @@ def main() -> int:
             "newest_event_ids": [
                 str(candidate["event_id"]) for candidate in recent_candidates[:NEWEST_REPORT_COUNT]
             ],
-            "event_ids": [str(candidate["event_id"]) for candidate in recent_candidates],
+            # The newest-first ids whose full rows are in candidate_rows; `count` is
+            # every report in the window.
+            "event_ids": recent_ids,
+            "event_ids_complete": len(recent_ids) == len(recent_candidates),
         },
         "material_evidence_updates": material_updates,
         "sky": {
@@ -7195,8 +7257,9 @@ def main() -> int:
             "counts": sky_counts,
             "columns": list(sky_column_names),
             "rows": sky_rows,
+            "rows_window_days": sky_rows_window_days,
             "note": (
-                "Rows cover the last 90 days. The all-retained window is drawn from "
+                f"Rows cover the last {sky_rows_window_days} days. Longer windows are drawn from "
                 "the complete catalog pages, which load only on request."
             ),
         },

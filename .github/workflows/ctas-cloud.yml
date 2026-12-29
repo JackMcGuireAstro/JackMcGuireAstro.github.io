@@ -25,6 +25,11 @@ on:
         description: "Minutes of collection before publishing"
         type: string
         default: "15"
+      gap_fill:
+        description: "One-time TNS gap fill: count writes nothing; apply adds the missing objects"
+        type: choice
+        options: [off, count, apply]
+        default: off
       chain:
         description: "Start the next cycle when this one finishes"
         type: boolean
@@ -135,6 +140,7 @@ jobs:
           DEPLOY_TOKEN: ${{ github.token }}
           COLLECT_MINUTES: ${{ inputs.collect_minutes || '15' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          CTAS_GAP_FILL: ${{ inputs.gap_fill || 'off' }}
           CHAIN: ${{ (github.event_name == 'schedule' || inputs.chain) && '1' || '0' }}
           WORK: ${{ runner.temp }}/ctas-cloud
           # Publishing safety valve (CTAS-AUTOMATION.md, "Analysis blocks"): the repository

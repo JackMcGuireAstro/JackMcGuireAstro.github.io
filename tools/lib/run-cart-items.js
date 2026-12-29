@@ -96,7 +96,7 @@ export async function magnitudeFor(item, base = "../../") {
   if (item.mag !== undefined && item.magBand) return { mag: item.mag, band: item.magBand, note: `the magnitude kept with ${item.name} in your run list (${item.magBand})` };
   try {
     if (item.kind === "ctas") {
-      const r = await fetch(`${base}ctas/data/live-summary.json`, { cache: "no-cache" });
+      const r = await fetch(`${base}ctas/data/catalog-index.json`, { cache: "no-cache" });  // every retained record; the summary carries a bounded set
       if (!r.ok) return null;
       const s = await r.json(), at = Object.fromEntries((s.candidate_columns || []).map((c, i) => [c, i]));
       const row = (s.candidate_rows || []).find((x) => x[at.event_id] === item.id);

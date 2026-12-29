@@ -116,7 +116,7 @@
   function setLayer(A, aladin, layer, status, credit) {
     try {
       aladin.setBaseImageLayer(hipsLayer(A, layer));
-      if (credit) credit.textContent = "Background: " + layer.credit + ". A blank field means the survey does not cover it.";
+      if (credit) credit.textContent = "Background: " + layer.credit + ". An image can take half a minute to appear. If the field stays blank, the survey may not cover it, or CDS may not be sending images.";
       return true;
     } catch (error) {
       try { aladin.setBaseImageLayer(hipsLayer(A, LAYERS[0])); } catch (_) { /* leave the current layer */ }
