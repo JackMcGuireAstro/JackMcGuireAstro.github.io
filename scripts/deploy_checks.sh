@@ -191,6 +191,7 @@ group_browser() {
   check browser.worldsindex_live_sources python3 scripts/test_worldsindex_live_sources_browser.py
   check browser.worldsindex_sky python3 scripts/test_worldsindex_sky_browser.py
   check browser.worldsindex_compare python3 scripts/test_worldsindex_compare_browser.py
+  check browser.worldsindex_print python3 scripts/test_worldsindex_print_browser.py
   CHECK_PRODUCT=both
   check browser.visitor python3 scripts/test_visitor_browser.py
   check browser.release_pages python3 scripts/test_release_pages_browser.py

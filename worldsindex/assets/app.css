@@ -486,6 +486,19 @@ summary { touch-action: manipulation; }
 .status-page .state-pill[data-state="ok"]{border-color:var(--green,#4fc79a);color:var(--green)}.status-page .state-pill[data-state="warn"]{border-color:var(--gold,#e8a93a);color:#7a5200}.status-page .state-pill[data-state="bad"]{border-color:var(--red);color:var(--red)}
 @media (max-width:760px){.sky-atlas-stage{height:60vw;min-height:240px}}
 @media print{.sky-atlas-stage,.sky-tools-actions{display:none}}
+/* Print view of a planet page (R0012, queue item 35): no fixed skip link repeating on every sheet, no site
+   navigation, search, toolbar buttons or tab strip; the open tab's tables wrap inside the sheet instead of
+   being cut at the right edge; the page says where it was printed from. */
+@media print{
+  .skip-link,.topbar,.nav-search,.hero-search,.object-toolbar,.tab-rail,.tabs,.tab-overflow-hint,.compare-controls,.curve-toolbar,button,[data-live-check],.search-results,.compare-results{display:none!important}
+  main{overflow:visible}
+  .table-wrap{overflow:visible;border:0}
+  .table-wrap table,.derived-table{width:100%;min-width:0;table-layout:auto;font-size:8.5pt}
+  .table-wrap td,.table-wrap th,.derived-table td,.derived-table th{overflow-wrap:anywhere;word-break:break-word;padding:.25rem .3rem}
+  code{overflow-wrap:anywhere}
+  .object-heading h1::after{content:" — printed from jackmcguireastro.github.io/worldsindex";display:block;font:9pt var(--mono);color:#555;margin-top:.3rem}
+  a[href]::after{content:none}
+}
 
 /* Framework v2 Track 2a: Compare tab (worldsindex/assets/compare.js) and the exceptions list on the status page. */
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
