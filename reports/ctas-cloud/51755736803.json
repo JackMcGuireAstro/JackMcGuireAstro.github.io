@@ -1,0 +1,224 @@
+{
+  "check_counts": {
+    "block": 1,
+    "pass": 8,
+    "skip": 0,
+    "warn": 0
+  },
+  "checks": [
+    {
+      "class": "integrity",
+      "id": "ctas.test_ctas_static",
+      "mode": "block",
+      "outcome": "block",
+      "output_tail": [
+        "snapshot verification: verification-failed (3/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (3/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (3/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 41 checksum-bound files",
+        "snapshot verification: verified-static-snapshot (4/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (2/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (2/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (2/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (2/4 checks)"
+      ],
+      "parts": [
+        "CertificateAndArtifactTests.test_first_screen_loads_a_summary_not_the_complete_catalog"
+      ],
+      "scope": "ctas-publish"
+    }
+  ],
+  "commit": "0c44760ac616e75adc60762706f420030e617f7b",
+  "decision": {
+    "action": "block",
+    "blocking": [
+      "ctas.test_ctas_static"
+    ],
+    "blocking_detail": "CertificateAndArtifactTests.test_first_screen_loads_a_summary_not_the_complete_catalog",
+    "code_fallback": null,
+    "decided_at": "2026-12-25T09:15:50Z",
+    "explanation": "ctas.test_ctas_static failed with the same code that produced the published release: the data or the environment changed",
+    "fallback": false,
+    "main_commit": "0c44760ac616e75adc60762706f420030e617f7b",
+    "reason": "release-commit-is-current",
+    "release_commit": "0c44760ac616e75adc60762706f420030e617f7b",
+    "schema": "release-decision@1",
+    "scope": "ctas-publish",
+    "warnings": []
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "integrity",
+    "id": "ctas.test_ctas_static",
+    "mode": "block",
+    "outcome": "block",
+    "output_tail": [
+      "test_known_terrestrial_and_solar_records_stay_out_of_the_leaderboard (__main__.ScoreModelTests.test_known_terrestrial_and_solar_records_stay_out_of_the_leaderboard) ... ok",
+      "test_missing_spectrum_is_not_applicable_off_the_optical_channel (__main__.ScoreModelTests.test_missing_spectrum_is_not_applicable_off_the_optical_channel) ... ok",
+      "test_missing_spectrum_still_applies_to_an_optical_target (__main__.ScoreModelTests.test_missing_spectrum_still_applies_to_an_optical_target) ... ok",
+      "test_notice_revision_pipeline_removes_retracted_messenger_from_score (__main__.ScoreModelTests.test_notice_revision_pipeline_removes_retracted_messenger_from_score) ... ok",
+      "test_recency_decays_with_wall_clock_alone (__main__.ScoreModelTests.test_recency_decays_with_wall_clock_alone)",
+      "No candidate mutation, a later release, less recency. ... ok",
+      "test_single_channel_records_receive_no_messenger_diversity_bonus (__main__.ScoreModelTests.test_single_channel_records_receive_no_messenger_diversity_bonus) ... ok",
+      "test_terminal_records_are_zero_and_never_leaderboard_targets (__main__.ScoreModelTests.test_terminal_records_are_zero_and_never_leaderboard_targets) ... ok",
+      "test_the_score_is_published_with_the_clock_it_was_computed_for (__main__.ScoreModelTests.test_the_score_is_published_with_the_clock_it_was_computed_for) ... ok",
+      "test_two_incompatible_active_assertions_are_a_conflict (__main__.ScoreModelTests.test_two_incompatible_active_assertions_are_a_conflict) ... ok",
+      "test_two_independently_retained_channels_do_earn_the_bonus (__main__.ScoreModelTests.test_two_independently_retained_channels_do_earn_the_bonus) ... ok",
+      "test_unconfirmed_or_inactive_signals_do_not_earn_a_bonus (__main__.ScoreModelTests.test_unconfirmed_or_inactive_signals_do_not_earn_a_bonus) ... ok",
+      "test_wavelengths_are_not_distinct_physical_messengers (__main__.ScoreModelTests.test_wavelengths_are_not_distinct_physical_messengers) ... ok",
+      "test_browser_fallback_derivation_agrees_with_the_exporter (__main__.SuggestedFollowUpTests.test_browser_fallback_derivation_agrees_with_the_exporter)",
+      "ctas/followup.js re-derives the block for releases that predate it. ... ok",
+      "test_classified_target_with_a_spectrum_is_monitored_weekly (__main__.SuggestedFollowUpTests.test_classified_target_with_a_spectrum_is_monitored_weekly) ... ok",
+      "test_disagreeing_classifications_ask_for_a_spectrum_even_when_one_exists (__main__.SuggestedFollowUpTests.test_disagreeing_classifications_ask_for_a_spectrum_even_when_one_exists) ... ok",
+      "test_evidence_types_come_from_the_science_brief_vocabulary (__main__.SuggestedFollowUpTests.test_evidence_types_come_from_the_science_brief_vocabulary) ... ok",
+      "test_latest_magnitude_prefers_the_newest_retained_detection (__main__.SuggestedFollowUpTests.test_latest_magnitude_prefers_the_newest_retained_detection) ... ok",
+      "test_multimessenger_alert_gets_a_rapid_counterpart_search (__main__.SuggestedFollowUpTests.test_multimessenger_alert_gets_a_rapid_counterpart_search) ... ok",
+      "test_retracted_terrestrial_and_coordinate_free_records_get_no_objectives (__main__.SuggestedFollowUpTests.test_retracted_terrestrial_and_coordinate_free_records_get_no_objectives) ... ok",
+      "test_the_draft_is_deterministic_and_clock_free (__main__.SuggestedFollowUpTests.test_the_draft_is_deterministic_and_clock_free) ... ok",
+      "test_unclassified_optical_target_gets_imaging_then_spectroscopy_nightly (__main__.SuggestedFollowUpTests.test_unclassified_optical_target_gets_imaging_then_spectroscopy_nightly) ... ok",
+      "test_conflict_and_retraction_are_retained (__main__.TimelineTests.test_conflict_and_retraction_are_retained) ... ok",
+      "test_three_clocks_remain_separate_and_ordered (__main__.TimelineTests.test_three_clocks_remain_separate_and_ordered) ... ok",
+      "",
+      "======================================================================",
+      "FAIL: test_first_screen_loads_a_summary_not_the_complete_catalog (__main__.CertificateAndArtifactTests.test_first_screen_loads_a_summary_not_the_complete_catalog)",
+      "The page must be usable without downloading every retained record.",
+      "----------------------------------------------------------------------",
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/test_ctas_static.py\", line 1537, in test_first_screen_loads_a_summary_not_the_complete_catalog",
+      "    self.assertLessEqual(len(self.summary_raw), EXPORTER.LIVE_SUMMARY_MAX_BYTES)",
+      "    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "AssertionError: 2273624 not less than or equal to 2097152",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 107 tests in 132.365s",
+      "",
+      "FAILED (failures=1)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (3/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (3/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (3/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (3/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (3/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 41 checksum-bound files",
+      "snapshot verification: verified-static-snapshot (4/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (2/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (2/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (2/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (2/4 checks)"
+    ],
+    "parts": [
+      "CertificateAndArtifactTests.test_first_screen_loads_a_summary_not_the_complete_catalog"
+    ],
+    "reason": "promoted 2026-10-24T01:59:11Z",
+    "scope": "ctas-publish"
+  },
+  "failing_checks": [
+    "ctas.test_ctas_static"
+  ],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: FAIL  check ctas.test_ctas_static failed (CertificateAndArtifactTests.test_first_screen_loads_a_summary_not_the_complete_catalog): integrity, blocking [promoted 2026-10-24T01:59:11Z]",
+    "runner.log: FAIL  scripts/test_ctas_static.py failed against the generated release; nothing committed",
+    "runner.log: 09:18:16  phase  setup took 2s (peak memory used 1.0 of 15.6 GiB, min available 14.7 GiB, peak swap 0.0 GiB, min headroom 17.7 GiB, min free disk / 83.5 GiB, work 83.5 GiB; 1 samples)",
+    "runner.log: 09:18:16  phase  restore took 72s (peak memory used 1.3 of 15.6 GiB, min available 14.4 GiB, peak swap 0.0 GiB, min headroom 17.4 GiB, min free disk / 76.2 GiB, work 76.2 GiB; 2 samples)",
+    "runner.log: 09:18:16  phase  collect took 943s (peak memory used 1.6 of 15.6 GiB, min available 14.0 GiB, peak swap 0.0 GiB, min headroom 17.0 GiB, min free disk / 74.4 GiB, work 74.4 GiB; 31 samples)",
+    "runner.log: 09:18:16  phase  publish took 1596s (peak memory used 4.8 of 15.6 GiB, min available 10.8 GiB, peak swap 0.0 GiB, min headroom 13.8 GiB, min free disk / 66.0 GiB, work 66.0 GiB; 53 samples)",
+    "runner.log: 09:18:16  phase  retention took 28s (peak memory used 1.1 of 15.6 GiB, min available 14.5 GiB, peak swap 0.0 GiB, min headroom 17.5 GiB, min free disk / 69.9 GiB, work 69.9 GiB; 1 samples)",
+    "runner.log: 09:18:16  phase  save took 116s (peak memory used 1.3 of 15.6 GiB, min available 14.3 GiB, peak swap 0.0 GiB, min headroom 17.3 GiB, min free disk / 69.0 GiB, work 69.0 GiB; 4 samples)",
+    "runner.log: 09:18:16  phase  deploy took 2s (no sample)",
+    "publish.log: 2026-12-25 08:49:36 UTC  phase  freeze-database took 0s",
+    "publish.log: 2026-12-25 09:10:16 UTC  phase  export took 1240s",
+    "publish.log: 2026-12-25 09:13:08 UTC  phase  link-check took 172s",
+    "publish.log: 2026-12-25 09:13:18 UTC  phase  bind-link-health took 10s",
+    "publish.log: 2026-12-25 09:13:36 UTC  phase  validate-detail-pages-and-retirement took 18s",
+    "publish.log: FAIL: test_first_screen_loads_a_summary_not_the_complete_catalog (__main__.CertificateAndArtifactTests.test_first_screen_loads_a_summary_not_the_complete_catalog)",
+    "publish.log: FAIL  check ctas.test_ctas_static failed (CertificateAndArtifactTests.test_first_screen_loads_a_summary_not_the_complete_catalog): integrity, blocking [promoted 2026-10-24T01:59:11Z]",
+    "publish.log: 2026-12-25 09:15:49 UTC  FAIL  scripts/test_ctas_static.py failed against the generated release; nothing committed"
+  ],
+  "note": null,
+  "outcome": "blocked",
+  "phases": [
+    {
+      "log": "runner.log",
+      "phase": "setup",
+      "seconds": 2
+    },
+    {
+      "log": "runner.log",
+      "phase": "restore",
+      "seconds": 72
+    },
+    {
+      "log": "runner.log",
+      "phase": "collect",
+      "seconds": 943
+    },
+    {
+      "log": "runner.log",
+      "phase": "publish",
+      "seconds": 1596
+    },
+    {
+      "log": "runner.log",
+      "phase": "retention",
+      "seconds": 28
+    },
+    {
+      "log": "runner.log",
+      "phase": "save",
+      "seconds": 116
+    },
+    {
+      "log": "runner.log",
+      "phase": "deploy",
+      "seconds": 2
+    },
+    {
+      "log": "publish.log",
+      "phase": "freeze-database",
+      "seconds": 0
+    },
+    {
+      "log": "publish.log",
+      "phase": "export",
+      "seconds": 1240
+    },
+    {
+      "log": "publish.log",
+      "phase": "link-check",
+      "seconds": 172
+    },
+    {
+      "log": "publish.log",
+      "phase": "bind-link-health",
+      "seconds": 10
+    },
+    {
+      "log": "publish.log",
+      "phase": "validate-detail-pages-and-retirement",
+      "seconds": 18
+    }
+  ],
+  "run_attempt": "1",
+  "run_id": "51755736803",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/51755736803",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "ctas-cloud.yml",
+  "written_at": "2026-12-25T09:18:16Z"
+}

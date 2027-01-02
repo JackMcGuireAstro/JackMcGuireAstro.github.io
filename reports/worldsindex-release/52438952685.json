@@ -1,0 +1,195 @@
+{
+  "check_counts": {
+    "block": 1,
+    "pass": 133,
+    "skip": 71,
+    "warn": 1
+  },
+  "checks": [
+    {
+      "class": "advisory",
+      "id": "worldsindex.test_worldsindex_interop",
+      "mode": "warn",
+      "outcome": "warn",
+      "output_tail": [
+        "    assert m_cells[\"reference\"][i] == (record[\"reference\"].get(\"label\") or None) and (m_cells[\"reference_url\"][i] or None) == (record[\"reference\"].get(\"href\") or None), f\"{object_id} {field}: reference\"",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: object-epic-201841433-b pl_orbper: reference",
+        "",
+        "RETRY  worldsindex.test_worldsindex_interop failed (exit 1); advisory, so it runs once more",
+        "Traceback (most recent call last):",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_worldsindex_interop.py\", line 431, in <module>",
+        "    sys.exit(main())",
+        "             ^^^^^^",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_worldsindex_interop.py\", line 302, in main",
+        "    assert m_cells[\"reference\"][i] == (record[\"reference\"].get(\"label\") or None) and (m_cells[\"reference_url\"][i] or None) == (record[\"reference\"].get(\"href\") or None), f\"{object_id} {field}: reference\"",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: object-epic-201841433-b pl_orbper: reference",
+        "",
+        "RETRY  worldsindex.test_worldsindex_interop failed twice (exit 1)"
+      ],
+      "parts": [],
+      "scope": "deploy"
+    },
+    {
+      "class": "integrity",
+      "id": "ctas.test_ctas_static",
+      "mode": "block",
+      "outcome": "block",
+      "output_tail": [
+        "snapshot verification: verification-failed (3/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (3/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (3/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 41 checksum-bound files",
+        "snapshot verification: verified-static-snapshot (4/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (2/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (2/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (2/4 checks)",
+        "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+        "snapshot verification: verification-failed (2/4 checks)"
+      ],
+      "parts": [
+        "CertificateAndArtifactTests.test_changelog_source_accounting_and_feeds_are_certified_and_reconcile",
+        "CertificateAndArtifactTests.test_first_screen_lists_are_bounded",
+        "CertificateAndArtifactTests.test_schema_projector_and_contract_tests_are_checksum_bound"
+      ],
+      "scope": "deploy"
+    }
+  ],
+  "commit": "e7956595dd4afb12dedbb2ad042929ab371f0584",
+  "decision": {
+    "action": "use-fallback",
+    "blocking": [
+      "ctas.test_ctas_static"
+    ],
+    "candidates": [
+      {
+        "blocking": [
+          "ctas.test_ctas_static"
+        ],
+        "commit": "e7956595dd4afb12dedbb2ad042929ab371f0584",
+        "label": "main",
+        "status": "blocked",
+        "warnings": [
+          "worldsindex.test_worldsindex_interop"
+        ]
+      },
+      {
+        "blocking": [],
+        "commit": "47a9ffbdf0d12819c017c08480ab0ae2c209aa07",
+        "label": "ctas-release",
+        "status": "passed",
+        "warnings": []
+      }
+    ],
+    "decided_at": "2026-12-29T03:53:55Z",
+    "explanation": "main's code failed ctas.test_ctas_static; deployed ctas-release 47a9ffbdf0 with the same data (landing window: expected until the next CTAS release)",
+    "fallback": true,
+    "fallback_label": "ctas-release",
+    "landing_window": true,
+    "main_commit": "e7956595dd4afb12dedbb2ad042929ab371f0584",
+    "reason": "fallback-candidate-passed",
+    "release_commit": "47a9ffbdf0d12819c017c08480ab0ae2c209aa07",
+    "schema": "release-decision@1",
+    "scope": "deploy"
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "integrity",
+    "id": "ctas.test_ctas_static",
+    "mode": "block",
+    "outcome": "block",
+    "output_tail": [
+      "======================================================================",
+      "FAIL: test_changelog_source_accounting_and_feeds_are_certified_and_reconcile (__main__.CertificateAndArtifactTests.test_changelog_source_accounting_and_feeds_are_certified_and_reconcile)",
+      "Track 1, part C: the plain-words changelog, the per-source denominators and the",
+      "----------------------------------------------------------------------",
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_ctas_static.py\", line 2399, in test_changelog_source_accounting_and_feeds_are_certified_and_reconcile",
+      "    self.assertEqual(files[path], {\"sha256\": hashlib.sha256(raw).hexdigest(), \"bytes\": len(raw)}, path)",
+      "AssertionError: {'bytes': 36194, 'sha256': '67cf8e9afb98241[46 chars]050'} != {'sha256': '8b94c3a48c78de6c639d93e1b30cbc3[46 chars]6276}",
+      "- {'bytes': 36194,",
+      "?             ^^^",
+      "",
+      "+ {'bytes': 36276,",
+      "?             ^^^",
+      "",
+      "-  'sha256': '67cf8e9afb98241b26b5a2a10b455b2e5035c5a9f32644242b99012aa97a8050'}",
+      "+  'sha256': '8b94c3a48c78de6c639d93e1b30cbc3bd8ac302d6b9365061d784b8223a5ceea'} : ctas/sky.js",
+      "",
+      "======================================================================",
+      "FAIL: test_first_screen_lists_are_bounded (__main__.CertificateAndArtifactTests.test_first_screen_lists_are_bounded)",
+      "----------------------------------------------------------------------",
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_ctas_static.py\", line 1621, in test_first_screen_lists_are_bounded",
+      "    self.assertLessEqual(len(recent[\"event_ids\"]), EXPORTER.RECENT_ROWS_MAX + EXPORTER.NEWEST_REPORT_COUNT)",
+      "AssertionError: 255 not less than or equal to 203",
+      "",
+      "======================================================================",
+      "FAIL: test_schema_projector_and_contract_tests_are_checksum_bound (__main__.CertificateAndArtifactTests.test_schema_projector_and_contract_tests_are_checksum_bound)",
+      "----------------------------------------------------------------------",
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_ctas_static.py\", line 1706, in test_schema_projector_and_contract_tests_are_checksum_bound",
+      "    self.assertEqual(",
+      "AssertionError: 'e18ac987304e1a85809b573f7f9f64d0c46d1782a7d262f885d04576af9699a1' != '3346796d215ee98bf395af3cc9b0d08f0c24b1ae1df7c64e0ea519e78579241b'",
+      "- e18ac987304e1a85809b573f7f9f64d0c46d1782a7d262f885d04576af9699a1",
+      "+ 3346796d215ee98bf395af3cc9b0d08f0c24b1ae1df7c64e0ea519e78579241b",
+      "",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 114 tests in 185.564s",
+      "",
+      "FAILED (failures=3)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (3/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (3/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (3/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (3/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (3/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 41 checksum-bound files",
+      "snapshot verification: verified-static-snapshot (4/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (2/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (2/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (2/4 checks)",
+      "bound ctas/data/link-health.json into the verification report of 3 checksum-bound files",
+      "snapshot verification: verification-failed (2/4 checks)"
+    ],
+    "parts": [
+      "CertificateAndArtifactTests.test_changelog_source_accounting_and_feeds_are_certified_and_reconcile",
+      "CertificateAndArtifactTests.test_first_screen_lists_are_bounded",
+      "CertificateAndArtifactTests.test_schema_projector_and_contract_tests_are_checksum_bound"
+    ],
+    "reason": "promoted 2026-10-24T01:59:11Z",
+    "scope": "deploy"
+  },
+  "failing_checks": [
+    "ctas.test_ctas_static"
+  ],
+  "failing_phase": null,
+  "lines": [],
+  "note": "jobs: validate=success deploy=success verify-live=success (verified on attempt 2); deployed code: ctas-release 47a9ffbdf0",
+  "outcome": "fallback",
+  "phases": [],
+  "run_attempt": "1",
+  "run_id": "52438952685",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/52438952685",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [
+    "worldsindex.test_worldsindex_interop"
+  ],
+  "workflow": "worldsindex-release.yml",
+  "written_at": "2026-12-29T03:55:15Z"
+}

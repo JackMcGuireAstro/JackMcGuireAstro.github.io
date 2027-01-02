@@ -1,0 +1,90 @@
+{
+  "check_counts": {
+    "block": 0,
+    "pass": 21,
+    "skip": 0,
+    "warn": 1
+  },
+  "checks": [
+    {
+      "class": "advisory",
+      "id": "worldsindex.test_worldsindex_interop",
+      "mode": "warn",
+      "outcome": "warn",
+      "output_tail": [
+        "    assert m_cells[\"reference\"][i] == (record[\"reference\"].get(\"label\") or None) and (m_cells[\"reference_url\"][i] or None) == (record[\"reference\"].get(\"href\") or None), f\"{object_id} {field}: reference\"",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: object-epic-201841433-b pl_orbper: reference",
+        "",
+        "RETRY  worldsindex.test_worldsindex_interop failed (exit 1); advisory, so it runs once more",
+        "Traceback (most recent call last):",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_worldsindex_interop.py\", line 431, in <module>",
+        "    sys.exit(main())",
+        "             ^^^^^^",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_worldsindex_interop.py\", line 302, in main",
+        "    assert m_cells[\"reference\"][i] == (record[\"reference\"].get(\"label\") or None) and (m_cells[\"reference_url\"][i] or None) == (record[\"reference\"].get(\"href\") or None), f\"{object_id} {field}: reference\"",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: object-epic-201841433-b pl_orbper: reference",
+        "",
+        "RETRY  worldsindex.test_worldsindex_interop failed twice (exit 1)"
+      ],
+      "parts": [],
+      "scope": "deploy"
+    }
+  ],
+  "commit": "e7956595dd4afb12dedbb2ad042929ab371f0584",
+  "decision": {
+    "action": "block",
+    "blocking": [],
+    "explanation": "the validate job ended before choosing the site code",
+    "reason": "run-failed"
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "advisory",
+    "id": "worldsindex.test_worldsindex_interop",
+    "mode": "warn",
+    "outcome": "warn",
+    "output_tail": [
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_worldsindex_interop.py\", line 431, in <module>",
+      "    sys.exit(main())",
+      "             ^^^^^^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_worldsindex_interop.py\", line 302, in main",
+      "    assert m_cells[\"reference\"][i] == (record[\"reference\"].get(\"label\") or None) and (m_cells[\"reference_url\"][i] or None) == (record[\"reference\"].get(\"href\") or None), f\"{object_id} {field}: reference\"",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "AssertionError: object-epic-201841433-b pl_orbper: reference",
+      "",
+      "RETRY  worldsindex.test_worldsindex_interop failed (exit 1); advisory, so it runs once more",
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_worldsindex_interop.py\", line 431, in <module>",
+      "    sys.exit(main())",
+      "             ^^^^^^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/test_worldsindex_interop.py\", line 302, in main",
+      "    assert m_cells[\"reference\"][i] == (record[\"reference\"].get(\"label\") or None) and (m_cells[\"reference_url\"][i] or None) == (record[\"reference\"].get(\"href\") or None), f\"{object_id} {field}: reference\"",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "AssertionError: object-epic-201841433-b pl_orbper: reference",
+      "",
+      "RETRY  worldsindex.test_worldsindex_interop failed twice (exit 1)"
+    ],
+    "parts": [],
+    "reason": "advisory: never blocks",
+    "scope": "deploy"
+  },
+  "failing_checks": [],
+  "failing_phase": null,
+  "lines": [],
+  "note": "jobs: validate=cancelled deploy=skipped verify-live=skipped; deployed code: none ",
+  "outcome": "failed",
+  "phases": [],
+  "run_attempt": "1",
+  "run_id": "52431181780",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/52431181780",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [
+    "worldsindex.test_worldsindex_interop"
+  ],
+  "workflow": "worldsindex-release.yml",
+  "written_at": "2026-12-29T03:09:05Z"
+}

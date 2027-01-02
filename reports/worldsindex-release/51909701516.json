@@ -1,0 +1,98 @@
+{
+  "check_counts": {
+    "block": 1,
+    "pass": 73,
+    "skip": 27,
+    "warn": 0
+  },
+  "checks": [
+    {
+      "class": "integrity",
+      "id": "ctas.chunk-origin",
+      "mode": "block",
+      "outcome": "block",
+      "output_tail": [
+        "chunk origin https://raw.githubusercontent.com/JackMcGuireAstro/JackMcGuireAstro.github.io/fa6ae3a92eb372e74b210afda1e73b5f8a6577a2/ (4096 roots, 159 parts in the manifest)",
+        "Traceback (most recent call last):",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/check_chunk_origin.py\", line 139, in <module>",
+        "    sys.exit(main())",
+        "             ^^^^^^",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/check_chunk_origin.py\", line 101, in main",
+        "    status, headers, body = request(base + \"ctas/data/candidate-chunks/manifest.json\", {\"Origin\": SITE_ORIGIN, \"Accept-Encoding\": \"gzip\"})",
+        "                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/check_chunk_origin.py\", line 62, in request",
+        "    raise RuntimeError(f\"{url}: {last}\")",
+        "RuntimeError: https://raw.githubusercontent.com/JackMcGuireAstro/JackMcGuireAstro.github.io/fa6ae3a92eb372e74b210afda1e73b5f8a6577a2/ctas/data/candidate-chunks/manifest.json: HTTP Error 503: Backend.max_conn reached"
+      ],
+      "parts": [],
+      "scope": "deploy"
+    }
+  ],
+  "commit": "a3cf0f7891988b63ff7680524f1854c1f6c6b096",
+  "decision": {
+    "action": "block",
+    "blocking": [
+      "ctas.chunk-origin"
+    ],
+    "candidates": [
+      {
+        "blocking": [
+          "ctas.chunk-origin"
+        ],
+        "commit": "a3cf0f7891988b63ff7680524f1854c1f6c6b096",
+        "label": "main",
+        "status": "blocked",
+        "warnings": []
+      }
+    ],
+    "decided_at": "2026-12-26T06:58:46Z",
+    "explanation": "no candidate passed every blocking check (main a3cf0f7891 blocked); nothing deployed, the previous deployment stays live",
+    "fallback": false,
+    "fallback_label": null,
+    "landing_window": false,
+    "main_commit": "a3cf0f7891988b63ff7680524f1854c1f6c6b096",
+    "reason": "no-candidate-passed",
+    "release_commit": null,
+    "schema": "release-decision@1",
+    "scope": "deploy"
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "integrity",
+    "id": "ctas.chunk-origin",
+    "mode": "block",
+    "outcome": "block",
+    "output_tail": [
+      "chunk origin https://raw.githubusercontent.com/JackMcGuireAstro/JackMcGuireAstro.github.io/fa6ae3a92eb372e74b210afda1e73b5f8a6577a2/ (4096 roots, 159 parts in the manifest)",
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/check_chunk_origin.py\", line 139, in <module>",
+      "    sys.exit(main())",
+      "             ^^^^^^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/check_chunk_origin.py\", line 101, in main",
+      "    status, headers, body = request(base + \"ctas/data/candidate-chunks/manifest.json\", {\"Origin\": SITE_ORIGIN, \"Accept-Encoding\": \"gzip\"})",
+      "                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/scripts/check_chunk_origin.py\", line 62, in request",
+      "    raise RuntimeError(f\"{url}: {last}\")",
+      "RuntimeError: https://raw.githubusercontent.com/JackMcGuireAstro/JackMcGuireAstro.github.io/fa6ae3a92eb372e74b210afda1e73b5f8a6577a2/ctas/data/candidate-chunks/manifest.json: HTTP Error 503: Backend.max_conn reached"
+    ],
+    "parts": [],
+    "reason": "promotion due: 24 consecutive passes since 2026-12-09T23:05:19Z",
+    "scope": "deploy"
+  },
+  "failing_checks": [
+    "ctas.chunk-origin"
+  ],
+  "failing_phase": null,
+  "lines": [],
+  "note": "jobs: validate=failure deploy=skipped verify-live=skipped; deployed code: none ",
+  "outcome": "blocked",
+  "phases": [],
+  "run_attempt": "1",
+  "run_id": "51909701516",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/51909701516",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [],
+  "workflow": "worldsindex-release.yml",
+  "written_at": "2026-12-26T06:59:09Z"
+}

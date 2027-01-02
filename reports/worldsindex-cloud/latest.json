@@ -1,0 +1,86 @@
+{
+  "check_counts": {
+    "block": 0,
+    "pass": 22,
+    "skip": 0,
+    "warn": 1
+  },
+  "checks": [
+    {
+      "class": "advisory",
+      "id": "worldsindex.test_worldsindex_interop",
+      "mode": "warn",
+      "outcome": "warn",
+      "output_tail": [
+        "Traceback (most recent call last):",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/test_worldsindex_interop.py\", line 431, in <module>",
+        "    sys.exit(main())",
+        "             ^^^^^^",
+        "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/test_worldsindex_interop.py\", line 302, in main",
+        "    assert m_cells[\"reference\"][i] == (record[\"reference\"].get(\"label\") or None) and (m_cells[\"reference_url\"][i] or None) == (record[\"reference\"].get(\"href\") or None), f\"{object_id} {field}: reference\"",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: object-epic-201841433-b pl_orbper: reference"
+      ],
+      "parts": [],
+      "scope": "worldsindex-publish"
+    }
+  ],
+  "commit": "7369b15d1aafaa741c603a7786edb81cbbb123f7",
+  "decision": {
+    "action": "proceed",
+    "blocking": [],
+    "blocking_detail": null,
+    "code_fallback": null,
+    "decided_at": "2026-12-30T23:32:24Z",
+    "explanation": "no blocking failure; 1 warning(s) recorded",
+    "fallback": false,
+    "main_commit": "7369b15d1aafaa741c603a7786edb81cbbb123f7",
+    "reason": "no-blocking-failure",
+    "release_commit": null,
+    "schema": "release-decision@1",
+    "scope": "worldsindex-publish",
+    "warnings": [
+      "worldsindex.test_worldsindex_interop"
+    ]
+  },
+  "event": "workflow_dispatch",
+  "failing_check": {
+    "class": "advisory",
+    "id": "worldsindex.test_worldsindex_interop",
+    "mode": "warn",
+    "outcome": "warn",
+    "output_tail": [
+      "Traceback (most recent call last):",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/test_worldsindex_interop.py\", line 431, in <module>",
+      "    sys.exit(main())",
+      "             ^^^^^^",
+      "  File \"/home/runner/work/JackMcGuireAstro.github.io/JackMcGuireAstro.github.io/site/scripts/test_worldsindex_interop.py\", line 302, in main",
+      "    assert m_cells[\"reference\"][i] == (record[\"reference\"].get(\"label\") or None) and (m_cells[\"reference_url\"][i] or None) == (record[\"reference\"].get(\"href\") or None), f\"{object_id} {field}: reference\"",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "AssertionError: object-epic-201841433-b pl_orbper: reference"
+    ],
+    "parts": [],
+    "reason": "advisory: never blocks",
+    "scope": "worldsindex-publish"
+  },
+  "failing_checks": [],
+  "failing_phase": "before the first phase",
+  "lines": [
+    "runner.log: WARN  check worldsindex.test_worldsindex_interop failed: advisory, not blocking [advisory: never blocks]",
+    "runner.log: 23:33:13  FAIL  could not save the working data (exit 1); the previous state is kept: worldsindex_cloud_state save: gh api -X failed: unexpected end of JSON input",
+    "publish.log: WARN  check worldsindex.test_worldsindex_interop failed: advisory, not blocking [advisory: never blocks]"
+  ],
+  "note": null,
+  "outcome": "failed",
+  "phases": [],
+  "run_attempt": "1",
+  "run_id": "52861019245",
+  "run_url": "https://github.com/JackMcGuireAstro/JackMcGuireAstro.github.io/actions/runs/52861019245",
+  "sanitized": true,
+  "schema": "run-report@2",
+  "warning_checks": [
+    "worldsindex.test_worldsindex_interop"
+  ],
+  "workflow": "worldsindex-cloud.yml",
+  "written_at": "2026-12-30T23:33:13Z"
+}
